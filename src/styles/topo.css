@@ -874,3 +874,10 @@
 .topo-pitch--between .topo-pitch__text {
   font-style: italic;
 }
+
+/* Tracé annoté d'une voie (photo-topo pleine largeur, ouvrable en grand) */
+.topo-schema__fig { margin: 32px 0 0; }
+.topo-schema__fig a { display: block; border-radius: 14px; overflow: hidden; background: var(--ink); }
+.topo-schema__fig img { display: block; width: 100%; height: auto; transition: transform .4s ease; }
+.topo-schema__fig a:hover img { transform: scale(1.01); }
+.topo-schema__fig figcaption { margin-top: 12px; color: rgba(11, 11, 10, .6); }

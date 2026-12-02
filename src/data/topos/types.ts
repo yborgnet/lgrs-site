@@ -101,6 +101,8 @@ export type VoieTopo = {
   slug: string;
   updated: string;
   photoHero?: TopoPhoto;
+  /** Photo annotée du tracé (relais, cotations), affichée en grand avant les longueurs. */
+  schema?: TopoPhoto;
   name: L;
   subtitle: L;
   country: L;

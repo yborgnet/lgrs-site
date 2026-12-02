@@ -76,6 +76,21 @@ const jsonLd = {
       </div>
     </section>
 
+    {topo.schema && (
+    <section class="ed-section ed-section--white topo-section topo-schema" id="trace">
+      <div class="site-shell">
+        <p class="ed-eyebrow">{u.schema}</p>
+        <h2 class="ed-h2">{u.schemaTitle}</h2>
+        <figure class="topo-schema__fig">
+          <a href={withBase(topo.schema.src)} target="_blank" rel="noopener" aria-label={u.schemaOpen}>
+            <img src={withBase(topo.schema.src)} alt={topo.schema.alt[lang]} width={topo.schema.width} height={topo.schema.height} loading="lazy" decoding="async" />
+          </a>
+          {topo.schema.caption[lang] && <figcaption class="topo-mono">{topo.schema.caption[lang]}</figcaption>}
+        </figure>
+      </div>
+    </section>
+    )}
+
     <section class="ed-section ed-section--white topo-section" id="longueurs">
       <div class="site-shell">
         <p class="ed-eyebrow">{u.pitches}</p>

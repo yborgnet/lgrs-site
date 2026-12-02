@@ -4,15 +4,41 @@
  *
  * Sources : topo rédigé par Yann (Google Doc « Last Chance Tourism », février 2024)
  * et article Alpine Mag du 16 février 2024 (altitude, cordée, retour par le
- * Montenvers). Aucune photo publiable dans le dépôt : page sans image.
- * Hauteur = somme des longueurs du topo (440 m).
+ * Montenvers). Photo de la face et topo annoté : Yann Borgnet (déc. 2026,
+ * charte du site). Hauteur = somme des longueurs du topo (440 m).
  */
 import type { VoieTopo } from "./types";
 
 export const lastChance: VoieTopo = {
   type: "voie",
   slug: "last-chance-tourism-pointe-de-la-noire",
-  updated: "2026-11-23",
+  updated: "2026-12-02",
+  photoHero: {
+    src: "/photos/Last chance tourism/last-chance-tourism-pointe-de-la-noire-face.jpg",
+    alt: {
+      fr: "Face de la Pointe 3 386 m de la Noire en hiver, filet de glace dans le dièdre à droite du pilier, au-dessus de la Vallée Blanche",
+      en: "Face of Point 3,386 m of the Noire in winter, a thin ice line in the corner right of the pillar, above the Vallée Blanche",
+      it: "Parete della Punta 3.386 m della Noire in inverno, filo di ghiaccio nel diedro a destra del pilastro, sopra la Vallée Blanche",
+    },
+    caption: { fr: "", en: "", it: "" },
+    width: 2000,
+    height: 1333,
+  },
+  schema: {
+    src: "/photos/Last chance tourism/last-chance-tourism-topo-pointe-de-la-noire.jpg",
+    alt: {
+      fr: "Topo annoté de Last chance tourism : tracé violet de l'attaque au sommet, neuf relais et cotations de L1 (3) à L9 (M6), deux relais de rappel hors axe en rose",
+      en: "Annotated topo of Last chance tourism: violet line from the start to the top, nine belays and grades from P1 (3) to P9 (M6), two off-axis abseil anchors in pink",
+      it: "Topo annotato di Last chance tourism: linea viola dall'attacco alla cima, nove soste e gradi da L1 (3) a L9 (M6), due soste di doppia fuori asse in rosa",
+    },
+    caption: {
+      fr: "Tracé et relais, ouverture du 6 février 2024. En rose, les deux relais de rappel hors de l'axe de la goulotte.",
+      en: "Line and belays, first ascent on 6 February 2024. In pink, the two abseil anchors off the gully axis.",
+      it: "Tracciato e soste, apertura del 6 febbraio 2024. In rosa, le due soste di doppia fuori dall'asse della goulotte.",
+    },
+    width: 2576,
+    height: 1717,
+  },
   name: { fr: "Last chance tourism", en: "Last chance tourism", it: "Last chance tourism" },
   subtitle: {
     fr: "Une goulotte ouverte en 2024 à la Pointe de la Noire",
