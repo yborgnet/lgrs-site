@@ -36,8 +36,8 @@ export const lastChance: VoieTopo = {
       en: "Line and belays, first ascent on 6 February 2024. In pink, the two abseil anchors off the gully axis.",
       it: "Tracciato e soste, apertura del 6 febbraio 2024. In rosa, le due soste di doppia fuori dall'asse della goulotte.",
     },
-    width: 2576,
-    height: 1717,
+    width: 1800,
+    height: 1200,
   },
   name: { fr: "Last chance tourism", en: "Last chance tourism", it: "Last chance tourism" },
   subtitle: {
