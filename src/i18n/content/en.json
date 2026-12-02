@@ -2018,7 +2018,6 @@
   "Le projet, lui, ne change pas : une vraie itinérance, un territoire à traverser et des habitants à rencontrer.": "The idea stays the same: a genuine journey from place to place, a region to travel through and people to meet.",
   "Skieurs de randonnée au-dessus d'une mer de nuages, Alpes ligures, Italie": "Touring skiers above a sea of clouds, Ligurian Alps, Italy",
   "Destination": "Destination",
-  "choisie quelques jours ou semaines avant le départ selon les conditions": "chosen a few days or weeks before departure depending on the conditions",
   "Plans préparés": "Prepared plans",
   "A Corse, B Maroc (Haut Atlas), C Bulgarie (Rila et Pirin), D Turquie, E Pyrénées orientales": "A Corsica, B Morocco (High Atlas), C Bulgaria (Rila and Pirin), D Türkiye, E Eastern Pyrenees",
   "10 jours / 9 nuits, dont 7 à 8 jours de ski": "10 days / 9 nights, including 7 to 8 days of skiing",
@@ -2031,7 +2030,6 @@
   "Crêtes enneigées du Haut Atlas dominant la plaine au loin, Maroc": "Snowy peaks of the High Atlas dominating the plain in the distance, Morocco",
   "Destinations possibles": "Possible destinations",
   "Une date fixe. Le meilleur massif du moment.": "A fixed date. The best mountain range at the time.",
-  "Quelques jours ou semaines avant le départ, nous comparerons l’enneigement, la stabilité du manteau neigeux et la météo. Le voyage prendra alors la direction du massif offrant la meilleure combinaison entre qualité du ski, itinérance et présence de la mer. La Corse est le plan A, mais la destination définitive pourra être un autre massif selon les conditions.": "A few days or weeks before departure, we will compare snow cover, snowpack stability and the weather. We will then head for the range offering the best combination of skiing, a multi-day journey and proximity to the sea. Corsica is plan A, but conditions may lead us to choose another range.",
   "Trace indicative de l’Alta Strada en Corse (Cinto et Rotondo) — plan A, la destination définitive dépendra de l’enneigement": "Indicative Alta Strada track in Corsica (Cinto and Rotondo) — plan A; the final destination will depend on snow cover",
   "Afrique": "Africa",
   "Des sommets enneigés au-dessus de la Méditerranée": "Snow-covered summits above the Mediterranean",
@@ -2074,7 +2072,6 @@
   "Départ de Genève au milieu de la nuit, et à midi, nous mangions un tajine dans les rues d’Imlil, ville porte du Toubkal. Il a neigé pendant deux jours, et ce matin, l’ambiance est irréelle. Comme le sera tout le voyage dans ce pays où la neige est rare !": "We left Geneva in the middle of the night and, by midday, were eating a tagine in the streets of Imlil, the gateway to Toubkal. It had snowed for two days, and that morning the atmosphere was unreal. As the whole journey would be, in a country where snow is rare!",
   "Je veux skier à nouveau dans ces pays, mais impossible d’y planifier des voyages classiques : une date, un itinéraire.": "I want to ski in these countries again, but planning conventional trips — a date, a route — is impossible.",
   "Alors, à défaut d’organiser la surprise du Père Neige cette année, je tente la surprise du Ski Med.": "So, instead of organising Father Snow’s surprise this year, I am trying the Ski Med surprise.",
-  "Une date, mais 10 destinations possibles, et un choix une ou deux semaines avant le départ.": "One date, but 10 possible destinations, with the choice made one or two weeks before departure.",
   "Corse, Pyrénées-Orientales, Asturies en Espagne, Maroc, Abruzzes en Italie, Crète en Grèce, Bulgarie et Turquie. Sans oublier l’Algérie si un jour la diplomatie se détend et que les visas disparaissent, et le Liban si la guerre cesse pour de bon.": "Corsica, the Pyrénées-Orientales, Asturias in Spain, Morocco, Abruzzo in Italy, Crete in Greece, Bulgaria and Turkey. Not forgetting Algeria, if diplomacy eases one day and visas disappear, and Lebanon, if the war ends for good.",
   "Pour cette année, cinq lignes sont préparées :": "For this year, five routes are prepared:",
   "Plan A : Corse<br>Plan B : Maroc<br>Plan C : Bulgarie<br>Plan D : Turquie<br>Plan E : Pyrénées orientales": "Plan A: Corsica<br>Plan B: Morocco<br>Plan C: Bulgaria<br>Plan D: Turkey<br>Plan E: eastern Pyrenees",
@@ -2350,7 +2347,6 @@
   "L’Hospitalet-près-l’Andorre, avec gare ferroviaire.": "L’Hospitalet-près-l’Andorre, with train station.",
   "Les plans": "The plans",
   "Cinq lignes sont préparées. Une seule sera skiée.": "Five lines are prepared. Only one will be skied.",
-  "Du Haut Atlas aux Balkans, des Taurus à la Corse et aux Pyrénées orientales, chaque ligne est travaillée en amont. Quelques jours avant le départ, la neige et la météo décideront de celle qui sera skiée.": "From the High Atlas to the Balkans, from the Taurus to Corsica and the eastern Pyrenees, each line is worked upstream. A few days before departure, the snow and the weather will decide which one will be skied.",
   "Choisir un plan": "Choose a plan",
   "Itinéraires indicatifs. Le déroulement des étapes peut évoluer selon l’enneigement, les conditions nivologiques et météorologiques et l’ouverture des hébergements.": "Indicative routes. The progress of the stages may change depending on snow cover, snow and weather conditions and the opening of accommodation.",
   "Ski au Tadjikistan : vallées du Zeravshan 2027": "Ski touring Tajikistan: Zeravshan valleys 2027",
@@ -3122,5 +3118,9 @@
   "Lire l'article": "Read the article",
   "Ski Med, un raid méditerranéen dont la neige choisit la destination →": "Ski Med, a Mediterranean ski traverse where the snow chooses the destination →",
   "27 nov.": "27 Nov.",
-  "Mont-Fallère, au bivouac puis en montée": "Mont Fallère, at the bivouac hut then skinning up"
+  "Mont-Fallère, au bivouac puis en montée": "Mont Fallère, at the bivouac hut then skinning up",
+  "choisie trois semaines à un mois avant le départ selon les conditions": "chosen three weeks to a month before departure depending on the conditions",
+  "Une date, mais 10 destinations possibles, et un choix trois semaines à un mois avant le départ.": "One date, but 10 possible destinations, with the choice made three weeks to a month before departure.",
+  "Du Haut Atlas aux Balkans, des Taurus à la Corse et aux Pyrénées orientales, chaque ligne est travaillée en amont. Trois semaines à un mois avant le départ, la neige et la météo décideront de celle qui sera skiée.": "From the High Atlas to the Balkans, from the Taurus to Corsica and the eastern Pyrenees, each line is worked upstream. Three weeks to a month before departure, the snow and the weather will decide which one will be skied.",
+  "Trois semaines à un mois avant le départ, nous comparerons l’enneigement, la stabilité du manteau neigeux et la météo. Le voyage prendra alors la direction du massif offrant la meilleure combinaison entre qualité du ski, itinérance et présence de la mer. La Corse est le plan A, mais la destination définitive pourra être un autre massif selon les conditions.": "Three weeks to a month before departure, we will compare snow cover, snowpack stability and the weather. We will then head for the range offering the best combination of skiing, a multi-day journey and proximity to the sea. Corsica is plan A, but conditions may lead us to choose another range."
 }

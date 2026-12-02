@@ -67,7 +67,7 @@ export const plansSection = {
   eyebrow: "Les plans",
   title: "Cinq lignes sont préparées. Une seule sera skiée.",
   intro:
-    "Du Haut Atlas aux Balkans, des Taurus à la Corse et aux Pyrénées orientales, chaque ligne est travaillée en amont. Quelques jours avant le départ, la neige et la météo décideront de celle qui sera skiée.",
+    "Du Haut Atlas aux Balkans, des Taurus à la Corse et aux Pyrénées orientales, chaque ligne est travaillée en amont. Trois semaines à un mois avant le départ, la neige et la météo décideront de celle qui sera skiée.",
   tabsLabel: "Choisir un plan",
   disclaimer:
     "Itinéraires indicatifs. Le déroulement des étapes peut évoluer selon l’enneigement, les conditions nivologiques et météorologiques et l’ouverture des hébergements.",

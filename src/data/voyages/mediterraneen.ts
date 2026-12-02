@@ -35,7 +35,7 @@ export const mediterraneen: Voyage = {
   info: {
     label: "Informations",
     fields: [
-      { label: "Destination", value: "choisie quelques jours ou semaines avant le départ selon les conditions" },
+      { label: "Destination", value: "choisie trois semaines à un mois avant le départ selon les conditions" },
       { label: "Plans préparés", value: "A Corse, B Maroc (Haut Atlas), C Bulgarie (Rila et Pirin), D Turquie, E Pyrénées orientales" },
       { label: "Durée", value: "10 jours / 9 nuits, dont 7 à 8 jours de ski" },
       { label: "Dates", value: "du vendredi 5 au dimanche 14 mars 2027" },
@@ -58,7 +58,7 @@ export const mediterraneen: Voyage = {
     eyebrow: "Destinations possibles",
     title: "Une date fixe. Le meilleur massif du moment.",
     intro:
-      "Quelques jours ou semaines avant le départ, nous comparerons l’enneigement, la stabilité du manteau neigeux et la météo. Le voyage prendra alors la direction du massif offrant la meilleure combinaison entre qualité du ski, itinérance et présence de la mer. La Corse est le plan A, mais la destination définitive pourra être un autre massif selon les conditions.",
+      "Trois semaines à un mois avant le départ, nous comparerons l’enneigement, la stabilité du manteau neigeux et la météo. Le voyage prendra alors la direction du massif offrant la meilleure combinaison entre qualité du ski, itinérance et présence de la mer. La Corse est le plan A, mais la destination définitive pourra être un autre massif selon les conditions.",
     gpx: "/gpx/corse-alta-strada-2027.gpx",
     mapTitle:
       "Trace indicative de l’Alta Strada en Corse (Cinto et Rotondo) — plan A, la destination définitive dépendra de l’enneigement",
@@ -142,7 +142,7 @@ export const mediterraneen: Voyage = {
       "Départ de Genève au milieu de la nuit, et à midi, nous mangions un tajine dans les rues d’Imlil, ville porte du Toubkal. Il a neigé pendant deux jours, et ce matin, l’ambiance est irréelle. Comme le sera tout le voyage dans ce pays où la neige est rare !",
       "Je veux skier à nouveau dans ces pays, mais impossible d’y planifier des voyages classiques : une date, un itinéraire.",
       "Alors, à défaut d’organiser la surprise du Père Neige cette année, je tente la surprise du Ski Med.",
-      "Une date, mais 10 destinations possibles, et un choix une ou deux semaines avant le départ.",
+      "Une date, mais 10 destinations possibles, et un choix trois semaines à un mois avant le départ.",
       "Corse, Pyrénées-Orientales, Asturies en Espagne, Maroc, Abruzzes en Italie, Crète en Grèce, Bulgarie et Turquie. Sans oublier l’Algérie si un jour la diplomatie se détend et que les visas disparaissent, et le Liban si la guerre cesse pour de bon.",
       "Pour cette année, cinq lignes sont préparées :",
       "Plan A : Corse<br>Plan B : Maroc<br>Plan C : Bulgarie<br>Plan D : Turquie<br>Plan E : Pyrénées orientales",
