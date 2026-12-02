@@ -446,6 +446,16 @@ export const grece: Carnet = {
         photos: [photos.pindeSmolikasPadesGroupeEnTraversee, photos.pindeSmolikasPadesSommetEnneige],
       },
     ],
+    // Publié dans Alpine Mag le 4 novembre 2026 (newsletter de décembre 2026).
+    sourceNote: {
+      text: "Ce voyage est aussi raconté dans Alpine Mag.",
+      linkLabel: "Lire l'article",
+      href: "https://alpinemag.fr/raid-ski-rando-grece-montagnes-epire-yann-borgnet/",
+    },
+    // Suite éditoriale : Ski Med est né de l'incertitude de ce voyage.
+    closingLinks: [
+      { label: "Ski Med, un raid méditerranéen dont la neige choisit la destination →", href: "/raid-ski-mediterraneen-2027/" },
+    ],
   },
   portfolio: {
     eyebrow: "Portfolio",

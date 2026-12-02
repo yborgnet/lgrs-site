@@ -15,6 +15,7 @@ import { dammastockTitlis, indexCover as titlisCover } from "./dammastock-titlis
 import { traverseeDammastock2023, indexCover as dammastock2023Cover } from "./traversee-dammastock-2023";
 import { ecrinsTourDesAgneaux2025, indexCover as agneaux2025Cover } from "./ecrins-tour-des-agneaux-2025";
 import { verwall, indexCover as verwallCover } from "./verwall";
+import { premiereNeige2026, indexCover as premiereNeigeCover } from "./premiere-neige-2026";
 
 /**
  * Source unique pour la page listing /carnets-de-voyage-ski/ : chaque entrée
@@ -83,6 +84,13 @@ function toSummary(
 }
 
 export const carnets: CarnetSummary[] = [
+  // Billet de terrain (format court, récit de la newsletter de décembre 2026).
+  toSummary(premiereNeige2026, {
+    excerpt:
+      "Reprendre le ski de randonnée en début d'hiver : brasser à Saint-Rhémy, sonder le manteau neigeux, dormir au bivouac du Mont-Fallère.",
+    cover: { ...premiereNeigeCover, position: "center 70%" },
+    zones: ["alpes"],
+  }),
   toSummary(bernina, {
     // Même résumé validé que la section Carnets de la homepage.
     excerpt:
