@@ -4,26 +4,64 @@
  *
  * Sources : topo rédigé par Yann (Google Doc « Last Chance Tourism », février 2024)
  * et article Alpine Mag du 16 février 2024 (altitude, cordée, retour par le
- * Montenvers). Photo de la face et topo annoté : Yann Borgnet (déc. 2026,
- * charte du site). Hauteur = somme des longueurs du topo (440 m).
+ * Montenvers). Topo annoté : Yann Borgnet (déc. 2026, charte du site), proposé au
+ * téléchargement. Récit intégral et 42 photos du Drive (3 originaux de plus de
+ * 10 Mo non récupérés : DJI_0849, DJI_0850, DJI_0852).
+ * Hauteur = somme des longueurs du topo (440 m).
  */
-import type { VoieTopo } from "./types";
+import type { TopoPhoto, VoieTopo } from "./types";
+import photosData from "./last-chance-tourism-pointe-de-la-noire.photos.json";
+import { recitTitle, recitParagraphs, recitSignature } from "./last-chance-tourism-pointe-de-la-noire.recit";
+
+/** Photos du Drive « Last Chance tourism Site web » : titre, texte alternatif et
+ *  description lus dans les métadonnées XMP des JPEG originaux (non traduits). */
+type PhotoData = (typeof photosData)[number];
+const byFile = new Map<string, PhotoData>(photosData.map((p) => [p.source_filename, p]));
+const fr3 = (t: string) => ({ fr: t, en: t, it: t });
+function photo(file: string, extra: Partial<TopoPhoto> = {}): TopoPhoto {
+  const p = byFile.get(file);
+  if (!p) throw new Error(`Photo absente : ${file}`);
+  return {
+    src: p.src,
+    small: { src: p.srcSmall, width: p.widthSmall },
+    alt: fr3(p.alt),
+    caption: fr3(p.description),
+    width: p.width,
+    height: p.height,
+    textLang: "fr",
+    ...extra,
+  };
+}
+
+/** Sélection d'ouverture de la galerie : approche, face, glace, mixte, vues plongeantes. */
+const featured = [
+  "DSC03212_yann_borgnet.jpg",
+  "DJI_0866.jpeg",
+  "DSC03268_yann_borgnet.jpg",
+  "DJI_0861.jpeg",
+  "2F5698D5-9E01-4698-B10A-230D79CF1EF6 2.JPG",
+  "DSC03542_yann_borgnet.jpg",
+  "DJI_0846.jpeg",
+  "DSC03378_yann_borgnet.jpg",
+];
+/** Toutes les autres, dans l'ordre de la journée (approche, drone, appareil photo, téléphone). */
+const rest = [
+  "DSC03222_yann_borgnet.jpg", "DSC03244_yann_borgnet.jpg",
+  "DJI_0809.jpeg", "DJI_0810.jpeg", "DJI_0813.jpeg", "DJI_0816.jpeg", "DJI_0818.jpeg", "DJI_0819.jpeg",
+  "DJI_0822.jpeg", "DJI_0824.jpeg", "DJI_0828.jpeg", "DJI_0830.jpeg", "DJI_0831.jpeg", "DJI_0833.jpeg",
+  "DJI_0834.jpeg", "DJI_0836.jpeg", "DJI_0838.jpeg", "DJI_0843.jpeg", "DJI_0853.jpeg", "DJI_0855.jpeg",
+  "DJI_0856.jpeg", "DJI_0856 (1).jpeg", "DJI_0858.jpeg", "DJI_0860.jpeg", "DJI_0868.jpeg",
+  "DSC03310_yann_borgnet.jpg", "DSC03338_yann_borgnet.jpg", "DSC03380_yann_borgnet.jpg", "DSC03425_yann_borgnet.jpg",
+  "DSC03474_yann_borgnet.jpg", "DSC03489_yann_borgnet-1.jpg", "DSC03528_yann_borgnet.jpg",
+  "381714AF-70C6-48E7-A951-4B85BEDA2715 2.JPG", "A6D4FF73-E183-456B-B81D-48BE81E0B28F 2.JPG",
+];
+if (new Set([...featured, ...rest]).size !== photosData.length) throw new Error("Galerie : photo oubliée ou en double");
 
 export const lastChance: VoieTopo = {
   type: "voie",
   slug: "last-chance-tourism-pointe-de-la-noire",
   updated: "2026-12-02",
-  photoHero: {
-    src: "/photos/Last chance tourism/last-chance-tourism-pointe-de-la-noire-face.jpg",
-    alt: {
-      fr: "Face de la Pointe 3 386 m de la Noire en hiver, filet de glace dans le dièdre à droite du pilier, au-dessus de la Vallée Blanche",
-      en: "Face of Point 3,386 m of the Noire in winter, a thin ice line in the corner right of the pillar, above the Vallée Blanche",
-      it: "Parete della Punta 3.386 m della Noire in inverno, filo di ghiaccio nel diedro a destra del pilastro, sopra la Vallée Blanche",
-    },
-    caption: { fr: "", en: "", it: "" },
-    width: 2000,
-    height: 1333,
-  },
+  photoHero: photo("DSC03222_yann_borgnet.jpg", { position: "62% 70%" }),
   schema: {
     src: "/photos/Last chance tourism/last-chance-tourism-topo-pointe-de-la-noire.jpg",
     alt: {
@@ -39,6 +77,27 @@ export const lastChance: VoieTopo = {
     width: 1800,
     height: 1200,
   },
+  download: {
+    src: "/photos/Last chance tourism/last-chance-tourism-topo-pointe-de-la-noire.jpg",
+    filename: "topo-last-chance-tourism-pointe-de-la-noire.jpg",
+  },
+  recit: {
+    lang: "fr",
+    title: recitTitle,
+    blocks: [
+      { paragraphs: recitParagraphs.slice(0, 1), photos: [photo("DSC03244_yann_borgnet.jpg"), photo("DJI_0856 (1).jpeg")] },
+      { paragraphs: recitParagraphs.slice(1, 3), photos: [photo("DSC03489_yann_borgnet-1.jpg")] },
+      { paragraphs: recitParagraphs.slice(3, 6), photos: [photo("DSC03268_yann_borgnet.jpg")] },
+      { paragraphs: recitParagraphs.slice(6) },
+    ],
+    signature: recitSignature,
+    article: {
+      href: "https://alpinemag.fr/nouvelle-goulotte-reflexion-alpinisme-derniere-chance-montenvers-yann-borgnet/",
+      label: { fr: "Lire l’article dans Alpine Mag", en: "Read the article in Alpine Mag (in French)", it: "Leggi l’articolo su Alpine Mag (in francese)" },
+    },
+  },
+  gallery: [...featured, ...rest].map((f) => photo(f)),
+  galleryFeatured: featured.length,
   name: { fr: "Last chance tourism", en: "Last chance tourism", it: "Last chance tourism" },
   subtitle: {
     fr: "Une goulotte ouverte en 2024 à la Pointe de la Noire",

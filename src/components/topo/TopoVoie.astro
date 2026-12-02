@@ -10,7 +10,8 @@ import "../../styles/topo.css";
 import { withBase } from "../../lib/url";
 import { getLang, localizedHref, routeFor } from "../../i18n/utils";
 import { topoUi, locales } from "../../i18n/topo";
-import type { VoieTopo } from "../../data/topos/types";
+import type { TopoPhoto, VoieTopo } from "../../data/topos/types";
+import { statSync } from "node:fs";
 
 type Props = { topo: VoieTopo };
 const { topo } = Astro.props;
@@ -20,6 +21,27 @@ const nf = new Intl.NumberFormat(locales[lang], { useGrouping: "always" });
 const date = (iso: string) => new Intl.DateTimeFormat(locales[lang], { day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
 const canonical = `https://lesgrandsraidsaski.com${routeFor(lang, `/topos/${topo.slug}/`)}`;
 const photo = topo.photoHero;
+
+// Variantes responsives : les chemins contiennent des espaces, encodés pour srcset.
+const srcsetOf = (p: TopoPhoto) =>
+  p.small ? `${encodeURI(withBase(p.small.src))} ${p.small.width}w, ${encodeURI(withBase(p.src))} ${p.width}w` : undefined;
+// Texte alternatif non traduit : on le signale dans la langue de la page.
+const altLang = (p: TopoPhoto) => (p.textLang && p.textLang !== lang ? p.textLang : undefined);
+
+// Topo à télécharger : format et poids mesurés sur le fichier publié (public/).
+const dl = topo.download
+  ? (() => {
+      const bytes = statSync(new URL(`../../../public${topo.download!.src}`, import.meta.url)).size;
+      const ext = topo.download!.src.split(".").pop()!.toUpperCase().replace("JPEG", "JPG");
+      const size = bytes >= 1e6
+        ? `${new Intl.NumberFormat(locales[lang], { maximumFractionDigits: 1 }).format(bytes / 1e6)} ${lang === "en" ? "MB" : "Mo"}`
+        : `${Math.round(bytes / 1e3)} ${lang === "en" ? "KB" : lang === "it" ? "KB" : "Ko"}`;
+      return { href: withBase(topo.download!.src), filename: topo.download!.filename, ext, size };
+    })()
+  : null;
+const dlLabel = dl ? (dl.ext === "PDF" ? `${u.download} (PDF)` : u.download) : "";
+const recit = topo.recit;
+const featuredCount = topo.gallery ? Math.min(topo.galleryFeatured ?? topo.gallery.length, topo.gallery.length) : 0;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -39,12 +61,23 @@ const jsonLd = {
 
   <main class="topo">
     <section class:list={["topo-hero", { "topo-hero--plain": !photo }]}>
-      {photo && <img class="topo-hero__img" src={withBase(photo.src)} alt={photo.alt[lang]} width={photo.width} height={photo.height} fetchpriority="high" />}
+      {photo && <img class="topo-hero__img" src={withBase(photo.src)} srcset={srcsetOf(photo)} sizes="100vw" alt={photo.alt[lang]} lang={altLang(photo)} width={photo.width} height={photo.height} fetchpriority="high" style={photo.position ? `object-position: ${photo.position}` : undefined} />}
       {photo && <div class="topo-hero__veil"></div>}
       <div class="site-shell topo-hero__inner">
         <p class="topo-badge">{u.badge} · {u.voie}</p>
         <h1 class="topo-hero__title">{topo.name[lang]}</h1>
         <p class="topo-hero__sub">{topo.subtitle[lang]}</p>
+        {(dl || recit) && (
+          <div class="topo-actions">
+            {dl && (
+              <a class="topo-btn topo-btn--light topo-btn--download" href={dl.href} download={dl.filename}>
+                <span>{dlLabel}</span>
+                <span class="topo-btn__meta topo-mono">{dl.ext} · {dl.size}</span>
+              </a>
+            )}
+            {recit && <a class="topo-actions__link" href="#recit">{u.readRecit} <span aria-hidden="true">↓</span></a>}
+          </div>
+        )}
         <p class="topo-hero__where topo-mono">{topo.massif[lang]} · {topo.country[lang]}</p>
         <ul class="topo-keys topo-mono">
           <li><strong>{nf.format(topo.lengthM)}</strong> {u.lengthUnit}</li>
@@ -87,6 +120,14 @@ const jsonLd = {
           </a>
           {topo.schema.caption[lang] && <figcaption class="topo-mono">{topo.schema.caption[lang]}</figcaption>}
         </figure>
+        {dl && (
+          <p class="topo-schema__download">
+            <a class="topo-btn topo-btn--download" href={dl.href} download={dl.filename}>
+              <span>{dlLabel}</span>
+              <span class="topo-btn__meta topo-mono">{dl.ext} · {dl.size}</span>
+            </a>
+          </p>
+        )}
       </div>
     </section>
     )}
@@ -135,21 +176,72 @@ const jsonLd = {
     </section>
     )}
 
+    {recit && (
+    <section class="ed-section ed-section--white topo-section carnet-flow topo-recit-full" id="recit" data-carnet-gallery>
+      <div class="site-shell">
+        <p class="ed-eyebrow">{u.recit}</p>
+        <h2 class="ed-h2">{u.recitTitle}</h2>
+        <div lang={recit.lang}>
+          {recit.lang !== lang && u.recitLangNote && <p class="topo-recit-full__note topo-mono" lang={lang}>{u.recitLangNote}</p>}
+          <h3 class="carnet-flow__title">{recit.title}</h3>
+          <div class="carnet-flow__body" data-lightbox-gallery>
+            {recit.blocks.map((block) => (
+              <div class="carnet-flow__chunk">
+                <div class="carnet-flow__text">
+                  {block.paragraphs.map((para) => <p>{para}</p>)}
+                </div>
+                {block.photos && block.photos.length > 0 && (
+                  <div class="carnet-flow__rail">
+                    {block.photos.map((p) => (
+                      <figure class="carnet-flow__item carnet-flow__item--wide">
+                        <button type="button" class="carnet-story__photo-trigger" data-lightbox-trigger data-caption={p.caption[lang]}>
+                          <img src={withBase(p.src)} srcset={srcsetOf(p)} sizes="(min-width: 1000px) 520px, 100vw" alt={p.alt[lang]} width={p.width} height={p.height} loading="lazy" decoding="async" />
+                        </button>
+                        <figcaption class="topo-recit-full__caption">{p.caption[lang]}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+          <p class="topo-recit-full__signature"><em>{recit.signature}</em></p>
+        </div>
+        {recit.article && (
+          <p class="topo-recit-full__article">
+            <a class="topo-btn topo-btn--outline" href={recit.article.href} target="_blank" rel="noopener">{recit.article.label[lang]} <span aria-hidden="true">↗</span></a>
+          </p>
+        )}
+      </div>
+      <CarnetLightbox />
+    </section>
+    )}
+
     {topo.gallery && topo.gallery.length > 0 && (
     <section class="ed-section ed-section--white topo-section" id="galerie" data-carnet-gallery>
       <div class="site-shell">
         <p class="ed-eyebrow">{u.gallery}</p>
         <h2 class="ed-h2">{u.galleryTitle}</h2>
-        <div class="topo-gallery" data-lightbox-gallery>
-          {topo.gallery.map((p) => (
-            <figure class:list={["topo-gallery__item", { "is-wide": p.wide, "is-portrait": p.height > p.width }]}>
-              <button type="button" data-lightbox-trigger data-caption={p.caption[lang]}>
-                <img src={withBase(p.src)} alt={p.alt[lang]} width={p.width} height={p.height} loading="lazy" decoding="async" />
-              </button>
-              <figcaption class="topo-mono">{p.caption[lang]}</figcaption>
-            </figure>
-          ))}
-        </div>
+        {[topo.gallery.slice(0, featuredCount), topo.gallery.slice(featuredCount)].map((group, gi) => group.length > 0 && (
+          <div class:list={["topo-gallery", { "topo-gallery--more": gi === 1, "topo-gallery--tiles": group.every((p) => p.small) }]} id={gi === 1 ? "galerie-suite" : undefined} hidden={gi === 1} data-lightbox-gallery>
+            {group.map((p) => (
+              <figure class:list={["topo-gallery__item", { "is-wide": p.wide, "is-portrait": p.height > p.width }]} lang={altLang(p)}>
+                <button type="button" data-lightbox-trigger data-caption={p.caption[lang]}>
+                  <img src={withBase(p.src)} srcset={srcsetOf(p)} sizes="(min-width: 1100px) 25vw, 50vw" alt={p.alt[lang]} width={p.width} height={p.height} loading="lazy" decoding="async" />
+                </button>
+                {!p.small && <figcaption class="topo-mono">{p.caption[lang]}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        ))}
+        {topo.gallery.length > featuredCount && (
+          <>
+            <p class="topo-gallery__more">
+              <button type="button" class="topo-btn topo-btn--outline" aria-expanded="false" aria-controls="galerie-suite" data-gallery-more data-more={`${u.galleryAll} (${topo.gallery.length})`} data-less={u.galleryLess}>{u.galleryAll} ({topo.gallery.length})</button>
+            </p>
+            <noscript><style>{`.topo-gallery--more[hidden]{display:grid!important}.topo-gallery__more{display:none}`}</style></noscript>
+          </>
+        )}
       </div>
       <CarnetLightbox />
     </section>
@@ -170,3 +262,18 @@ const jsonLd = {
 
   <TopoFooter />
 </BaseLayout>
+
+<script>
+  // « Voir toutes les photos » : dévoile la suite de la galerie (sans JS, tout reste visible).
+  document.querySelectorAll<HTMLButtonElement>("[data-gallery-more]").forEach((btn) => {
+    const more = document.getElementById(btn.getAttribute("aria-controls") ?? "");
+    if (!more) return;
+    btn.addEventListener("click", () => {
+      const open = more.hidden;
+      more.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? btn.dataset.less! : btn.dataset.more!;
+      if (!open) btn.closest("section")?.scrollIntoView({ block: "start" });
+    });
+  });
+</script>

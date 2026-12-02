@@ -881,3 +881,127 @@
 .topo-schema__fig img { display: block; width: 100%; height: auto; transition: transform .4s ease; }
 .topo-schema__fig a:hover img { transform: scale(1.01); }
 .topo-schema__fig figcaption { margin-top: 12px; color: rgba(11, 11, 10, .6); }
+
+/* Topo téléchargeable : bouton principal dans le hero, répété sous l'aperçu. */
+.topo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  margin: 6px 0 30px;
+}
+.topo-btn--download {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 22px;
+  font-size: 15px;
+}
+.topo-btn--download::before {
+  content: "↓";
+  font-weight: 700;
+}
+.topo-btn__meta {
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+.topo-actions__link {
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  padding-bottom: 3px;
+}
+.topo-actions__link:hover {
+  color: var(--violet-nuit);
+  border-color: var(--violet-nuit);
+}
+.topo-schema__download {
+  margin: 24px 0 0;
+}
+.topo-btn--outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+  cursor: pointer;
+  font-family: inherit;
+}
+.topo-btn--outline:hover {
+  color: var(--white);
+}
+
+/* Récit intégral (topo de voie) : texte à gauche, photos à droite (CarnetStoryFlow). */
+.topo-recit-full .carnet-flow__title {
+  margin-top: 0;
+  max-width: 34ch;
+}
+.topo-recit-full__note {
+  margin: 0 0 18px;
+  color: rgba(11, 11, 10, 0.55);
+}
+.topo-recit-full .carnet-flow__body {
+  margin-top: 48px;
+}
+.topo-recit-full__caption {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(11, 11, 10, 0.6);
+}
+.topo-recit-full__signature {
+  max-width: 58ch;
+  margin: 36px 0 0;
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(11, 11, 10, 0.75);
+}
+.topo-recit-full__article {
+  margin: 40px 0 0;
+}
+
+/* Galerie : sélection d'ouverture, puis « Voir toutes les photos ». */
+.topo-gallery--more {
+  margin-top: 12px;
+}
+.topo-gallery__more {
+  margin: 32px 0 0;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .topo-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .topo-btn--download {
+    white-space: normal;
+  }
+}
+
+/* Galerie en mosaïque régulière (photos sans légende visible) : rangées de hauteur
+   fixe calées sur une vignette 3:2, les verticales couvrent deux rangées. */
+.topo-gallery--tiles {
+  --tile-cols: 4;
+  grid-auto-rows: calc((var(--shell) - (var(--tile-cols) - 1) * 12px) / var(--tile-cols) / 1.5);
+}
+.topo-gallery--tiles .topo-gallery__item,
+.topo-gallery--tiles .topo-gallery__item button {
+  height: 100%;
+}
+.topo-gallery--tiles .topo-gallery__item img,
+.topo-gallery--tiles .topo-gallery__item.is-portrait img {
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+@media (max-width: 960px) {
+  .topo-gallery--tiles {
+    --tile-cols: 2;
+  }
+}
+
+.topo-gallery[hidden] {
+  display: none;
+}

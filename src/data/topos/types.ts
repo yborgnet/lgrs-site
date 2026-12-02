@@ -14,6 +14,12 @@ export type TopoPhoto = {
   height: number;
   /** Plan large : affiché en tête de galerie. */
   wide?: boolean;
+  /** Variante plus légère (srcset), si la photo en a une. */
+  small?: { src: string; width: number };
+  /** Cadrage du hero (object-position), si le centre ne convient pas. */
+  position?: string;
+  /** Langue du texte alternatif et de la légende, s'ils ne sont pas traduits. */
+  textLang?: Lang;
 };
 
 export type TopoPoint = {
@@ -117,6 +123,18 @@ export type VoieTopo = {
   pitches: Pitch[];
   descent: L[];
   gallery?: TopoPhoto[];
+  /** Nombre de photos de la galerie affichées d'emblée ; les suivantes derrière « Voir toutes les photos ». */
+  galleryFeatured?: number;
+  /** Topo personnalisé proposé au téléchargement (chemin sous public/). */
+  download?: { src: string; filename: string };
+  /** Récit intégral, dans sa langue d'origine, avec les photos placées au fil du texte. */
+  recit?: {
+    lang: Lang;
+    title: string;
+    blocks: { paragraphs: string[]; photos?: TopoPhoto[] }[];
+    signature: string;
+    article?: { href: string; label: L };
+  };
   sources: { href: string; label: L }[];
   method: L;
 };
