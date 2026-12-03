@@ -37,7 +37,7 @@ export const premiereNeige2026: Carnet = {
   },
   masthead: {
     eyebrow: "Billet de terrain",
-    title: "VALLÉE D'AOSTE",
+    title: "BIVOUAC BREDY",
     subtitle: "Première neige, piano piano",
     meta: ["Fin novembre 2026", "3 jours de ski", "Saint-Rhémy · Mont-Fallère"],
   },
@@ -93,7 +93,7 @@ export const premiereNeige2026: Carnet = {
   },
   portfolio: {
     eyebrow: "Portfolio",
-    title: "VALLÉE D'AOSTE",
+    title: "BIVOUAC BREDY",
     subtitle: "Première neige, fin novembre 2026",
     photos: [aube, lueurs, crete, trace, bivouac],
     initialPortfolioCount: 5,
