@@ -14,6 +14,8 @@ const cap = { fr: "Oltre l'invisibile · ouverture, septembre 2023", en: "Oltre 
 export const oltre: VoieTopo = {
   type: "voie",
   slug: "oltre-l-invisibile-sass-maor",
+  discipline: "terrain-aventure",
+  origin: "ouverture",
   updated: "2026-11-23",
   photoHero: {
     src: `${P}dsc02034.jpg`,

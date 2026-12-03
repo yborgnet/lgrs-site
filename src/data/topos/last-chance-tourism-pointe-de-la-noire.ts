@@ -60,6 +60,8 @@ if (new Set([...featured, ...rest]).size !== photosData.length) throw new Error(
 export const lastChance: VoieTopo = {
   type: "voie",
   slug: "last-chance-tourism-pointe-de-la-noire",
+  discipline: "alpinisme",
+  origin: "ouverture",
   updated: "2026-12-02",
   photoHero: photo("DSC03222_yann_borgnet.jpg", { position: "62% 70%" }),
   schema: {

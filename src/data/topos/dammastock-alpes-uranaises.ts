@@ -23,6 +23,8 @@ const AC = { fr: "à compléter", en: "to be completed", it: "da completare" };
 
 export const dammastock: Topo = {
   slug: "dammastock-alpes-uranaises",
+  discipline: "ski",
+  origin: "redecouverte",
   updated: "2026-11-23",
   photoHero: {
     src: "/photos/Suisse Titlis/suisse-dammastock-titlis-ski-randonnee-dsc09268-026.jpg",

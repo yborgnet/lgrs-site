@@ -24,6 +24,8 @@ const BIVOUAC = {
 
 export const chateleysine: Topo = {
   slug: "chateleysine-vallee-aoste",
+  discipline: "ski",
+  origin: "redecouverte",
   updated: "2026-11-23",
   photoHero: {
     src: "/photos/Italie Chateleysine/italie-chateleysine-ski-randonnee-dsc02563-010.jpg",

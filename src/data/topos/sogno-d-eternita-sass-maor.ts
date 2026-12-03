@@ -11,6 +11,8 @@ import type { VoieTopo } from "./types";
 export const sogno: VoieTopo = {
   type: "voie",
   slug: "sogno-d-eternita-sass-maor",
+  discipline: "terrain-aventure",
+  origin: "ouverture",
   updated: "2026-11-23",
   name: { fr: "Sogno d'eternità", en: "Sogno d'eternità", it: "Sogno d'eternità" },
   subtitle: {

@@ -20,6 +20,9 @@ const seo = {
   it: { title: "Topo: grandi traversate con gli sci e vie aperte | Les Grands Raids à Ski", description: "Topo di grandi traversate scialpinistiche e di vie aperte da Yann Borgnet: mappe, tracce GPX, tappe, dislivelli, rifugi e contatti. Informazioni per preparare un raid con gli sci." },
 }[lang];
 const [t1, t2] = u.indexTitle.split(", ");
+const disciplines = ["ski", "alpinisme", "terrain-aventure", "grande-voie"] as const;
+const origins = ["ouverture", "redecouverte"] as const;
+const count = (key: "discipline" | "origin", v: string) => topos.filter((t) => t[key] === v).length;
 ---
 
 <BaseLayout title={seo.title} description={seo.description} canonical={canonical} ogImage={topos.find((t) => t.photoHero)?.photoHero?.src}>
@@ -34,19 +37,33 @@ const [t1, t2] = u.indexTitle.split(", ");
     </section>
     <section class="ed-section ed-section--white">
       <div class="site-shell">
-        <ul class="topo-cards">
+        <div class="topo-filters" role="group" aria-label={u.filterLabel}>
+          <div class="topo-filters__row" data-filter-group="discipline">
+            <button type="button" class="topo-chip" aria-pressed="true" data-value="">{u.filterAll}</button>
+            {disciplines.map((d) => (
+              <button type="button" class="topo-chip" aria-pressed="false" data-value={d}>{u.disciplines[d]} <span class="topo-chip__n">{count("discipline", d)}</span></button>
+            ))}
+          </div>
+          <div class="topo-filters__row" data-filter-group="origin">
+            <button type="button" class="topo-chip" aria-pressed="true" data-value="">{u.filterAllOrigins}</button>
+            {origins.map((o) => (
+              <button type="button" class="topo-chip" aria-pressed="false" data-value={o}>{u.origins[o]} <span class="topo-chip__n">{count("origin", o)}</span></button>
+            ))}
+          </div>
+        </div>
+        <ul class="topo-cards" data-topo-cards>
           {topos.map((t) => (
-            <li class="topo-card">
+            <li class="topo-card" data-discipline={t.discipline} data-origin={t.origin}>
               <a href={localizedHref(lang, `/topos/${t.slug}/`)}>
                 {t.photoHero ? (
                   <div class="topo-card__media">
                     <img src={withBase(t.photoHero.src)} alt={t.photoHero.alt[lang]} width={t.photoHero.width} height={t.photoHero.height} loading="lazy" decoding="async" />
-                    <span class="topo-badge">{u.badge}{t.type === "voie" ? ` · ${u.voie}` : ""}</span>
+                    <span class="topo-badge">{u.disciplines[t.discipline]}</span>
                   </div>
                 ) : (
                   <div class="topo-card__media topo-card__media--plain">
                     <span>{t.summit.name}</span>
-                    <span class="topo-badge">{u.badge} · {u.voie}</span>
+                    <span class="topo-badge">{u.disciplines[t.discipline]}</span>
                   </div>
                 )}
                 <h2>{t.name[lang]}</h2>
@@ -73,8 +90,32 @@ const [t1, t2] = u.indexTitle.split(", ");
             </li>
           ))}
         </ul>
+        <p class="topo-filters__empty" data-topo-empty hidden>{u.filterEmpty}</p>
       </div>
     </section>
   </main>
   <TopoFooter />
 </BaseLayout>
+
+<script>
+  // Filtres de l'index : discipline ET origine (sans JS, tous les topos restent affichés).
+  const state: Record<string, string> = { discipline: "", origin: "" };
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-topo-cards] > li")];
+  const empty = document.querySelector<HTMLElement>("[data-topo-empty]");
+  document.querySelectorAll<HTMLElement>("[data-filter-group]").forEach((group) => {
+    const key = group.dataset.filterGroup!;
+    group.querySelectorAll<HTMLButtonElement>("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state[key] = btn.dataset.value ?? "";
+        group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        let shown = 0;
+        cards.forEach((c) => {
+          const ok = Object.entries(state).every(([k, v]) => !v || c.dataset[k] === v);
+          c.hidden = !ok;
+          if (ok) shown++;
+        });
+        if (empty) empty.hidden = shown > 0;
+      });
+    });
+  });
+</script>

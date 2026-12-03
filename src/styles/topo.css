@@ -1005,3 +1005,50 @@
 .topo-gallery[hidden] {
   display: none;
 }
+
+/* Index des topos : filtres par discipline et par origine. */
+.topo-filters {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 40px;
+}
+.topo-filters__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.topo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.topo-chip:hover {
+  border-color: var(--ink);
+}
+.topo-chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+.topo-chip__n {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: .55;
+}
+.topo-cards > li[hidden] {
+  display: none;
+}
+.topo-filters__empty {
+  margin: 0;
+  color: rgba(11, 11, 10, .6);
+}

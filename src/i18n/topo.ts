@@ -3,7 +3,10 @@ import type { Lang } from "./ui";
 /** Libellés de la section Topos (gabarit + index). */
 export const topoUi = {
   fr: {
-    voie: "Voie", opening: "Ouverture", pitches: "Longueurs", pitchesTitle: "Longueur par longueur.", pitch: "L",
+    voie: "Voie", opening: "Ouverture",
+    disciplines: { ski: "Ski", alpinisme: "Alpinisme", "terrain-aventure": "Terrain d’av", "grande-voie": "Grande voie" },
+    origins: { ouverture: "Ouvertures", redecouverte: "Voies redécouvertes" },
+    filterAll: "Tout", filterAllOrigins: "Toutes", filterLabel: "Filtrer les topos", filterEmpty: "Aucun topo pour ce filtre pour l’instant.", pitches: "Longueurs", pitchesTitle: "Longueur par longueur.", pitch: "L",
     descent: "Descente", descentTitle: "Redescendre.", sources: "Sources", opened: "ouverture", lengthUnit: "m de voie",
     voieDisclaimer: "Informations indicatives. Conditions de glace et de rocher à vérifier avant de partir.",
     voieCtaTitle: "Grimper cette voie avec un guide.", voieCtaText: "Pour une grande voie, une course d'alpinisme ou une goulotte avec Yann, prenez contact.",
@@ -34,7 +37,10 @@ export const topoUi = {
     gpsNote: "point de la trace GPX",
   },
   en: {
-    voie: "Route", opening: "First ascent", pitches: "Pitches", pitchesTitle: "Pitch by pitch.", pitch: "P",
+    voie: "Route", opening: "First ascent",
+    disciplines: { ski: "Ski", alpinisme: "Mountaineering", "terrain-aventure": "Trad", "grande-voie": "Multi-pitch" },
+    origins: { ouverture: "First ascents", redecouverte: "Rediscovered routes" },
+    filterAll: "All", filterAllOrigins: "All", filterLabel: "Filter topos", filterEmpty: "No topo for this filter yet.", pitches: "Pitches", pitchesTitle: "Pitch by pitch.", pitch: "P",
     descent: "Descent", descentTitle: "Getting down.", sources: "Sources", opened: "first ascent", lengthUnit: "m route",
     voieDisclaimer: "Information for guidance only. Check ice and rock conditions before setting off.",
     voieCtaTitle: "Climb this route with a guide.", voieCtaText: "For a big wall, a mountaineering route or an ice gully with Yann, get in touch.",
@@ -65,7 +71,10 @@ export const topoUi = {
     gpsNote: "point on the GPX track",
   },
   it: {
-    voie: "Via", opening: "Apertura", pitches: "Tiri", pitchesTitle: "Tiro per tiro.", pitch: "L",
+    voie: "Via", opening: "Apertura",
+    disciplines: { ski: "Sci", alpinisme: "Alpinismo", "terrain-aventure": "Terreno d’avventura", "grande-voie": "Via lunga" },
+    origins: { ouverture: "Aperture", redecouverte: "Vie riscoperte" },
+    filterAll: "Tutto", filterAllOrigins: "Tutte", filterLabel: "Filtra i topo", filterEmpty: "Ancora nessun topo per questo filtro.", pitches: "Tiri", pitchesTitle: "Tiro per tiro.", pitch: "L",
     descent: "Discesa", descentTitle: "Scendere.", sources: "Fonti", opened: "apertura", lengthUnit: "m di via",
     voieDisclaimer: "Informazioni indicative. Verificare le condizioni di ghiaccio e roccia prima di partire.",
     voieCtaTitle: "Salire questa via con una guida.", voieCtaText: "Per una grande via, una salita di alpinismo o una goulotte con Yann, contattatemi.",

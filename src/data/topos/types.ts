@@ -67,8 +67,15 @@ export type TopoHut = {
   verified: string;
 };
 
+/** Catégorie affichée sur les vignettes de l'index et utilisée par ses filtres. */
+export type Discipline = "ski" | "alpinisme" | "terrain-aventure" | "grande-voie";
+/** Ouverture (première ascension de Yann) ou itinéraire existant redécouvert. */
+export type Origin = "ouverture" | "redecouverte";
+
 export type Topo = {
   type?: "traversee";
+  discipline: Discipline;
+  origin: Origin;
   slug: string;
   updated: string;
   photoHero: TopoPhoto;
@@ -104,6 +111,8 @@ export type Pitch = {
 /** Topo de voie (goulotte, couloir, ligne d'alpinisme) : pas de trace GPX ni d'étapes. */
 export type VoieTopo = {
   type: "voie";
+  discipline: Discipline;
+  origin: Origin;
   slug: string;
   updated: string;
   photoHero?: TopoPhoto;
