@@ -5,7 +5,7 @@ export const topoUi = {
   fr: {
     voie: "Voie", opening: "Ouverture",
     disciplines: { ski: "Ski", alpinisme: "Alpinisme", "terrain-aventure": "Terrain d’av", "grande-voie": "Grande voie" },
-    origins: { ouverture: "Ouvertures", redecouverte: "Voies redécouvertes" },
+    origins: { ouverture: "Ouvertures", redecouverte: "Redécouvertes" },
     filterAll: "Tout", filterAllOrigins: "Toutes", filterLabel: "Filtrer les topos", filterEmpty: "Aucun topo pour ce filtre pour l’instant.", pitches: "Longueurs", pitchesTitle: "Longueur par longueur.", pitch: "L",
     descent: "Descente", descentTitle: "Redescendre.", sources: "Sources", opened: "ouverture", lengthUnit: "m de voie",
     voieDisclaimer: "Informations indicatives. Conditions de glace et de rocher à vérifier avant de partir.",
