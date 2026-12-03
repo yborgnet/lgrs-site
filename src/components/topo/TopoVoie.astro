@@ -64,7 +64,7 @@ const jsonLd = {
       {photo && <img class="topo-hero__img" src={withBase(photo.src)} srcset={srcsetOf(photo)} sizes="100vw" alt={photo.alt[lang]} lang={altLang(photo)} width={photo.width} height={photo.height} fetchpriority="high" style={photo.position ? `object-position: ${photo.position}` : undefined} />}
       {photo && <div class="topo-hero__veil"></div>}
       <div class="site-shell topo-hero__inner">
-        <p class="topo-badge">{u.badge} · {u.voie}</p>
+        <p class="topo-badge">{u.badge} · {u.opening}</p>
         <h1 class="topo-hero__title">{topo.name[lang]}</h1>
         <p class="topo-hero__sub">{topo.subtitle[lang]}</p>
         {(dl || recit) && (
@@ -116,7 +116,6 @@ const jsonLd = {
           <a href={withBase(topo.schema.src)} target="_blank" rel="noopener" aria-label={u.schemaOpen}>
             <img src={withBase(topo.schema.src)} alt={topo.schema.alt[lang]} width={topo.schema.width} height={topo.schema.height} loading="lazy" decoding="async" />
           </a>
-          {topo.schema.caption[lang] && <figcaption class="topo-mono">{topo.schema.caption[lang]}</figcaption>}
         </figure>
         {dl && (
           <p class="topo-schema__download">
@@ -189,10 +188,9 @@ const jsonLd = {
                   <div class="carnet-flow__rail">
                     {block.photos.map((p) => (
                       <figure class="carnet-flow__item carnet-flow__item--wide">
-                        <button type="button" class="carnet-story__photo-trigger" data-lightbox-trigger data-caption={p.caption[lang]}>
+                        <button type="button" class="carnet-story__photo-trigger" data-lightbox-trigger>
                           <img src={withBase(p.src)} srcset={srcsetOf(p)} sizes="(min-width: 1000px) 520px, 100vw" alt={p.alt[lang]} width={p.width} height={p.height} loading="lazy" decoding="async" />
                         </button>
-                        <figcaption class="topo-recit-full__caption">{p.caption[lang]}</figcaption>
                       </figure>
                     ))}
                   </div>
@@ -220,10 +218,9 @@ const jsonLd = {
           <div class:list={["topo-gallery", { "topo-gallery--more": gi === 1, "topo-gallery--tiles": group.every((p) => p.small) }]} id={gi === 1 ? "galerie-suite" : undefined} hidden={gi === 1} data-lightbox-gallery>
             {group.map((p) => (
               <figure class:list={["topo-gallery__item", { "is-wide": p.wide, "is-portrait": p.height > p.width }]} lang={altLang(p)}>
-                <button type="button" data-lightbox-trigger data-caption={p.caption[lang]}>
+                <button type="button" data-lightbox-trigger>
                   <img src={withBase(p.src)} srcset={srcsetOf(p)} sizes="(min-width: 1100px) 25vw, 50vw" alt={p.alt[lang]} width={p.width} height={p.height} loading="lazy" decoding="async" />
                 </button>
-                {!p.small && <figcaption class="topo-mono">{p.caption[lang]}</figcaption>}
               </figure>
             ))}
           </div>
