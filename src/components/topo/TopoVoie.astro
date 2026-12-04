@@ -176,7 +176,7 @@ const jsonLd = {
       <div class="site-shell">
         <h2 class="ed-h2">{u.recit}</h2>
         <div lang={recit.lang}>
-          {recit.lang !== lang && u.recitLangNote && <p class="topo-recit-full__note topo-mono" lang={lang}>{u.recitLangNote}</p>}
+          {recit.note ? <p class="topo-recit-full__note topo-mono" lang={lang}>{recit.note[lang]}</p> : recit.lang !== lang && u.recitLangNote && <p class="topo-recit-full__note topo-mono" lang={lang}>{u.recitLangNote}</p>}
           <h3 class="carnet-flow__title">{recit.title}</h3>
           <div class="carnet-flow__body" data-lightbox-gallery>
             {recit.blocks.map((block) => (

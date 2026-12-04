@@ -4,16 +4,18 @@
  *
  * Source : topo des ouvreurs (Google Doc « Sass Maor - Sogno d'eternità », août 2024).
  * Hauteur : somme des longueurs L1-L23 (1 100 m) + 150 m d'arête jusqu'au sommet.
- * Pas de photo de cette ouverture dans le dépôt : page sans image.
+ * Récit : texte de Marco Gianola publié par C.A.M.P., traduit de l'italien
+ * (sognoRecit*), avec son accord ; lien vers l'original.
  */
 import type { VoieTopo } from "./types";
+import { sognoRecitParagraphs as P, sognoRecitSignature, sognoRecitSource, sognoRecitTitle } from "./sogno-d-eternita-sass-maor.recit";
 
 export const sogno: VoieTopo = {
   type: "voie",
   slug: "sogno-d-eternita-sass-maor",
   discipline: "terrain-aventure",
   origin: "ouverture",
-  updated: "2026-11-23",
+  updated: "2026-12-04",
   name: { fr: "Sogno d'eternità", en: "Sogno d'eternità", it: "Sogno d'eternità" },
   subtitle: {
     fr: "Une grande voie de dalle en face Est du Sass Maor",
@@ -98,6 +100,26 @@ export const sogno: VoieTopo = {
     { n: 24, grade: "II/III", lengthM: 150, text: { fr: "150 m faciles pour rejoindre le sommet.", en: "150 m of easy ground to the summit.", it: "150 m facili fino in cima." } },
   ],
   descent: [],
+  recit: {
+    lang: "fr",
+    title: sognoRecitTitle,
+    note: {
+      fr: "Récit de Marco Gianola, traduit de l’italien",
+      en: "Story by Marco Gianola, French translation of the Italian original",
+      it: "Racconto di Marco Gianola, traduzione francese dell’originale italiano",
+    },
+    blocks: [
+      { paragraphs: P.slice(0, 4) },
+      { paragraphs: P.slice(4, 9) },
+      { paragraphs: P.slice(9, 13) },
+      { paragraphs: P.slice(13) },
+    ],
+    signature: sognoRecitSignature,
+    article: {
+      href: sognoRecitSource,
+      label: { fr: "Lire le texte original sur camp.it (en italien)", en: "Read the original on camp.it (in Italian)", it: "Leggi il testo originale su camp.it" },
+    },
+  },
   sources: [],
   method: {
     fr: "Topo des ouvreurs. Voie en deux parties, reliées par la descente de la Banca Orba. Protections essentiellement sur lunules et friends.",

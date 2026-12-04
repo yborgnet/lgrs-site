@@ -142,6 +142,8 @@ export type VoieTopo = {
     title: string;
     blocks: { paragraphs: string[]; photos?: TopoPhoto[] }[];
     signature: string;
+    /** Mention sous le titre (traduction, auteur), à la place de la note de langue par défaut. */
+    note?: L;
     article?: { href: string; label: L };
   };
   sources: { href: string; label: L }[];
