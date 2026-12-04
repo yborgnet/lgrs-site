@@ -134,6 +134,8 @@ export type VoieTopo = {
   gallery?: TopoPhoto[];
   /** Nombre de photos de la galerie affichées d'emblée ; les suivantes derrière « Voir toutes les photos ». */
   galleryFeatured?: number;
+  /** Schéma manuscrit des ouvreurs, affiché à côté du topo photo, zoomable et téléchargeable. */
+  sketch?: { photo: TopoPhoto; filename: string };
   /** Dédicace de la voie, affichée en tête de page. */
   dedication?: L;
   /** Topo personnalisé proposé au téléchargement (chemin sous public/). */

@@ -64,6 +64,17 @@ export const sogno: VoieTopo = {
     width: 1717,
     height: 2576,
   },
+  sketch: {
+    photo: {
+      src: "/photos/Sogno d eternita/sogno-d-eternita-schema-des-ouvreurs.jpg",
+      alt: fr3("Schéma manuscrit de Sogno d'eternità : longueurs L1 à L23, cotations, longueurs de corde, relais et protections"),
+      caption: fr3(""),
+      width: 1240,
+      height: 1952,
+      textLang: "fr",
+    },
+    filename: "schema-sogno-d-eternita-sass-maor.jpg",
+  },
   dedication: {
     fr: "Voie dédiée à mon papa, Alain Borgnet, décédé subitement en juillet 2024. Il m’a transmis cette passion pour la montagne, et ma vocation.",
     en: "Route dedicated to my dad, Alain Borgnet, who died suddenly in July 2024. He passed on to me this passion for the mountains, and my calling.",

@@ -1070,3 +1070,64 @@
   line-height: 1.5;
   color: var(--ink);
 }
+
+/* Section « Le topo » : vignettes cliquables (lightbox) + téléchargement, topo photo et schéma côte à côte. */
+.topo-schema__grid {
+  display: grid;
+  gap: 32px;
+  max-width: 460px;
+  margin-top: 32px;
+}
+.topo-schema__grid--pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 920px;
+}
+.topo-schema__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 0;
+}
+.topo-schema__zoom {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--ink);
+  cursor: zoom-in;
+}
+.topo-schema__zoom img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .4s ease;
+}
+.topo-schema__zoom:hover img {
+  transform: scale(1.02);
+}
+.topo-schema__hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(11, 11, 10, .75);
+  color: var(--white);
+  font-size: 11px;
+}
+@media (max-width: 640px) {
+  .topo-schema__grid--pair {
+    grid-template-columns: 1fr;
+  }
+}
+.topo-schema__grid--pair .topo-schema__zoom {
+  background: #f3f1ec;
+}
+.topo-schema__grid--pair .topo-schema__zoom img {
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+}

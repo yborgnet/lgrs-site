@@ -117,23 +117,37 @@ const jsonLd = {
     </section>
 
     {topo.schema && (
-    <section class="ed-section ed-section--white topo-section topo-schema" id="trace">
+    <section class="ed-section ed-section--white topo-section topo-schema" id="trace" data-carnet-gallery>
       <div class="site-shell">
         <h2 class="ed-h2">{u.schema}</h2>
-        <figure class="topo-schema__fig">
-          <a href={withBase(topo.schema.src)} target="_blank" rel="noopener" aria-label={u.schemaOpen}>
-            <img src={withBase(topo.schema.src)} alt={topo.schema.alt[lang]} width={topo.schema.width} height={topo.schema.height} loading="lazy" decoding="async" />
-          </a>
-        </figure>
-        {dl && (
-          <p class="topo-schema__download">
-            <a class="topo-btn topo-btn--download" href={dl.href} download={dl.filename}>
-              <span>{dlLabel}</span>
-              <span class="topo-btn__meta topo-mono">{dl.ext} · {dl.size}</span>
-            </a>
-          </p>
-        )}
+        <div class:list={["topo-schema__grid", { "topo-schema__grid--pair": topo.sketch }]} data-lightbox-gallery>
+          <figure class="topo-schema__card">
+            <button type="button" class="topo-schema__zoom" data-lightbox-trigger aria-label={u.schemaOpen}>
+              <img src={withBase(topo.schema.src)} alt={topo.schema.alt[lang]} width={topo.schema.width} height={topo.schema.height} loading="lazy" decoding="async" />
+              <span class="topo-schema__hint topo-mono" aria-hidden="true">⤢ {u.zoomHint}</span>
+            </button>
+            {dl && (
+              <a class="topo-btn topo-btn--download" href={dl.href} download={dl.filename}>
+                <span>{dlLabel}</span>
+                <span class="topo-btn__meta topo-mono">{dl.ext} · {dl.size}</span>
+              </a>
+            )}
+          </figure>
+          {topo.sketch && (
+            <figure class="topo-schema__card">
+              <button type="button" class="topo-schema__zoom" data-lightbox-trigger aria-label={u.zoomHint}>
+                <img src={withBase(topo.sketch.photo.src)} alt={topo.sketch.photo.alt[lang]} lang={altLang(topo.sketch.photo)} width={topo.sketch.photo.width} height={topo.sketch.photo.height} loading="lazy" decoding="async" />
+                <span class="topo-schema__hint topo-mono" aria-hidden="true">⤢ {u.zoomHint}</span>
+              </button>
+              <a class="topo-btn topo-btn--download" href={withBase(topo.sketch.photo.src)} download={topo.sketch.filename}>
+                <span>{u.sketchDownload}</span>
+                <span class="topo-btn__meta topo-mono">JPG</span>
+              </a>
+            </figure>
+          )}
+        </div>
       </div>
+      <CarnetLightbox />
     </section>
     )}
 
