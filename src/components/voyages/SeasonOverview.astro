@@ -24,34 +24,40 @@ const t = useTranslations(lang);
 const UI = {
   fr: {
     eyebrow: "La saison en un coup d'œil",
-    title: ["Cinq voyages,", "de janvier à mars."],
-    intro: "Du Caucase à l'Asie centrale, et un raid méditerranéen dont la neige choisira la destination.",
+    title: ["Huit voyages,", "de janvier à mai."],
+    intro: "Du Caucase à l'Asie centrale, des Alpes au Grand Nord, et un raid méditerranéen dont la neige choisira la destination.",
     from: "Genève",
     skiMed: "5 massifs possibles",
     skiMedNote: "Destination choisie selon la neige, trois semaines à un mois avant le départ",
-    months: ["Janvier", "Février", "Mars"],
+    months: ["Janvier", "Février", "Mars", "Avril", "Mai"],
+    private: "Voyage privatisé",
+    privateNote: "Voyages privatisés : groupe déjà constitué. Vous voulez partir entre amis ? Écrivez-moi.",
     see: "Voir le voyage",
     mapLabel: "Carte des destinations des voyages de l'hiver 2027",
   },
   en: {
     eyebrow: "The season at a glance",
-    title: ["Five trips,", "from January to March."],
-    intro: "From the Caucasus to Central Asia, plus a Mediterranean raid whose destination the snow will choose.",
+    title: ["Eight trips,", "from January to May."],
+    intro: "From the Caucasus to Central Asia, from the Alps to the Far North, plus a Mediterranean raid whose destination the snow will choose.",
     from: "Geneva",
     skiMed: "5 possible ranges",
     skiMedNote: "Destination chosen according to the snow, three weeks to a month before departure",
-    months: ["January", "February", "March"],
+    months: ["January", "February", "March", "April", "May"],
+    private: "Private trip",
+    privateNote: "Private trips: the group is already formed. Want to go with your own friends? Get in touch.",
     see: "See the trip",
     mapLabel: "Map of the destinations of the winter 2027 trips",
   },
   it: {
     eyebrow: "La stagione in un colpo d'occhio",
-    title: ["Cinque viaggi,", "da gennaio a marzo."],
-    intro: "Dal Caucaso all'Asia centrale, e un raid mediterraneo la cui destinazione la sceglierà la neve.",
+    title: ["Otto viaggi,", "da gennaio a maggio."],
+    intro: "Dal Caucaso all'Asia centrale, dalle Alpi al Grande Nord, e un raid mediterraneo la cui destinazione la sceglierà la neve.",
     from: "Ginevra",
     skiMed: "5 massicci possibili",
     skiMedNote: "Destinazione scelta in base alla neve, da tre settimane a un mese prima della partenza",
-    months: ["Gennaio", "Febbraio", "Marzo"],
+    months: ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio"],
+    private: "Viaggio privato",
+    privateNote: "Viaggi privati: gruppo già formato. Volete partire tra amici? Scrivetemi.",
     see: "Vedi il viaggio",
     mapLabel: "Mappa delle destinazioni dei viaggi dell'inverno 2027",
   },
@@ -72,12 +78,47 @@ const POINTS: Record<string, { at: [number, number]; label: "left" | "right" | "
   "ski-randonnee-armenie-sevan-aragats-2027": { at: [points.armenie[0] + 8, points.armenie[1] + 8], label: "below" },
   "ski-randonnee-ouzbekistan-traversee-baysun": { at: [points.ouzbekistan[0] - 14, points.ouzbekistan[1] + 8], label: "below" },
   "ski-randonnee-tadjikistan-zeravshan-2027": { at: [points.tadjikistan[0] + 16, points.tadjikistan[1] - 10], label: "above" },
-  "raid-ski-mediterraneen-2027": { at: [338, 330], label: "below" },
+  "raid-ski-mediterraneen-2027": { at: points.medhub, label: "below" },
 };
 const SKIMED = "raid-ski-mediterraneen-2027";
 const skiMedSpots = [points.corse, points.maroc, points.bulgarie, points.turquie, points.pyrenees];
 
-const items = voyages
+/** Voyages privatisés (pas de fiche publique) : affichés sur la carte et la
+ *  frise pour situer la saison, sans lien ni disponibilité. */
+const PRIVATE = [
+  {
+    slug: "prive-traversee-alpes-ratikon-silvretta",
+    name: { fr: "Traversée des Alpes", en: "Alps traverse", it: "Traversata delle Alpi" },
+    sub: { fr: "Autriche · Rätikon–Silvretta", en: "Austria · Rätikon–Silvretta", it: "Austria · Rätikon–Silvretta" },
+    start: "2027-03-26", end: "2027-04-01",
+    at: points.silvretta, label: "right" as const, country: "autriche",
+  },
+  {
+    slug: "prive-finnmark",
+    name: { fr: "Finnmark", en: "Finnmark", it: "Finnmark" },
+    sub: { fr: "Norvège · Alta", en: "Norway · Alta", it: "Norvegia · Alta" },
+    start: "2027-04-10", end: "2027-04-18",
+    at: points.alta, label: "right" as const, country: "norvege-finnmark",
+  },
+  {
+    slug: "prive-svalbard",
+    name: { fr: "Svalbard", en: "Svalbard", it: "Svalbard" },
+    sub: { fr: "Norvège · Longyearbyen", en: "Norway · Longyearbyen", it: "Norvegia · Longyearbyen" },
+    start: "2027-05-15", end: "2027-05-22",
+    at: points.svalbard, label: "right" as const, country: "norvege-svalbard",
+  },
+];
+const MONTHS_SHORT: Record<string, string[]> = {
+  fr: ["JAN", "FÉV", "MAR", "AVR", "MAI"], en: ["JAN", "FEB", "MAR", "APR", "MAY"], it: ["GEN", "FEB", "MAR", "APR", "MAG"],
+};
+const shortRange = (a: string, b: string) => {
+  const ms = MONTHS_SHORT[lang];
+  const [ma, da] = [Number(a.slice(5, 7)) - 1, Number(a.slice(8))];
+  const [mb, db] = [Number(b.slice(5, 7)) - 1, Number(b.slice(8))];
+  return ma === mb ? `${da} — ${db} ${ms[mb]}` : `${da} ${ms[ma]} — ${db} ${ms[mb]}`;
+};
+
+const publicItems = voyages
   .filter((v) => v.start && v.end && POINTS[v.slug])
   .map((v, i) => ({
     ...v,
@@ -96,13 +137,31 @@ const items = voyages
       : "",
   }));
 
-// Frise : du 1er janvier au 31 mars de l'année des voyages.
+const privateItems = PRIVATE.map((p) => ({
+  slug: p.slug,
+  n: "",
+  name: p.name[lang],
+  sub: p.sub[lang],
+  start: p.start,
+  end: p.end,
+  dateLabel: shortRange(p.start, p.end),
+  point: { at: p.at, label: p.label },
+  full: false,
+  skiMed: false,
+  priv: true,
+  href: undefined as string | undefined,
+  status: UI.private,
+}));
+const items = [...publicItems.map((v) => ({ ...v, sub: "", priv: false })), ...privateItems]
+  .sort((a, b) => a.start!.localeCompare(b.start!));
+
+// Frise : du 1er janvier au 31 mai de l'année des voyages.
 const year = Number(items[0]?.start?.slice(0, 4) ?? 2027);
 const t0 = Date.UTC(year, 0, 1);
-const t1 = Date.UTC(year, 3, 1);
+const t1 = Date.UTC(year, 5, 1);
 const pct = (iso: string, endOfDay = false) =>
   ((Date.parse(iso + "T00:00:00Z") + (endOfDay ? 86400000 : 0) - t0) / (t1 - t0)) * 100;
-const monthStarts = [0, 1, 2].map((m) => ((Date.UTC(year, m, 1) - t0) / (t1 - t0)) * 100);
+const monthStarts = [0, 1, 2, 3, 4].map((m) => ((Date.UTC(year, m, 1) - t0) / (t1 - t0)) * 100);
 
 // Arc « vol » depuis Genève vers chaque destination (courbe quadratique).
 const gen = points.geneve;
@@ -126,11 +185,15 @@ const arc = ([x, y]: [number, number]) => {
     <figure class="season__map">
       <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} role="img" aria-label={UI.mapLabel}>
         <g class="season__land">
-          {countries.map((c) => <path d={c.d} class:list={{ "is-trip": c.hl }} data-voyage-country={c.hl ?? undefined} />)}
+          {countries.map((c) => {
+            const priv = c.hl === "autriche" || c.hl === "norvege";
+            const key = c.hl === "autriche" ? "prive-traversee-alpes-ratikon-silvretta" : c.hl === "norvege" ? "prive-finnmark prive-svalbard" : c.hl;
+            return <path d={c.d} class:list={{ "is-trip": c.hl && !priv, "is-private": priv }} data-voyage-country={key ?? undefined} />;
+          })}
         </g>
 
         <g class="season__arcs" aria-hidden="true">
-          {items.map((v) => <path d={arc(v.point.at)} data-voyage={v.slug} class:list={{ "is-skimed": v.skiMed }} />)}
+          {items.filter((v) => !v.priv).map((v) => <path d={arc(v.point.at)} data-voyage={v.slug} class:list={{ "is-skimed": v.skiMed }} />)}
         </g>
 
         <g class="season__skimed" aria-hidden="true" data-voyage={SKIMED}>
@@ -153,9 +216,9 @@ const arc = ([x, y]: [number, number]) => {
           const ly = v.point.label === "above" ? y - 30 : v.point.label === "below" ? y + 36 : y + 4;
           const anchor = v.point.label === "left" ? "end" : v.point.label === "right" ? "start" : "middle";
           return (
-            <a href={v.href} class:list={["season__pin", { "is-skimed": v.skiMed, "is-full": v.full }]} data-voyage={v.slug} aria-label={`${v.name}, ${v.dateLabel}`}>
+            <a href={v.href} class:list={["season__pin", { "is-skimed": v.skiMed, "is-full": v.full, "is-private": v.priv }]} data-voyage={v.slug} aria-label={`${v.name}, ${v.dateLabel}${v.priv ? `, ${UI.private}` : ""}`} tabindex={v.priv ? 0 : undefined}>
               <circle class="season__pin-halo" cx={x} cy={y} r="22" />
-              <circle class="season__pin-dot" cx={x} cy={y} r="13" />
+              <circle class="season__pin-dot" cx={x} cy={y} r={v.priv ? 8 : 13} />
               <text class="season__pin-n" x={x} y={y + 4.5} text-anchor="middle">{v.n}</text>
               <text class="season__pin-name" x={lx} y={ly} text-anchor={anchor}>{v.name}</text>
               <text class="season__pin-date" x={lx} y={ly + 17} text-anchor={anchor}>{v.skiMed ? UI.skiMed : v.dateLabel}</text>
@@ -165,31 +228,33 @@ const arc = ([x, y]: [number, number]) => {
       </svg>
     </figure>
 
-    <ol class="season__timeline" style={`--m1:${monthStarts[1]}%;--m2:${monthStarts[2]}%`}>
+    <ol class="season__timeline" style={`--m1:${monthStarts[1]}%;--m2:${monthStarts[2]}%;--m3:${monthStarts[3]}%;--m4:${monthStarts[4]}%`}>
       <li class="season__months" aria-hidden="true">
         <span></span>
         <span class="season__track">
-          {UI.months.map((m, i) => <span class="season__month" style={`left:${monthStarts[i]}%`}>{m}</span>)}
+          {UI.months.map((m, i) => <span class="season__month" style={`left:${monthStarts[i]}%`}><span class="season__month-long">{m}</span><span class="season__month-short">{MONTHS_SHORT[lang][i]}</span></span>)}
         </span>
       </li>
       {items.map((v) => (
         <li>
-          <a class:list={["season__row", { "is-skimed": v.skiMed, "is-full": v.full }]} href={v.href} data-voyage={v.slug}>
+          <a class:list={["season__row", { "is-skimed": v.skiMed, "is-full": v.full, "is-private": v.priv }]} href={v.href} data-voyage={v.slug} tabindex={v.priv ? 0 : undefined}>
             <span class="season__label">
               <span class="season__n">{v.n}</span>
               <span class="season__name">{v.name}</span>
+              {v.sub && <span class="season__sub">{v.sub}</span>}
               <span class="season__dates">{v.dateLabel}</span>
               {v.status && <span class="season__status">{v.status}</span>}
             </span>
             <span class="season__track">
               <span class="season__bar" style={`left:${pct(v.start!)}%;width:${pct(v.end!, true) - pct(v.start!)}%`}></span>
             </span>
-            <span class="season__go" aria-hidden="true">→</span>
+            <span class="season__go" aria-hidden="true">{v.priv ? "" : "→"}</span>
           </a>
         </li>
       ))}
     </ol>
     <p class="season__note">Ski Med · {UI.skiMedNote}</p>
+    <p class="season__note">{UI.privateNote}</p>
   </div>
 </section>
 
@@ -201,7 +266,7 @@ const arc = ([x, y]: [number, number]) => {
       root.classList.toggle("has-active", !!slug);
       root.querySelectorAll<SVGElement | HTMLElement>("[data-voyage], [data-voyage-country]").forEach((el) => {
         const s = el.getAttribute("data-voyage") ?? el.getAttribute("data-voyage-country");
-        el.classList.toggle("is-active", !!slug && (s === slug || (!!s && slug.includes(s))));
+        el.classList.toggle("is-active", !!slug && !!s && (s === slug || slug.includes(s) || s.split(" ").includes(slug)));
       });
     };
     root.querySelectorAll<HTMLElement>(".season__pin, .season__row").forEach((el) => {

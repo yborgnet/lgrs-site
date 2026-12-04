@@ -380,3 +380,92 @@
     font-size: 21px;
   }
 }
+
+/* Voyages privatisés : repère et barre en creux, sans lien. */
+.season__land path.is-private {
+  fill: rgba(255, 255, 255, .07);
+  stroke: rgba(255, 255, 255, .45);
+  stroke-dasharray: 3 3;
+}
+.season__land path.is-private.is-active {
+  fill: rgba(255, 255, 255, .18);
+}
+.season__pin.is-private {
+  cursor: default;
+}
+.season__pin.is-private .season__pin-halo {
+  fill: rgba(255, 255, 255, .1);
+}
+.season__pin.is-private .season__pin-dot {
+  fill: var(--ink);
+  stroke: var(--white);
+  stroke-width: 2.5;
+}
+.season__pin.is-private .season__pin-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+.season__pin.is-private:hover .season__pin-halo,
+.season__pin.is-private.is-active .season__pin-halo {
+  fill: rgba(255, 255, 255, .22);
+}
+.season__row.is-private {
+  cursor: default;
+}
+.season__row.is-private .season__n {
+  width: 14px;
+  height: 14px;
+  margin: 0 6px;
+  background: var(--ink);
+  border: 2px solid var(--white);
+}
+.season__row.is-private .season__name {
+  opacity: .85;
+}
+.season__sub {
+  font-size: 12px;
+  opacity: .6;
+}
+.season__row.is-private .season__status {
+  color: rgba(255, 255, 255, .55);
+}
+.season__row.is-private .season__bar {
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, .7);
+}
+.season__track {
+  background:
+    linear-gradient(rgba(255, 255, 255, .14), rgba(255, 255, 255, .14)) var(--m1, 20%) 0 / 1px 100% no-repeat,
+    linear-gradient(rgba(255, 255, 255, .14), rgba(255, 255, 255, .14)) var(--m2, 40%) 0 / 1px 100% no-repeat,
+    linear-gradient(rgba(255, 255, 255, .14), rgba(255, 255, 255, .14)) var(--m3, 60%) 0 / 1px 100% no-repeat,
+    linear-gradient(rgba(255, 255, 255, .14), rgba(255, 255, 255, .14)) var(--m4, 80%) 0 / 1px 100% no-repeat;
+}
+.season__months .season__track {
+  background: none;
+}
+.season__note + .season__note {
+  margin-top: 6px;
+}
+@media (max-width: 760px) {
+  .season__pin.is-private .season__pin-name {
+    font-size: 26px;
+  }
+  .season__pin.is-private .season__pin-dot {
+    r: 13;
+  }
+}
+.season__month-short {
+  display: none;
+}
+@media (max-width: 760px) {
+  .season__month-long {
+    display: none;
+  }
+  .season__month-short {
+    display: inline;
+  }
+  .season__month {
+    padding-left: 4px;
+    letter-spacing: .08em;
+  }
+}
