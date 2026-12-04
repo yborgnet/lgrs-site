@@ -64,6 +64,11 @@ export const sogno: VoieTopo = {
     width: 1717,
     height: 2576,
   },
+  dedication: {
+    fr: "Voie dédiée à mon papa, Alain Borgnet, décédé subitement en juillet 2024. Il m’a transmis cette passion pour la montagne, et ma vocation.",
+    en: "Route dedicated to my dad, Alain Borgnet, who died suddenly in July 2024. He passed on to me this passion for the mountains, and my calling.",
+    it: "Via dedicata a mio papà, Alain Borgnet, scomparso improvvisamente nel luglio 2024. Mi ha trasmesso questa passione per la montagna, e la mia vocazione.",
+  },
   download: {
     src: "/photos/Sogno d eternita/sogno-d-eternita-topo-trace-face-est-sass-maor.jpg",
     filename: "topo-sogno-d-eternita-sass-maor.jpg",

@@ -89,6 +89,14 @@ const jsonLd = {
       </div>
     </section>
 
+    {topo.dedication && (
+    <section class="topo-dedication">
+      <div class="site-shell">
+        <p class="topo-dedication__text">{topo.dedication[lang]}</p>
+      </div>
+    </section>
+    )}
+
     <section class="ed-section ed-section--paper topo-section" id="fiche">
       <div class="site-shell topo-split">
         <div>

@@ -1052,3 +1052,21 @@
   margin: 0;
   color: rgba(11, 11, 10, .6);
 }
+
+/* Dédicace d'une voie, entre le hero et la fiche technique. */
+.topo-dedication {
+  padding: 56px 0;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.topo-dedication__text {
+  max-width: 46ch;
+  margin: 0 auto;
+  padding-left: 20px;
+  border-left: 3px solid #ff8fd0;
+  font-family: "Newsreader", serif;
+  font-style: italic;
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.5;
+  color: var(--ink);
+}
