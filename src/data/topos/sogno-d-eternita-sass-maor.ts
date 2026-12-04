@@ -38,6 +38,7 @@ const featured = [
   "DSC09933.jpg",
   "DSC09925 (1).jpg",
   "T4_13_uscita sulla banca orba dopo 12 ore di scalata (4).JPG",
+  "Sogno_deternità_Tracciato_parta_alta.jpg",
   "T6_19_la difficile ed esposta L 20.JPG",
   "DSC00189_1.jpg",
   "DSC00210 (1).jpg",
@@ -52,6 +53,21 @@ export const sogno: VoieTopo = {
   origin: "ouverture",
   updated: "2026-12-04",
   photoHero: photo("DSC00118 (1).jpg", { position: "74% 72%" }),
+  schema: {
+    src: "/photos/Sogno d eternita/sogno-d-eternita-topo-trace-face-est-sass-maor.jpg",
+    alt: {
+      fr: "Tracé de Sogno d'eternità en rouge sur la face est du Sass Maor, relais en jaune, voies voisines en noir",
+      en: "Sogno d'eternità marked in red on the Sass Maor east face, belays in yellow, neighbouring routes in black",
+      it: "Tracciato di Sogno d'eternità in rosso sulla parete est del Sass Maor, soste in giallo, vie vicine in nero",
+    },
+    caption: { fr: "", en: "", it: "" },
+    width: 1717,
+    height: 2576,
+  },
+  download: {
+    src: "/photos/Sogno d eternita/sogno-d-eternita-topo-trace-face-est-sass-maor.jpg",
+    filename: "topo-sogno-d-eternita-sass-maor.jpg",
+  },
   name: { fr: "Sogno d'eternità", en: "Sogno d'eternità", it: "Sogno d'eternità" },
   subtitle: {
     fr: "Une grande voie de dalle en face Est du Sass Maor",
