@@ -56,9 +56,9 @@ export const sogno: VoieTopo = {
   schema: {
     src: "/photos/Sogno d eternita/sogno-d-eternita-topo-trace-face-est-sass-maor.jpg",
     alt: {
-      fr: "Tracé de Sogno d'eternità en rouge sur la face est du Sass Maor, relais en jaune, voies voisines en noir",
-      en: "Sogno d'eternità marked in red on the Sass Maor east face, belays in yellow, neighbouring routes in black",
-      it: "Tracciato di Sogno d'eternità in rosso sulla parete est del Sass Maor, soste in giallo, vie vicine in nero",
+      fr: "Tracé de Sogno d'eternità en violet sur la face est du Sass Maor, relais en rose, voies voisines en noir",
+      en: "Sogno d'eternità marked in violet on the Sass Maor east face, belays in pink, neighbouring routes in black",
+      it: "Tracciato di Sogno d'eternità in viola sulla parete est del Sass Maor, soste in rosa, vie vicine in nero",
     },
     caption: { fr: "", en: "", it: "" },
     width: 1717,
