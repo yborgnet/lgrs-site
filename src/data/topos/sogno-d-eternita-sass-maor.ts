@@ -6,9 +6,44 @@
  * Hauteur : somme des longueurs L1-L23 (1 100 m) + 150 m d'arête jusqu'au sommet.
  * Récit : texte de Marco Gianola publié par C.A.M.P., traduit de l'italien
  * (sognoRecit*), avec son accord ; lien vers l'original.
+ * Photos : 35 photos de Yann Borgnet et Marco Gianola (Drive), titre, texte ALT
+ * et description rédigés en français et écrits dans leurs métadonnées XMP.
  */
-import type { VoieTopo } from "./types";
+import type { TopoPhoto, VoieTopo } from "./types";
+import photosData from "./sogno-d-eternita-sass-maor.photos.json";
 import { sognoRecitParagraphs as P, sognoRecitSignature, sognoRecitSource, sognoRecitTitle } from "./sogno-d-eternita-sass-maor.recit";
+
+type PhotoData = (typeof photosData)[number];
+const byFile = new Map<string, PhotoData>(photosData.map((p) => [p.source_filename, p]));
+const fr3 = (t: string) => ({ fr: t, en: t, it: t });
+function photo(file: string, extra: Partial<TopoPhoto> = {}): TopoPhoto {
+  const p = byFile.get(file);
+  if (!p) throw new Error(`Photo absente : ${file}`);
+  return {
+    src: p.src,
+    small: { src: p.srcSmall, width: p.widthSmall },
+    alt: fr3(p.alt),
+    caption: fr3(p.description),
+    width: p.width,
+    height: p.height,
+    textLang: "fr",
+    ...extra,
+  };
+}
+
+/** Sélection d'ouverture de la galerie : la face, l'attaque, les dalles, la vire, le haut, le sommet, l'orage. */
+const featured = [
+  "DSC00106 (1).jpg",
+  "T1_02_yann sui primi tiri di supermatita sotto la cima infuocata dal primo sole del mattino.JPG",
+  "DSC09933.jpg",
+  "DSC09925 (1).jpg",
+  "T4_13_uscita sulla banca orba dopo 12 ore di scalata (4).JPG",
+  "T6_19_la difficile ed esposta L 20.JPG",
+  "DSC00189_1.jpg",
+  "DSC00210 (1).jpg",
+];
+/** Les autres, dans l'ordre des deux journées. */
+const rest = photosData.map((p) => p.source_filename).filter((f) => !featured.includes(f));
 
 export const sogno: VoieTopo = {
   type: "voie",
@@ -16,6 +51,7 @@ export const sogno: VoieTopo = {
   discipline: "terrain-aventure",
   origin: "ouverture",
   updated: "2026-12-04",
+  photoHero: photo("DSC00118 (1).jpg", { position: "74% 72%" }),
   name: { fr: "Sogno d'eternità", en: "Sogno d'eternità", it: "Sogno d'eternità" },
   subtitle: {
     fr: "Une grande voie de dalle en face Est du Sass Maor",
@@ -62,9 +98,9 @@ export const sogno: VoieTopo = {
     {
       label: { fr: "Voies voisines", en: "Neighbouring routes", it: "Vie vicine" },
       value: {
-        fr: "L1 à L4 communes avec Supermatita (rocher moins bon) ; L22 et L23 communes avec « What an incredible day »",
-        en: "P1 to P4 shared with Supermatita (poorer rock); P22 and P23 shared with “What an incredible day”",
-        it: "Tiri 1-4 in comune con Supermatita (roccia meno buona); tiri 22 e 23 in comune con «What an incredible day»",
+        fr: "L1 à L4 communes avec Supermatita (rocher moins bon) ; L22 et L23 communes avec « Just a perfect day »",
+        en: "P1 to P4 shared with Supermatita (poorer rock); P22 and P23 shared with “Just a perfect day”",
+        it: "Tiri 1-4 in comune con Supermatita (roccia meno buona); tiri 22 e 23 in comune con «Just a perfect day»",
       },
     },
     { label: { fr: "Dédicace", en: "Dedication", it: "Dedica" }, value: { fr: "Voie dédiée à Alain Borgnet", en: "Route dedicated to Alain Borgnet", it: "Via dedicata ad Alain Borgnet" } },
@@ -95,8 +131,8 @@ export const sogno: VoieTopo = {
     { n: 19, grade: "VI+/VII", lengthM: 55, text: { fr: "La dalle directement jusqu'à de petites vires herbeuses, puis à droite d'un pilier peu marqué (4 lunules). Relais sur 2 friends.", en: "The slab directly to small grassy ledges, then right of a faint pillar (4 threads). Belay on 2 cams.", it: "La placca direttamente fino a piccole cenge erbose, poi a destra di un pilastro poco marcato (4 clessidre). Sosta su 2 friend." } },
     { n: 20, grade: "VII+/VIII-", lengthM: 50, text: { fr: "À droite du fil du pilier, puis sur le fil, un dièdre par son flanc gauche, retour sur le fil puis son flanc droit (3 lunules). VII+/VIII- en restant sur le fil, moins dur en passant plus tôt à droite. Relais sur une petite marche : piton, lunule, friend 0.3.", en: "Right of the pillar crest, then on the crest, a corner by its left side, back to the crest then its right side (3 threads). VII+/VIII- staying on the crest, easier moving right sooner. Belay on a small step: peg, thread, 0.3 cam.", it: "A destra del filo del pilastro, poi sul filo, un diedro dal suo fianco sinistro, di nuovo sul filo poi sul fianco destro (3 clessidre). VII+/VIII- restando sul filo, meno difficile passando prima a destra. Sosta su un piccolo gradino: chiodo, clessidra, friend 0.3." } },
     { n: 21, grade: "VI+", lengthM: 55, text: { fr: "Contourner la niche jaune par la droite (mur raide), puis à gauche jusqu'à un piton ; sortir à droite vers une terrasse et la selle de la voie Castiglioni. Relais sur lunule et friend.", en: "Round the yellow niche on the right (steep wall), then left to a peg; exit right to a terrace and the saddle of the Castiglioni route. Belay on a thread and a cam.", it: "Aggirare la nicchia gialla a destra (muro ripido), poi a sinistra fino a un chiodo; uscire a destra verso un terrazzino e la sella della via Castiglioni. Sosta su clessidra e friend." } },
-    { n: 22, grade: "V+", lengthM: 50, text: { fr: "Commune avec « What an incredible day » : la Castiglioni sur 10 m, traverser à droite, puis le mur gris foncé (2 lunules). Relais sur 2 lunules.", en: "Shared with “What an incredible day”: the Castiglioni for 10 m, traverse right, then the dark grey wall (2 threads). Belay on 2 threads.", it: "In comune con «What an incredible day»: la Castiglioni per 10 m, traversare a destra, poi il muro grigio scuro (2 clessidre). Sosta su 2 clessidre." } },
-    { n: 23, grade: "VI", lengthM: 50, text: { fr: "Commune avec « What an incredible day » : tout droit dans un mur raide gris foncé (3 lunules). Relais sur 2 lunules.", en: "Shared with “What an incredible day”: straight up a steep dark grey wall (3 threads). Belay on 2 threads.", it: "In comune con «What an incredible day»: dritti in un muro ripido grigio scuro (3 clessidre). Sosta su 2 clessidre." } },
+    { n: 22, grade: "V+", lengthM: 50, text: { fr: "Commune avec « Just a perfect day » : la Castiglioni sur 10 m, traverser à droite, puis le mur gris foncé (2 lunules). Relais sur 2 lunules.", en: "Shared with “Just a perfect day”: the Castiglioni for 10 m, traverse right, then the dark grey wall (2 threads). Belay on 2 threads.", it: "In comune con «Just a perfect day»: la Castiglioni per 10 m, traversare a destra, poi il muro grigio scuro (2 clessidre). Sosta su 2 clessidre." } },
+    { n: 23, grade: "VI", lengthM: 50, text: { fr: "Commune avec « Just a perfect day » : tout droit dans un mur raide gris foncé (3 lunules). Relais sur 2 lunules.", en: "Shared with “Just a perfect day”: straight up a steep dark grey wall (3 threads). Belay on 2 threads.", it: "In comune con «Just a perfect day»: dritti in un muro ripido grigio scuro (3 clessidre). Sosta su 2 clessidre." } },
     { n: 24, grade: "II/III", lengthM: 150, text: { fr: "150 m faciles pour rejoindre le sommet.", en: "150 m of easy ground to the summit.", it: "150 m facili fino in cima." } },
   ],
   descent: [],
@@ -109,10 +145,20 @@ export const sogno: VoieTopo = {
       it: "Racconto di Marco Gianola, traduzione francese dell’originale italiano",
     },
     blocks: [
-      { paragraphs: P.slice(0, 4) },
-      { paragraphs: P.slice(4, 9) },
-      { paragraphs: P.slice(9, 13) },
-      { paragraphs: P.slice(13) },
+      { paragraphs: P.slice(0, 4), photos: [photo("DSC09845_1.jpg"), photo("DSC00106 (1).jpg")] },
+      {
+        paragraphs: P.slice(4, 9),
+        photos: [
+          photo("T1_02_yann sui primi tiri di supermatita sotto la cima infuocata dal primo sole del mattino.JPG"),
+          photo("DSC09933.jpg"),
+          photo("T4_13_uscita sulla banca orba dopo 12 ore di scalata (4).JPG"),
+        ],
+      },
+      {
+        paragraphs: P.slice(9, 13),
+        photos: [photo("DSC00090.jpg"), photo("T6_19_la difficile ed esposta L 20.JPG"), photo("DSC00189_1.jpg")],
+      },
+      { paragraphs: P.slice(13), photos: [photo("T9_23_beer time (2).JPG"), photo("DSC00215_1 (1).jpg")] },
     ],
     signature: sognoRecitSignature,
     article: {
@@ -120,6 +166,8 @@ export const sogno: VoieTopo = {
       label: { fr: "Lire le texte original sur camp.it (en italien)", en: "Read the original on camp.it (in Italian)", it: "Leggi il testo originale su camp.it" },
     },
   },
+  gallery: [...featured, ...rest].map((f) => photo(f)),
+  galleryFeatured: featured.length,
   sources: [],
   method: {
     fr: "Topo des ouvreurs. Voie en deux parties, reliées par la descente de la Banca Orba. Protections essentiellement sur lunules et friends.",
