@@ -1,4 +1,6 @@
 ---
+import SeasonOverview from "../../components/voyages/SeasonOverview.astro";
+import { voyages } from "../../data/voyages/it/index";
 import { getLang, localizedHref } from "../../i18n/utils";
 const lang = getLang(Astro.currentLocale);
 import SponsorStrip from "../../components/shared/SponsorStrip.astro";
@@ -77,98 +79,7 @@ const segmentsAlpins = carnets
     </section>
 
 
-    <section class="voyages-section home-screen" id="voyages">
-
-      <div class="site-shell voyages-heading">
-        <div>
-          <p class="eyebrow">{"INVERNO 2027"}</p>
-          <h2>{"Una stagione"}<br /><em>{"da scrivere."}</em></h2>
-        </div>
-
-        <p class="voyages-heading__intro">
-          {"Cinque viaggi costruiti intorno all’itineranza, all’esplorazione e a ciò che il terreno ci permetterà di scrivere."}
-        </p>
-      </div>
-
-
-      <div class="site-shell voyages-grid">
-
-        <div class="voyages-photo">
-          <img
-            src={withBase("/images/DSC02181-1024x684.jpg")}
-            alt={"Terreno per una lunga traversata scialpinistica"}
-            loading="lazy"
-          />
-
-          <div class="voyages-photo__caption">
-            <span>2027</span>
-            <p>{"Cinque itineranze."}<br />{"Una stagione da scrivere."}</p>
-          </div>
-        </div>
-
-
-        <div class="voyages-list">
-
-          <a class="voyage-row" href={localizedHref(lang, "/ski-randonnee-georgie-petit-caucase-2027/")}>
-            <span class="voyage-date">{"17 — 26 GEN"}</span>
-            <span class="voyage-text">
-              <strong>{"GEORGIA › PICCOLO CAUCASO"}</strong>
-              <small>{"Dai vulcani del Javakheti alle nevi profonde dell’Adjara e della Guria."}</small>
-            </span>
-            <span class="voyage-arrow">↗</span>
-          </a>
-
-          <a class="voyage-row" href={localizedHref(lang, "/ski-randonnee-ouzbekistan-traversee-baysun/")}>
-            <span class="voyage-date">{"04 — 13 FEB"}</span>
-            <span class="voyage-text">
-              <strong>{"UZBEKISTAN › HISSAR"}</strong>
-              <small>{"Esplorazione, poi itineranza di villaggio in villaggio."}</small>
-            </span>
-            <span class="voyage-arrow">↗</span>
-          </a>
-
-          <a class="voyage-row" href={localizedHref(lang, "/ski-randonnee-armenie-sevan-aragats-2027/")}>
-            <span class="voyage-date">{"20 FEB — 01 MAR"}</span>
-            <span class="voyage-text">
-              <strong>{"ARMENIA › SEVAN → ARAGATS"}</strong>
-              <small>{"Foreste, altipiani e cime vulcaniche."}</small>
-            </span>
-            <span class="voyage-arrow">↗</span>
-          </a>
-
-          <a class="voyage-row" href={localizedHref(lang, "/raid-ski-mediterraneen-2027/")}>
-            <span class="voyage-date">{"06 — 14 MAR"}</span>
-            <span class="voyage-text">
-              <strong>{"TRAVERSATA MEDITERRANEA"}</strong>
-              <small>{"Sarà l’inverno a decidere la destinazione."}</small>
-            </span>
-            <span class="voyage-arrow">↗</span>
-          </a>
-
-          <a class="voyage-row" href={localizedHref(lang, "/ski-randonnee-tadjikistan-zeravshan-2027/")}>
-            <span class="voyage-date">{"15 — 23 MAR"}</span>
-            <span class="voyage-text">
-              <strong>{"TAGIKISTAN › ZERAVSHAN"}</strong>
-              <small>{"La traversata più impegnativa della stagione."}</small>
-            </span>
-            <span class="voyage-arrow">↗</span>
-          </a>
-
-
-          <div class="voyages-actions">
-            <a class="voyages-button" href={localizedHref(lang, "/prochains-voyages/")}>
-              {"Scopri i viaggi del 2027"}
-            </a>
-
-            <a class="home-link" href="https://wa.me/33689295826">
-              {"Richiedi una scheda tecnica →"}
-            </a>
-          </div>
-
-        </div>
-      </div>
-
-    </section>
+    <SeasonOverview voyages={voyages} anchorId="voyages" cta />
 
 
     <section class="manifesto-section">

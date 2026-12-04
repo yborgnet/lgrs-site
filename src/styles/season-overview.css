@@ -553,3 +553,38 @@
     gap: 16px;
   }
 }
+
+/* Boutons sous la carte (page d'accueil). */
+.season__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 32px;
+  margin-top: 36px;
+}
+.season__cta-main {
+  display: inline-block;
+  padding: 15px 26px;
+  border-radius: 999px;
+  background: var(--violet);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  transition: background .2s ease;
+}
+.season__cta-main:hover {
+  background: var(--violet-nuit);
+  color: var(--white);
+}
+.season__cta-link {
+  color: var(--white);
+  font-weight: 600;
+  font-size: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, .45);
+  padding-bottom: 3px;
+}
+.season__cta-link:hover {
+  color: var(--violet-nuit);
+  border-color: var(--violet-nuit);
+}

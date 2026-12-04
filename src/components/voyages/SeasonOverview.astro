@@ -16,8 +16,8 @@ import { countries, points, MAP_W, MAP_H } from "../../data/voyages/seasonMap";
 import { getLang, localizedHref, useTranslations } from "../../i18n/utils";
 import "../../styles/season-overview.css";
 
-type Props = { voyages: VoyageSummary[] };
-const { voyages } = Astro.props;
+type Props = { voyages: VoyageSummary[]; anchorId?: string; cta?: boolean };
+const { voyages, anchorId, cta = false } = Astro.props;
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 
@@ -33,6 +33,7 @@ const UI = {
     private: "Voyage privatisé",
     privateNote: "Voyages privatisés : groupe déjà constitué. Vous voulez partir entre amis ? Écrivez-moi.",
     see: "Voir le voyage",
+    ctaAll: "Voir les voyages 2027", ctaSheet: "Recevoir une fiche technique →",
     mapLabel: "Carte des destinations des voyages de l'hiver 2027",
     tabs: "Voir les voyages par année",
     next: { title: ["2028,", "les pistes."], intro: "Des destinations envisagées pour l'hiver suivant, dates et itinéraires à préciser. L'une d'elles vous tente ? Dites-le-moi, cela m'aide à choisir.", status: "En projet", note: "Projets 2028 : périodes indicatives, programmes en préparation.", mapLabel: "Carte des destinations envisagées pour 2028" },
@@ -48,6 +49,7 @@ const UI = {
     private: "Private trip",
     privateNote: "Private trips: the group is already formed. Want to go with your own friends? Get in touch.",
     see: "See the trip",
+    ctaAll: "See the 2027 trips", ctaSheet: "Get a technical sheet →",
     mapLabel: "Map of the destinations of the winter 2027 trips",
     tabs: "See the trips by year",
     next: { title: ["2028,", "the ideas."], intro: "Destinations under consideration for the following winter, dates and routes to be confirmed. Does one of them appeal to you? Tell me, it helps me choose.", status: "In the works", note: "2028 projects: indicative periods, programmes in preparation.", mapLabel: "Map of the destinations considered for 2028" },
@@ -63,6 +65,7 @@ const UI = {
     private: "Viaggio privato",
     privateNote: "Viaggi privati: gruppo già formato. Volete partire tra amici? Scrivetemi.",
     see: "Vedi il viaggio",
+    ctaAll: "Vedi i viaggi 2027", ctaSheet: "Ricevi una scheda tecnica →",
     mapLabel: "Mappa delle destinazioni dei viaggi dell'inverno 2027",
     tabs: "Vedi i viaggi per anno",
     next: { title: ["2028,", "le idee."], intro: "Destinazioni prese in considerazione per l'inverno successivo, date e itinerari da definire. Una di queste vi attira? Ditemelo, mi aiuta a scegliere.", status: "In progetto", note: "Progetti 2028: periodi indicativi, programmi in preparazione.", mapLabel: "Mappa delle destinazioni previste per il 2028" },
@@ -236,7 +239,7 @@ const arc = ([x, y]: [number, number]) => {
   return `M${gen[0]},${gen[1]} Q${mx.toFixed(1)},${my.toFixed(1)} ${x},${y}`;
 };---
 
-<section class="season" aria-label={UI.eyebrow}>
+<section class="season" id={anchorId} aria-label={UI.eyebrow}>
   <div class="site-shell">
     <div class="season__top">
       <p class="season__eyebrow">{UI.eyebrow}</p>
@@ -332,6 +335,12 @@ const arc = ([x, y]: [number, number]) => {
         {p.notes.map((n) => <p class="season__note">{n}</p>)}
       </div>
     ))}
+    {cta && (
+      <div class="season__cta">
+        <a class="season__cta-main" href={localizedHref(lang, "/prochains-voyages/")}>{UI.ctaAll}</a>
+        <a class="season__cta-link" href="https://wa.me/33689295826">{UI.ctaSheet}</a>
+      </div>
+    )}
   </div>
 </section>
 
