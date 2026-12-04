@@ -1,0 +1,215 @@
+---
+/**
+ * « La saison en un coup d'œil » sur /prochains-voyages/ : carte des pays où
+ * partent les voyages de l'hiver et frise des dates. Les dates, l'ordre et les
+ * disponibilités viennent de `voyages` (data/voyages/index.ts) : rien n'est
+ * retapé ici. Seuls la position des repères sur la carte et le nom court des
+ * destinations sont propres à ce bloc (POINTS / NAMES ci-dessous).
+ *
+ * Fond de carte : data/voyages/seasonMap.ts, généré une fois avec world-atlas
+ * (Natural Earth 110m, domaine public) + d3-geo, projection conique conforme
+ * centrée 32°E ; les repères y sont déjà projetés en coordonnées SVG. Pour
+ * ajouter une destination, régénérer ce fichier avec le nouveau point.
+ */
+import type { VoyageSummary } from "../../data/voyages/index";
+import { countries, points, MAP_W, MAP_H } from "../../data/voyages/seasonMap";
+import { getLang, localizedHref, useTranslations } from "../../i18n/utils";
+import "../../styles/season-overview.css";
+
+type Props = { voyages: VoyageSummary[] };
+const { voyages } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+const UI = {
+  fr: {
+    eyebrow: "La saison en un coup d'œil",
+    title: ["Cinq voyages,", "de janvier à mars."],
+    intro: "Du Caucase à l'Asie centrale, et un raid méditerranéen dont la neige choisira la destination.",
+    from: "Genève",
+    skiMed: "5 massifs possibles",
+    skiMedNote: "Destination choisie selon la neige, trois semaines à un mois avant le départ",
+    months: ["Janvier", "Février", "Mars"],
+    see: "Voir le voyage",
+    mapLabel: "Carte des destinations des voyages de l'hiver 2027",
+  },
+  en: {
+    eyebrow: "The season at a glance",
+    title: ["Five trips,", "from January to March."],
+    intro: "From the Caucasus to Central Asia, plus a Mediterranean raid whose destination the snow will choose.",
+    from: "Geneva",
+    skiMed: "5 possible ranges",
+    skiMedNote: "Destination chosen according to the snow, three weeks to a month before departure",
+    months: ["January", "February", "March"],
+    see: "See the trip",
+    mapLabel: "Map of the destinations of the winter 2027 trips",
+  },
+  it: {
+    eyebrow: "La stagione in un colpo d'occhio",
+    title: ["Cinque viaggi,", "da gennaio a marzo."],
+    intro: "Dal Caucaso all'Asia centrale, e un raid mediterraneo la cui destinazione la sceglierà la neve.",
+    from: "Ginevra",
+    skiMed: "5 massicci possibili",
+    skiMedNote: "Destinazione scelta in base alla neve, da tre settimane a un mese prima della partenza",
+    months: ["Gennaio", "Febbraio", "Marzo"],
+    see: "Vedi il viaggio",
+    mapLabel: "Mappa delle destinazioni dei viaggi dell'inverno 2027",
+  },
+}[lang];
+
+/** Nom court affiché sur la carte et dans la frise, par voyage. */
+const NAMES: Record<string, Record<string, string>> = {
+  "ski-randonnee-georgie-petit-caucase-2027": { fr: "Géorgie", en: "Georgia", it: "Georgia" },
+  "ski-randonnee-ouzbekistan-traversee-baysun": { fr: "Ouzbékistan", en: "Uzbekistan", it: "Uzbekistan" },
+  "ski-randonnee-armenie-sevan-aragats-2027": { fr: "Arménie", en: "Armenia", it: "Armenia" },
+  "raid-ski-mediterraneen-2027": { fr: "Ski Med", en: "Ski Med", it: "Ski Med" },
+  "ski-randonnee-tadjikistan-zeravshan-2027": { fr: "Tadjikistan", en: "Tajikistan", it: "Tagikistan" },
+};
+/** Repère sur la carte : point projeté + côté de l'étiquette. */
+const POINTS: Record<string, { at: [number, number]; label: "left" | "right" | "above" | "below" }> = {
+  // Repères écartés de quelques pixels des points réels quand deux voyages sont voisins.
+  "ski-randonnee-georgie-petit-caucase-2027": { at: [points.georgie[0] - 12, points.georgie[1] - 8], label: "above" },
+  "ski-randonnee-armenie-sevan-aragats-2027": { at: [points.armenie[0] + 8, points.armenie[1] + 8], label: "below" },
+  "ski-randonnee-ouzbekistan-traversee-baysun": { at: [points.ouzbekistan[0] - 14, points.ouzbekistan[1] + 8], label: "below" },
+  "ski-randonnee-tadjikistan-zeravshan-2027": { at: [points.tadjikistan[0] + 16, points.tadjikistan[1] - 10], label: "above" },
+  "raid-ski-mediterraneen-2027": { at: [338, 330], label: "below" },
+};
+const SKIMED = "raid-ski-mediterraneen-2027";
+const skiMedSpots = [points.corse, points.maroc, points.bulgarie, points.turquie, points.pyrenees];
+
+const items = voyages
+  .filter((v) => v.start && v.end && POINTS[v.slug])
+  .map((v, i) => ({
+    ...v,
+    n: String(v.order ?? i + 1).padStart(2, "0"),
+    name: NAMES[v.slug]?.[lang] ?? v.title.replace(/­/g, ""),
+    point: POINTS[v.slug],
+    full: (v.availability?.places ?? 1) <= 0,
+    skiMed: v.slug === SKIMED,
+    href: localizedHref(lang, `/${v.slug}/`),
+    status: v.availability
+      ? v.availability.places <= 0
+        ? t("availability.full")
+        : v.availability.places === 1
+          ? t("availability.last")
+          : t("availability.places").replace("{places}", String(v.availability.places))
+      : "",
+  }));
+
+// Frise : du 1er janvier au 31 mars de l'année des voyages.
+const year = Number(items[0]?.start?.slice(0, 4) ?? 2027);
+const t0 = Date.UTC(year, 0, 1);
+const t1 = Date.UTC(year, 3, 1);
+const pct = (iso: string, endOfDay = false) =>
+  ((Date.parse(iso + "T00:00:00Z") + (endOfDay ? 86400000 : 0) - t0) / (t1 - t0)) * 100;
+const monthStarts = [0, 1, 2].map((m) => ((Date.UTC(year, m, 1) - t0) / (t1 - t0)) * 100);
+
+// Arc « vol » depuis Genève vers chaque destination (courbe quadratique).
+const gen = points.geneve;
+const arc = ([x, y]: [number, number]) => {
+  const mx = (gen[0] + x) / 2;
+  const my = (gen[1] + y) / 2 - Math.min(90, Math.abs(x - gen[0]) * 0.22);
+  return `M${gen[0]},${gen[1]} Q${mx.toFixed(1)},${my.toFixed(1)} ${x},${y}`;
+};
+---
+
+<section class="season" aria-labelledby="season-title">
+  <div class="site-shell">
+    <div class="season__head">
+      <div>
+        <p class="season__eyebrow">{UI.eyebrow}</p>
+        <h2 id="season-title" class="season__title">{UI.title[0]}<br /><em>{UI.title[1]}</em></h2>
+      </div>
+      <p class="season__intro">{UI.intro}</p>
+    </div>
+
+    <figure class="season__map">
+      <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} role="img" aria-label={UI.mapLabel}>
+        <g class="season__land">
+          {countries.map((c) => <path d={c.d} class:list={{ "is-trip": c.hl }} data-voyage-country={c.hl ?? undefined} />)}
+        </g>
+
+        <g class="season__arcs" aria-hidden="true">
+          {items.map((v) => <path d={arc(v.point.at)} data-voyage={v.slug} class:list={{ "is-skimed": v.skiMed }} />)}
+        </g>
+
+        <g class="season__skimed" aria-hidden="true" data-voyage={SKIMED}>
+          {skiMedSpots.map(([x, y]) => (
+            <>
+              <line x1={POINTS[SKIMED].at[0]} y1={POINTS[SKIMED].at[1]} x2={x} y2={y} />
+              <circle cx={x} cy={y} r="6" />
+            </>
+          ))}
+        </g>
+
+        <g class="season__home" aria-hidden="true">
+          <circle cx={gen[0]} cy={gen[1]} r="4.5" />
+          <text x={gen[0] - 10} y={gen[1] - 10} text-anchor="end">{UI.from}</text>
+        </g>
+
+        {items.map((v) => {
+          const [x, y] = v.point.at;
+          const lx = v.point.label === "left" ? x - 22 : v.point.label === "right" ? x + 22 : x;
+          const ly = v.point.label === "above" ? y - 30 : v.point.label === "below" ? y + 36 : y + 4;
+          const anchor = v.point.label === "left" ? "end" : v.point.label === "right" ? "start" : "middle";
+          return (
+            <a href={v.href} class:list={["season__pin", { "is-skimed": v.skiMed, "is-full": v.full }]} data-voyage={v.slug} aria-label={`${v.name}, ${v.dateLabel}`}>
+              <circle class="season__pin-halo" cx={x} cy={y} r="22" />
+              <circle class="season__pin-dot" cx={x} cy={y} r="13" />
+              <text class="season__pin-n" x={x} y={y + 4.5} text-anchor="middle">{v.n}</text>
+              <text class="season__pin-name" x={lx} y={ly} text-anchor={anchor}>{v.name}</text>
+              <text class="season__pin-date" x={lx} y={ly + 17} text-anchor={anchor}>{v.skiMed ? UI.skiMed : v.dateLabel}</text>
+            </a>
+          );
+        })}
+      </svg>
+    </figure>
+
+    <ol class="season__timeline" style={`--m1:${monthStarts[1]}%;--m2:${monthStarts[2]}%`}>
+      <li class="season__months" aria-hidden="true">
+        <span></span>
+        <span class="season__track">
+          {UI.months.map((m, i) => <span class="season__month" style={`left:${monthStarts[i]}%`}>{m}</span>)}
+        </span>
+      </li>
+      {items.map((v) => (
+        <li>
+          <a class:list={["season__row", { "is-skimed": v.skiMed, "is-full": v.full }]} href={v.href} data-voyage={v.slug}>
+            <span class="season__label">
+              <span class="season__n">{v.n}</span>
+              <span class="season__name">{v.name}</span>
+              <span class="season__dates">{v.dateLabel}</span>
+              {v.status && <span class="season__status">{v.status}</span>}
+            </span>
+            <span class="season__track">
+              <span class="season__bar" style={`left:${pct(v.start!)}%;width:${pct(v.end!, true) - pct(v.start!)}%`}></span>
+            </span>
+            <span class="season__go" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p class="season__note">Ski Med · {UI.skiMedNote}</p>
+  </div>
+</section>
+
+<script>
+  // Survol d'un repère ou d'une ligne de la frise : on éclaire le voyage partout.
+  const root = document.querySelector<HTMLElement>(".season");
+  if (root) {
+    const set = (slug: string | null) => {
+      root.classList.toggle("has-active", !!slug);
+      root.querySelectorAll<SVGElement | HTMLElement>("[data-voyage], [data-voyage-country]").forEach((el) => {
+        const s = el.getAttribute("data-voyage") ?? el.getAttribute("data-voyage-country");
+        el.classList.toggle("is-active", !!slug && (s === slug || (!!s && slug.includes(s))));
+      });
+    };
+    root.querySelectorAll<HTMLElement>(".season__pin, .season__row").forEach((el) => {
+      const slug = el.getAttribute("data-voyage");
+      el.addEventListener("mouseenter", () => set(slug));
+      el.addEventListener("focus", () => set(slug));
+      el.addEventListener("mouseleave", () => set(null));
+      el.addEventListener("blur", () => set(null));
+    });
+  }
+</script>

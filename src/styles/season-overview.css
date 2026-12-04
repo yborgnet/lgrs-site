@@ -1,0 +1,382 @@
+/* === LA SAISON EN UN COUP D'ŒIL (/prochains-voyages/) ===
+   Carte des destinations + frise des dates, sur fond noir pour trancher avec
+   le hero papier. Violet = voyages, rose = Ski Med (destination ouverte). */
+
+.season {
+  background: var(--ink);
+  color: var(--white);
+  padding: 88px 0 80px;
+}
+
+.season__head {
+  display: grid;
+  grid-template-columns: 1.2fr .9fr;
+  gap: 60px;
+  align-items: end;
+  margin-bottom: 40px;
+}
+
+.season__eyebrow {
+  margin: 0 0 18px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  opacity: .6;
+}
+.season__eyebrow::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: var(--rose);
+}
+
+.season__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(38px, 4.4vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -.02em;
+}
+.season__title em {
+  color: var(--violet-nuit);
+}
+
+.season__intro {
+  max-width: 440px;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.5;
+  font-weight: 300;
+  opacity: .8;
+}
+
+/* Carte */
+.season__map {
+  margin: 0;
+}
+.season__map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.season__land path {
+  fill: #1f1e1c;
+  stroke: #34322e;
+  stroke-width: .7;
+  transition: fill .25s ease;
+}
+.season__land path.is-trip {
+  fill: rgba(139, 61, 255, .42);
+  stroke: var(--violet-nuit);
+  stroke-width: 1;
+}
+.season__land path.is-trip.is-active {
+  fill: rgba(164, 109, 255, .8);
+}
+
+.season__arcs path {
+  fill: none;
+  stroke: rgba(255, 255, 255, .28);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 5;
+  transition: stroke .25s ease;
+}
+.season__arcs path.is-skimed {
+  stroke: rgba(255, 143, 208, .35);
+}
+.season__arcs path.is-active {
+  stroke: rgba(255, 255, 255, .85);
+}
+.season__arcs path.is-skimed.is-active {
+  stroke: var(--rose);
+}
+
+.season__skimed line {
+  stroke: rgba(255, 143, 208, .55);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+.season__skimed circle {
+  fill: rgba(255, 143, 208, .18);
+  stroke: var(--rose);
+  stroke-width: 1.5;
+}
+.season__skimed.is-active circle {
+  fill: rgba(255, 143, 208, .55);
+}
+
+.season__home circle {
+  fill: var(--white);
+}
+.season__home text {
+  fill: rgba(255, 255, 255, .7);
+  font: 600 13px var(--font-sans);
+  letter-spacing: .04em;
+}
+
+.season__pin {
+  cursor: pointer;
+}
+.season__pin-halo {
+  fill: rgba(139, 61, 255, .22);
+  transition: r .25s ease, fill .25s ease;
+}
+.season__pin-dot {
+  fill: var(--violet);
+  stroke: var(--white);
+  stroke-width: 2;
+}
+.season__pin.is-skimed .season__pin-halo {
+  fill: rgba(255, 143, 208, .22);
+}
+.season__pin.is-skimed .season__pin-dot {
+  fill: var(--rose);
+}
+.season__pin.is-skimed .season__pin-n {
+  fill: var(--ink);
+}
+.season__pin-n {
+  fill: var(--white);
+  font: 800 12px var(--font-sans);
+}
+.season__pin-name {
+  fill: var(--white);
+  font: 700 17px var(--font-sans);
+  letter-spacing: .01em;
+  paint-order: stroke;
+  stroke: var(--ink);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.season__pin-date {
+  fill: rgba(255, 255, 255, .72);
+  font: 500 13px var(--font-sans);
+  letter-spacing: .06em;
+  paint-order: stroke;
+  stroke: var(--ink);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.season__pin:hover .season__pin-halo,
+.season__pin.is-active .season__pin-halo,
+.season__pin:focus-visible .season__pin-halo {
+  r: 30;
+  fill: rgba(164, 109, 255, .4);
+}
+.season__pin.is-skimed:hover .season__pin-halo,
+.season__pin.is-skimed.is-active .season__pin-halo {
+  fill: rgba(255, 143, 208, .4);
+}
+.season__pin:focus {
+  outline: none;
+}
+
+/* Frise */
+.season__timeline {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+}
+.season__timeline > li + li {
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+.season__months,
+.season__row {
+  display: grid;
+  grid-template-columns: minmax(280px, 34%) 1fr 32px;
+  gap: 24px;
+  align-items: center;
+}
+.season__months {
+  padding: 14px 0 10px;
+}
+.season__month {
+  position: absolute;
+  top: 0;
+  padding-left: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  opacity: .5;
+}
+
+.season__row,
+.season__row:hover,
+.season__row:visited,
+.season__row:focus {
+  color: var(--white);
+}
+.season__row {
+  padding: 16px 0;
+  text-decoration: none;
+  transition: background .2s ease;
+}
+.season__row:hover,
+.season__row.is-active {
+  background: rgba(255, 255, 255, .04);
+}
+
+.season__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+.season__n {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--violet);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 800;
+  align-self: center;
+}
+.season__row.is-skimed .season__n {
+  background: var(--rose);
+  color: var(--ink);
+}
+.season__name {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+}
+.season__dates {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  opacity: .7;
+}
+.season__status {
+  flex-basis: 100%;
+  padding-left: 38px;
+  font-size: 12px;
+  color: var(--rose);
+}
+.season__row.is-full .season__status {
+  color: rgba(255, 255, 255, .5);
+}
+
+.season__track {
+  position: relative;
+  display: block;
+  height: 26px;
+  background:
+    linear-gradient(rgba(255, 255, 255, .14), rgba(255, 255, 255, .14)) var(--m1, 34%) 0 / 1px 100% no-repeat,
+    linear-gradient(rgba(255, 255, 255, .14), rgba(255, 255, 255, .14)) var(--m2, 66%) 0 / 1px 100% no-repeat;
+}
+.season__months .season__track {
+  height: 16px;
+  background: none;
+}
+.season__track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(255, 255, 255, .14);
+}
+.season__bar {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  min-width: 10px;
+  border-radius: 999px;
+  background: var(--violet);
+  box-shadow: 0 0 0 0 rgba(164, 109, 255, 0);
+  transition: box-shadow .25s ease, background .25s ease;
+}
+.season__row.is-skimed .season__bar {
+  background: var(--rose);
+}
+.season__row.is-full .season__bar {
+  background: repeating-linear-gradient(135deg, rgba(164, 109, 255, .55) 0 6px, rgba(164, 109, 255, .25) 6px 12px);
+}
+.season__row:hover .season__bar,
+.season__row.is-active .season__bar {
+  box-shadow: 0 0 0 4px rgba(164, 109, 255, .3);
+}
+.season__go {
+  opacity: .4;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.season__row:hover .season__go {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+.season__note {
+  margin: 20px 0 0;
+  font-size: 13px;
+  opacity: .55;
+}
+
+@media (max-width: 760px) {
+  .season {
+    padding: 64px 0 56px;
+  }
+  .season__head {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .season__map {
+    margin: 0 -20px;
+  }
+  .season__pin-name {
+    font-size: 34px;
+    stroke-width: 7px;
+  }
+  .season__pin-date {
+    display: none;
+  }
+  .season__pin-dot {
+    r: 20;
+  }
+  .season__pin-halo {
+    r: 30;
+  }
+  .season__pin-n {
+    font-size: 17px;
+  }
+  .season__home text {
+    font-size: 24px;
+  }
+  .season__skimed circle {
+    r: 10;
+  }
+  .season__months,
+  .season__row {
+    grid-template-columns: 1fr 20px;
+    gap: 10px 12px;
+  }
+  .season__months > span:first-child {
+    display: none;
+  }
+  .season__months .season__track {
+    grid-column: 1;
+  }
+  .season__row .season__track {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .season__row .season__go {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .season__name {
+    font-size: 21px;
+  }
+}

@@ -7,6 +7,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Header from "../../../components/Header.astro";
 import "../../../styles/voyages-index.css";
 import { voyages } from "../../../data/voyages/it/index";
+import SeasonOverview from "../../../components/voyages/SeasonOverview.astro";
 import Availability from "../../../components/shared/Availability.astro";
 import "../../../styles/info-grid.css";
 import { withBase } from "../../../lib/url";
@@ -53,6 +54,8 @@ const heroPhoto = {
         </div>
       </div>
     </section>
+
+    <SeasonOverview voyages={voyages} />
 
     <div class="voyages-index-photo-wrap">
       <img

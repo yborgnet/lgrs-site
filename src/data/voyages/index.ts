@@ -39,6 +39,10 @@ export type VoyageSummary = {
   /** Format court "17 — 26 JAN" ou "20 FÉV — 1 MAR", dérivé de
    *  info.fields["Dates"] — jamais retapé à la main (voir formatDateRange). */
   dateLabel: string;
+  /** Dates ISO (AAAA-MM-JJ) de départ et de retour, dérivées de
+   *  info.fields["Dates"] — servent à la frise de la saison. */
+  start?: string;
+  end?: string;
   /** "10 jours", dérivé de info.fields["Durée"]. */
   duration?: string;
   /** Absent pour le Raid méditerranéen (destination non fixée — voir
@@ -102,6 +106,25 @@ function formatDateRange(text: string | undefined): string {
   return `${day1} — ${day2} ${month2Abbr}`;
 }
 
+const MONTH_NUM: Record<string, number> = {
+  janvier: 1, février: 2, mars: 3, avril: 4, mai: 5, juin: 6,
+  juillet: 7, août: 8, septembre: 9, octobre: 10, novembre: 11, décembre: 12,
+};
+
+/** "du samedi 20 février au lundi 1er mars 2027" -> { start: "2027-02-20", end: "2027-03-01" } */
+function parseDateRange(text: string | undefined): { start?: string; end?: string } {
+  if (!text) return {};
+  const year = text.match(/\d{4}/)?.[0];
+  const monthNames = Object.keys(MONTH_NUM).join("|");
+  const m = [...text.matchAll(new RegExp(`(\\d{1,2})(?:er)?(?:\\s+(${monthNames}))?(?!\\d)`, "gi"))].filter((x) => x[1] && x[1].length <= 2);
+  if (!year || m.length < 2) return {};
+  const month2 = m[1][2] ? MONTH_NUM[m[1][2].toLowerCase()] : undefined;
+  const month1 = m[0][2] ? MONTH_NUM[m[0][2].toLowerCase()] : month2;
+  if (!month1 || !month2) return {};
+  const iso = (mo: number, d: string) => `${year}-${String(mo).padStart(2, "0")}-${d.padStart(2, "0")}`;
+  return { start: iso(month1, m[0][1]), end: iso(month2, m[1][1]) };
+}
+
 /** "10 jours / 9 nuits, environ 7 jours de ski" -> "10 jours" */
 function formatDuration(text: string | undefined): string | undefined {
   const match = text?.match(/^\d+\s*jours?/);
@@ -118,6 +141,7 @@ function toSummary(
     title: titleText(voyage.masthead.title),
     subtitle: voyage.masthead.meta.length > 1 ? voyage.masthead.meta[0] : undefined,
     dateLabel: formatDateRange(getField(fields, "Dates")),
+    ...parseDateRange(getField(fields, "Dates")),
     duration: formatDuration(getField(fields, "Durée")),
     country: getField(fields, "Pays"),
     massif: getField(fields, "Massif") ?? getField(fields, "Massifs"),
