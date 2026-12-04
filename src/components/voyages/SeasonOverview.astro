@@ -24,7 +24,7 @@ const t = useTranslations(lang);
 const UI = {
   fr: {
     eyebrow: "La saison en un coup d'œil",
-    title: ["Huit voyages,", "de janvier à mai."],
+    title: ["Neuf voyages,", "de janvier à mai."],
     intro: "Du Caucase à l'Asie centrale, des Alpes au Grand Nord, et un raid méditerranéen dont la neige choisira la destination.",
     from: "Genève",
     skiMed: "5 massifs possibles",
@@ -37,7 +37,7 @@ const UI = {
   },
   en: {
     eyebrow: "The season at a glance",
-    title: ["Eight trips,", "from January to May."],
+    title: ["Nine trips,", "from January to May."],
     intro: "From the Caucasus to Central Asia, from the Alps to the Far North, plus a Mediterranean raid whose destination the snow will choose.",
     from: "Geneva",
     skiMed: "5 possible ranges",
@@ -50,7 +50,7 @@ const UI = {
   },
   it: {
     eyebrow: "La stagione in un colpo d'occhio",
-    title: ["Otto viaggi,", "da gennaio a maggio."],
+    title: ["Nove viaggi,", "da gennaio a maggio."],
     intro: "Dal Caucaso all'Asia centrale, dalle Alpi al Grande Nord, e un raid mediterraneo la cui destinazione la sceglierà la neve.",
     from: "Ginevra",
     skiMed: "5 massicci possibili",
@@ -87,11 +87,18 @@ const skiMedSpots = [points.corse, points.maroc, points.bulgarie, points.turquie
  *  frise pour situer la saison, sans lien ni disponibilité. */
 const PRIVATE = [
   {
-    slug: "prive-traversee-alpes-ratikon-silvretta",
-    name: { fr: "Traversée des Alpes", en: "Alps traverse", it: "Traversata delle Alpi" },
-    sub: { fr: "Autriche · Rätikon–Silvretta", en: "Austria · Rätikon–Silvretta", it: "Austria · Rätikon–Silvretta" },
-    start: "2027-03-26", end: "2027-04-01",
+    slug: "prive-autriche",
+    name: { fr: "Autriche", en: "Austria", it: "Austria" },
+    sub: { fr: "Rätikon–Silvretta", en: "Rätikon–Silvretta", it: "Rätikon–Silvretta" },
+    start: "2027-03-26", end: "2027-03-31",
     at: points.silvretta, label: "right" as const, country: "autriche",
+  },
+  {
+    slug: "prive-traversee-des-alpes",
+    name: { fr: "Traversée des Alpes", en: "Alps traverse", it: "Traversata delle Alpi" },
+    sub: { fr: "Bonneval-sur-Arc → Courmayeur", en: "Bonneval-sur-Arc → Courmayeur", it: "Bonneval-sur-Arc → Courmayeur" },
+    start: "2027-04-03", end: "2027-04-09",
+    at: points.travalpes, label: "below" as const, country: "",
   },
   {
     slug: "prive-finnmark",
@@ -187,7 +194,7 @@ const arc = ([x, y]: [number, number]) => {
         <g class="season__land">
           {countries.map((c) => {
             const priv = c.hl === "autriche" || c.hl === "norvege";
-            const key = c.hl === "autriche" ? "prive-traversee-alpes-ratikon-silvretta" : c.hl === "norvege" ? "prive-finnmark prive-svalbard" : c.hl;
+            const key = c.hl === "autriche" ? "prive-autriche" : c.hl === "norvege" ? "prive-finnmark prive-svalbard" : c.hl;
             return <path d={c.d} class:list={{ "is-trip": c.hl && !priv, "is-private": priv }} data-voyage-country={key ?? undefined} />;
           })}
         </g>
