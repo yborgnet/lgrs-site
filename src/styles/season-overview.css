@@ -469,3 +469,87 @@
     letter-spacing: .08em;
   }
 }
+
+/* Onglets 2027 / 2028 */
+.season__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+.season__top .season__eyebrow {
+  margin: 0;
+}
+.season__tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 999px;
+}
+.season__tab {
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, .65);
+  font: 700 15px var(--font-sans);
+  letter-spacing: .06em;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+.season__tab:hover {
+  color: var(--white);
+}
+.season__tab[aria-selected="true"] {
+  background: var(--violet);
+  color: var(--white);
+}
+.season__panel[hidden] {
+  display: none;
+}
+
+/* Projets (2028) : pays et barres en pointillés violets, période floue. */
+.season__land path.is-project {
+  fill: rgba(139, 61, 255, .16);
+  stroke: var(--violet-nuit);
+  stroke-dasharray: 4 3;
+}
+.season__land path.is-project.is-active {
+  fill: rgba(139, 61, 255, .45);
+}
+.season__pin.is-project {
+  cursor: default;
+}
+.season__pin.is-project:not(.is-skimed) .season__pin-dot {
+  fill: var(--ink);
+  stroke: var(--violet-nuit);
+  stroke-width: 2.5;
+  stroke-dasharray: 4 3;
+}
+.season__offmap {
+  fill: var(--violet-nuit);
+}
+.season__row.is-project {
+  cursor: default;
+}
+.season__row.is-project:not(.is-skimed) .season__n {
+  background: transparent;
+  border: 2px dashed var(--violet-nuit);
+}
+.season__row.is-project .season__bar {
+  background: linear-gradient(90deg, rgba(139, 61, 255, 0), rgba(139, 61, 255, .9) 30%, rgba(139, 61, 255, .9) 70%, rgba(139, 61, 255, 0));
+}
+.season__row.is-project.is-skimed .season__bar {
+  background: linear-gradient(90deg, rgba(255, 143, 208, 0), rgba(255, 143, 208, .9) 30%, rgba(255, 143, 208, .9) 70%, rgba(255, 143, 208, 0));
+}
+.season__row.is-project .season__status {
+  color: var(--violet-nuit);
+}
+@media (max-width: 760px) {
+  .season__top {
+    flex-direction: column;
+    gap: 16px;
+  }
+}

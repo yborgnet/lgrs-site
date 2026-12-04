@@ -24,7 +24,7 @@ const t = useTranslations(lang);
 const UI = {
   fr: {
     eyebrow: "La saison en un coup d'œil",
-    title: ["Neuf voyages,", "de janvier à mai."],
+    title: ["2027,", "neuf voyages de janvier à mai."],
     intro: "Du Caucase à l'Asie centrale, des Alpes au Grand Nord, et un raid méditerranéen dont la neige choisira la destination.",
     from: "Genève",
     skiMed: "5 massifs possibles",
@@ -34,10 +34,12 @@ const UI = {
     privateNote: "Voyages privatisés : groupe déjà constitué. Vous voulez partir entre amis ? Écrivez-moi.",
     see: "Voir le voyage",
     mapLabel: "Carte des destinations des voyages de l'hiver 2027",
+    tabs: "Voir les voyages par année",
+    next: { title: ["2028,", "les pistes."], intro: "Des destinations envisagées pour l'hiver suivant, dates et itinéraires à préciser. L'une d'elles vous tente ? Dites-le-moi, cela m'aide à choisir.", status: "En projet", note: "Projets 2028 : périodes indicatives, programmes en préparation.", mapLabel: "Carte des destinations envisagées pour 2028" },
   },
   en: {
     eyebrow: "The season at a glance",
-    title: ["Nine trips,", "from January to May."],
+    title: ["2027,", "nine trips from January to May."],
     intro: "From the Caucasus to Central Asia, from the Alps to the Far North, plus a Mediterranean raid whose destination the snow will choose.",
     from: "Geneva",
     skiMed: "5 possible ranges",
@@ -47,10 +49,12 @@ const UI = {
     privateNote: "Private trips: the group is already formed. Want to go with your own friends? Get in touch.",
     see: "See the trip",
     mapLabel: "Map of the destinations of the winter 2027 trips",
+    tabs: "See the trips by year",
+    next: { title: ["2028,", "the ideas."], intro: "Destinations under consideration for the following winter, dates and routes to be confirmed. Does one of them appeal to you? Tell me, it helps me choose.", status: "In the works", note: "2028 projects: indicative periods, programmes in preparation.", mapLabel: "Map of the destinations considered for 2028" },
   },
   it: {
     eyebrow: "La stagione in un colpo d'occhio",
-    title: ["Nove viaggi,", "da gennaio a maggio."],
+    title: ["2027,", "nove viaggi da gennaio a maggio."],
     intro: "Dal Caucaso all'Asia centrale, dalle Alpi al Grande Nord, e un raid mediterraneo la cui destinazione la sceglierà la neve.",
     from: "Ginevra",
     skiMed: "5 massicci possibili",
@@ -60,6 +64,8 @@ const UI = {
     privateNote: "Viaggi privati: gruppo già formato. Volete partire tra amici? Scrivetemi.",
     see: "Vedi il viaggio",
     mapLabel: "Mappa delle destinazioni dei viaggi dell'inverno 2027",
+    tabs: "Vedi i viaggi per anno",
+    next: { title: ["2028,", "le idee."], intro: "Destinazioni prese in considerazione per l'inverno successivo, date e itinerari da definire. Una di queste vi attira? Ditemelo, mi aiuta a scegliere.", status: "In progetto", note: "Progetti 2028: periodi indicativi, programmi in preparazione.", mapLabel: "Mappa delle destinazioni previste per il 2028" },
   },
 }[lang];
 
@@ -162,13 +168,65 @@ const privateItems = PRIVATE.map((p) => ({
 const items = [...publicItems.map((v) => ({ ...v, sub: "", priv: false })), ...privateItems]
   .sort((a, b) => a.start!.localeCompare(b.start!));
 
-// Frise : du 1er janvier au 31 mai de l'année des voyages.
-const year = Number(items[0]?.start?.slice(0, 4) ?? 2027);
-const t0 = Date.UTC(year, 0, 1);
-const t1 = Date.UTC(year, 5, 1);
-const pct = (iso: string, endOfDay = false) =>
-  ((Date.parse(iso + "T00:00:00Z") + (endOfDay ? 86400000 : 0) - t0) / (t1 - t0)) * 100;
-const monthStarts = [0, 1, 2, 3, 4].map((m) => ((Date.UTC(year, m, 1) - t0) / (t1 - t0)) * 100);
+/** Projets 2028 (pas encore de fiche) : périodes indicatives, barres floues. */
+const PERIOD: Record<string, Record<string, string>> = {
+  midFeb: { fr: "mi-février", en: "mid-February", it: "metà febbraio" },
+  earlyMar: { fr: "début mars", en: "early March", it: "inizio marzo" },
+  midMar: { fr: "mi-mars", en: "mid-March", it: "metà marzo" },
+  earlyApr: { fr: "début avril", en: "early April", it: "inizio aprile" },
+};
+const NEXT = [
+  { slug: "projet-2028-ski-med", name: "Ski Med", sub: { fr: "5 massifs possibles", en: "5 possible ranges", it: "5 massicci possibili" }, start: "2028-02-08", end: "2028-02-22", period: "midFeb", at: points.medhub, label: "below" as const, skiMed: true },
+  { slug: "projet-2028-prokletije", name: { fr: "Monténégro et Albanie", en: "Montenegro and Albania", it: "Montenegro e Albania" }, sub: { fr: "Prokletije, traversée nord–sud", en: "Prokletije, north–south traverse", it: "Prokletije, traversata nord–sud" }, start: "2028-03-01", end: "2028-03-12", period: "earlyMar", at: points.prokletije, label: "above" as const, country: "montenegro albanie" },
+  { slug: "projet-2028-kackar", name: { fr: "Turquie", en: "Turkey", it: "Turchia" }, sub: { fr: "Traversée du Kaçkar", en: "Kaçkar traverse", it: "Traversata del Kaçkar" }, start: "2028-03-10", end: "2028-03-22", period: "midMar", at: points.kackar, label: "above" as const, country: "turquie" },
+  { slug: "projet-2028-high-sierra", name: { fr: "États-Unis", en: "United States", it: "Stati Uniti" }, sub: { fr: "Traversée de la High Sierra, Californie", en: "High Sierra traverse, California", it: "Traversata della High Sierra, California" }, start: "2028-04-01", end: "2028-04-12", period: "earlyApr", at: points.sierraedge, label: "below" as const, offmap: true },
+];
+const L = (v: string | Record<string, string>) => (typeof v === "string" ? v : v[lang]);
+const nextItems = NEXT.map((p, i) => ({
+  slug: p.slug,
+  n: String(i + 1).padStart(2, "0"),
+  name: L(p.name),
+  sub: L(p.sub),
+  start: p.start,
+  end: p.end,
+  dateLabel: PERIOD[p.period][lang],
+  point: { at: p.at, label: p.label },
+  full: false,
+  skiMed: !!p.skiMed,
+  priv: false,
+  project: true,
+  offmap: !!p.offmap,
+  href: undefined as string | undefined,
+  status: UI.next.status,
+}));
+
+const span = (y: number) => {
+  const t0 = Date.UTC(y, 0, 1);
+  const t1 = Date.UTC(y, 5, 1);
+  return {
+    pct: (iso: string, endOfDay = false) => ((Date.parse(iso + "T00:00:00Z") + (endOfDay ? 86400000 : 0) - t0) / (t1 - t0)) * 100,
+    monthStarts: [0, 1, 2, 3, 4].map((m) => ((Date.UTC(y, m, 1) - t0) / (t1 - t0)) * 100),
+  };
+};
+const COUNTRY_2027: Record<string, string> = {
+  georgie: "georgie", armenie: "armenie", ouzbekistan: "ouzbekistan", tadjikistan: "tadjikistan",
+  autriche: "prive-autriche", norvege: "prive-finnmark prive-svalbard",
+};
+const COUNTRY_2028: Record<string, string> = { montenegro: "projet-2028-prokletije", albanie: "projet-2028-prokletije", turquie: "projet-2028-kackar" };
+const panels = [
+  {
+    id: "2027", title: UI.title, intro: UI.intro, mapLabel: UI.mapLabel,
+    items: items.map((v) => ({ ...v, project: false, offmap: false })),
+    countries: COUNTRY_2027, privateCountries: ["autriche", "norvege"], arcs: true, skiMedSlug: SKIMED,
+    notes: [`Ski Med · ${UI.skiMedNote}`, UI.privateNote], ...span(2027),
+  },
+  {
+    id: "2028", title: UI.next.title, intro: UI.next.intro, mapLabel: UI.next.mapLabel,
+    items: nextItems,
+    countries: COUNTRY_2028, privateCountries: [] as string[], arcs: false, skiMedSlug: "projet-2028-ski-med",
+    notes: [UI.next.note], ...span(2028),
+  },
+];
 
 // Arc « vol » depuis Genève vers chaque destination (courbe quadratique).
 const gen = points.geneve;
@@ -176,101 +234,132 @@ const arc = ([x, y]: [number, number]) => {
   const mx = (gen[0] + x) / 2;
   const my = (gen[1] + y) / 2 - Math.min(90, Math.abs(x - gen[0]) * 0.22);
   return `M${gen[0]},${gen[1]} Q${mx.toFixed(1)},${my.toFixed(1)} ${x},${y}`;
-};
----
+};---
 
-<section class="season" aria-labelledby="season-title">
+<section class="season" aria-label={UI.eyebrow}>
   <div class="site-shell">
-    <div class="season__head">
-      <div>
-        <p class="season__eyebrow">{UI.eyebrow}</p>
-        <h2 id="season-title" class="season__title">{UI.title[0]}<br /><em>{UI.title[1]}</em></h2>
+    <div class="season__top">
+      <p class="season__eyebrow">{UI.eyebrow}</p>
+      <div class="season__tabs" role="tablist" aria-label={UI.tabs}>
+        {panels.map((p, i) => (
+          <button type="button" role="tab" class="season__tab" id={`season-tab-${p.id}`} aria-controls={`season-panel-${p.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{p.id}</button>
+        ))}
       </div>
-      <p class="season__intro">{UI.intro}</p>
     </div>
 
-    <figure class="season__map">
-      <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} role="img" aria-label={UI.mapLabel}>
-        <g class="season__land">
-          {countries.map((c) => {
-            const priv = c.hl === "autriche" || c.hl === "norvege";
-            const key = c.hl === "autriche" ? "prive-autriche" : c.hl === "norvege" ? "prive-finnmark prive-svalbard" : c.hl;
-            return <path d={c.d} class:list={{ "is-trip": c.hl && !priv, "is-private": priv }} data-voyage-country={key ?? undefined} />;
-          })}
-        </g>
+    {panels.map((p, i) => (
+      <div class="season__panel" id={`season-panel-${p.id}`} role="tabpanel" aria-labelledby={`season-tab-${p.id}`} hidden={i !== 0}>
+        <div class="season__head">
+          <h2 class="season__title">{p.title[0]}<br /><em>{p.title[1]}</em></h2>
+          <p class="season__intro">{p.intro}</p>
+        </div>
 
-        <g class="season__arcs" aria-hidden="true">
-          {items.filter((v) => !v.priv).map((v) => <path d={arc(v.point.at)} data-voyage={v.slug} class:list={{ "is-skimed": v.skiMed }} />)}
-        </g>
+        <figure class="season__map">
+          <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} role="img" aria-label={p.mapLabel}>
+            <g class="season__land">
+              {countries.map((c) => {
+                const key = c.hl ? p.countries[c.hl] : undefined;
+                const priv = !!key && p.privateCountries.includes(c.hl!);
+                return <path d={c.d} class:list={{ "is-trip": key && !priv && !p.items[0].project, "is-project": key && p.items[0].project, "is-private": priv }} data-voyage-country={key} />;
+              })}
+            </g>
 
-        <g class="season__skimed" aria-hidden="true" data-voyage={SKIMED}>
-          {skiMedSpots.map(([x, y]) => (
-            <>
-              <line x1={POINTS[SKIMED].at[0]} y1={POINTS[SKIMED].at[1]} x2={x} y2={y} />
-              <circle cx={x} cy={y} r="6" />
-            </>
-          ))}
-        </g>
+            {p.arcs && (
+              <g class="season__arcs" aria-hidden="true">
+                {p.items.filter((v) => !v.priv).map((v) => <path d={arc(v.point.at)} data-voyage={v.slug} class:list={{ "is-skimed": v.skiMed }} />)}
+              </g>
+            )}
 
-        <g class="season__home" aria-hidden="true">
-          <circle cx={gen[0]} cy={gen[1]} r="4.5" />
-          <text x={gen[0] - 10} y={gen[1] - 10} text-anchor="end">{UI.from}</text>
-        </g>
+            <g class="season__skimed" aria-hidden="true" data-voyage={p.skiMedSlug}>
+              {skiMedSpots.map(([x, y]) => (
+                <>
+                  <line x1={points.medhub[0]} y1={points.medhub[1]} x2={x} y2={y} />
+                  <circle cx={x} cy={y} r="6" />
+                </>
+              ))}
+            </g>
 
-        {items.map((v) => {
-          const [x, y] = v.point.at;
-          const lx = v.point.label === "left" ? x - 22 : v.point.label === "right" ? x + 22 : x;
-          const ly = v.point.label === "above" ? y - 30 : v.point.label === "below" ? y + 36 : y + 4;
-          const anchor = v.point.label === "left" ? "end" : v.point.label === "right" ? "start" : "middle";
-          return (
-            <a href={v.href} class:list={["season__pin", { "is-skimed": v.skiMed, "is-full": v.full, "is-private": v.priv }]} data-voyage={v.slug} aria-label={`${v.name}, ${v.dateLabel}${v.priv ? `, ${UI.private}` : ""}`} tabindex={v.priv ? 0 : undefined}>
-              <circle class="season__pin-halo" cx={x} cy={y} r="22" />
-              <circle class="season__pin-dot" cx={x} cy={y} r={v.priv ? 8 : 13} />
-              <text class="season__pin-n" x={x} y={y + 4.5} text-anchor="middle">{v.n}</text>
-              <text class="season__pin-name" x={lx} y={ly} text-anchor={anchor}>{v.name}</text>
-              <text class="season__pin-date" x={lx} y={ly + 17} text-anchor={anchor}>{v.skiMed ? UI.skiMed : v.dateLabel}</text>
-            </a>
-          );
-        })}
-      </svg>
-    </figure>
+            <g class="season__home" aria-hidden="true">
+              <circle cx={gen[0]} cy={gen[1]} r="4.5" />
+              <text x={gen[0] - 10} y={gen[1] - 10} text-anchor="end">{UI.from}</text>
+            </g>
 
-    <ol class="season__timeline" style={`--m1:${monthStarts[1]}%;--m2:${monthStarts[2]}%;--m3:${monthStarts[3]}%;--m4:${monthStarts[4]}%`}>
-      <li class="season__months" aria-hidden="true">
-        <span></span>
-        <span class="season__track">
-          {UI.months.map((m, i) => <span class="season__month" style={`left:${monthStarts[i]}%`}><span class="season__month-long">{m}</span><span class="season__month-short">{MONTHS_SHORT[lang][i]}</span></span>)}
-        </span>
-      </li>
-      {items.map((v) => (
-        <li>
-          <a class:list={["season__row", { "is-skimed": v.skiMed, "is-full": v.full, "is-private": v.priv }]} href={v.href} data-voyage={v.slug} tabindex={v.priv ? 0 : undefined}>
-            <span class="season__label">
-              <span class="season__n">{v.n}</span>
-              <span class="season__name">{v.name}</span>
-              {v.sub && <span class="season__sub">{v.sub}</span>}
-              <span class="season__dates">{v.dateLabel}</span>
-              {v.status && <span class="season__status">{v.status}</span>}
-            </span>
+            {p.items.map((v) => {
+              const [x, y] = v.point.at;
+              const lx = v.point.label === "left" ? x - 22 : v.point.label === "right" ? x + 22 : x;
+              const ly = v.point.label === "above" ? y - 30 : v.point.label === "below" ? y + 36 : y + 4;
+              const anchor = v.offmap ? "start" : v.point.label === "left" ? "end" : v.point.label === "right" ? "start" : "middle";
+              const tx = v.offmap ? x - 24 : lx;
+              return (
+                <a href={v.href} class:list={["season__pin", { "is-skimed": v.skiMed, "is-full": v.full, "is-private": v.priv, "is-project": v.project }]} data-voyage={v.slug} aria-label={`${v.name}, ${v.dateLabel}${v.status ? `, ${v.status}` : ""}`} tabindex={v.href ? undefined : 0}>
+                  {v.offmap && <path class="season__offmap" d={`M${x - 40},${y} L${x - 16},${y - 12} L${x - 16},${y + 12} Z`} />}
+                  <circle class="season__pin-halo" cx={x} cy={y} r="22" />
+                  <circle class="season__pin-dot" cx={x} cy={y} r={v.priv ? 8 : 13} />
+                  <text class="season__pin-n" x={x} y={y + 4.5} text-anchor="middle">{v.n}</text>
+                  <text class="season__pin-name" x={tx} y={ly} text-anchor={anchor}>{v.name}</text>
+                  <text class="season__pin-date" x={tx} y={ly + 17} text-anchor={anchor}>{v.skiMed && !v.project ? UI.skiMed : v.project ? v.dateLabel : v.dateLabel}</text>
+                </a>
+              );
+            })}
+          </svg>
+        </figure>
+
+        <ol class="season__timeline" style={`--m1:${p.monthStarts[1]}%;--m2:${p.monthStarts[2]}%;--m3:${p.monthStarts[3]}%;--m4:${p.monthStarts[4]}%`}>
+          <li class="season__months" aria-hidden="true">
+            <span></span>
             <span class="season__track">
-              <span class="season__bar" style={`left:${pct(v.start!)}%;width:${pct(v.end!, true) - pct(v.start!)}%`}></span>
+              {UI.months.map((m, k) => <span class="season__month" style={`left:${p.monthStarts[k]}%`}><span class="season__month-long">{m}</span><span class="season__month-short">{MONTHS_SHORT[lang][k]}</span></span>)}
             </span>
-            <span class="season__go" aria-hidden="true">{v.priv ? "" : "→"}</span>
-          </a>
-        </li>
-      ))}
-    </ol>
-    <p class="season__note">Ski Med · {UI.skiMedNote}</p>
-    <p class="season__note">{UI.privateNote}</p>
+          </li>
+          {p.items.map((v) => (
+            <li>
+              <a class:list={["season__row", { "is-skimed": v.skiMed, "is-full": v.full, "is-private": v.priv, "is-project": v.project }]} href={v.href} data-voyage={v.slug} tabindex={v.href ? undefined : 0}>
+                <span class="season__label">
+                  <span class="season__n">{v.n}</span>
+                  <span class="season__name">{v.name}</span>
+                  {v.sub && <span class="season__sub">{v.sub}</span>}
+                  <span class="season__dates">{v.project ? v.dateLabel : `${v.dateLabel} ${p.id}`}</span>
+                  {v.status && <span class="season__status">{v.status}</span>}
+                </span>
+                <span class="season__track">
+                  <span class="season__bar" style={`left:${p.pct(v.start!)}%;width:${p.pct(v.end!, true) - p.pct(v.start!)}%`}></span>
+                </span>
+                <span class="season__go" aria-hidden="true">{v.href ? "→" : ""}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        {p.notes.map((n) => <p class="season__note">{n}</p>)}
+      </div>
+    ))}
   </div>
 </section>
 
 <script>
-  // Survol d'un repère ou d'une ligne de la frise : on éclaire le voyage partout.
   const root = document.querySelector<HTMLElement>(".season");
   if (root) {
+    // Onglets 2027 / 2028.
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>(".season__tab")];
+    const select = (tab: HTMLButtonElement) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        root.querySelector<HTMLElement>(`#${t.getAttribute("aria-controls")}`)!.hidden = !on;
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(t));
+      t.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        select(next);
+        next.focus();
+      });
+    });
+
+    // Survol d'un repère ou d'une ligne de la frise : on éclaire le voyage partout.
     const set = (slug: string | null) => {
-      root.classList.toggle("has-active", !!slug);
       root.querySelectorAll<SVGElement | HTMLElement>("[data-voyage], [data-voyage-country]").forEach((el) => {
         const s = el.getAttribute("data-voyage") ?? el.getAttribute("data-voyage-country");
         el.classList.toggle("is-active", !!slug && !!s && (s === slug || slug.includes(s) || s.split(" ").includes(slug)));

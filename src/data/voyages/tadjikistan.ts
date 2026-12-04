@@ -39,7 +39,7 @@ export const tadjikistan: Voyage = {
       { label: "Région", value: "vallées du Zeravshan et Haut-Zeravshan" },
       { label: "Ville d’accès et de retour", value: "Douchanbé, vols via Istanbul depuis Paris ou Genève" },
       { label: "Durée", value: "9 jours / 8 nuits, environ 7 jours de ski" },
-      { label: "Dates", value: "du dimanche 21 au lundi 29 mars 2027" },
+      { label: "Dates", value: "du lundi 15 au mardi 23 mars 2027" },
       { label: "Forme du voyage", value: "exploration avec bivouac, puis itinérance de village en village" },
       { label: "Hébergements", value: "guest houses en pension complète et deux nuits sous tente" },
       { label: "Participants", value: "5 à 6, plus le guide" },
@@ -80,7 +80,7 @@ export const tadjikistan: Voyage = {
       {
         type: "day",
         dayNum: "J1",
-        dateLabel: "21 MAR",
+        dateLabel: "15 MAR",
         title: "Paris → Douchanbé",
         text: "Vol depuis Paris vers le Tadjikistan.",
         variant: "travel",
@@ -88,7 +88,7 @@ export const tadjikistan: Voyage = {
       {
         type: "day",
         dayNum: "J2",
-        dateLabel: "22 MAR",
+        dateLabel: "16 MAR",
         title: "Sarytag · mise en jambes",
         text: "Après un transfert matinal depuis Douchanbé, arrivée à Sarytag. Selon l’heure et les conditions, première sortie à ski sur les pentes dominant le village.",
         distanceKm: 13.9,
@@ -99,7 +99,7 @@ export const tadjikistan: Voyage = {
       {
         type: "day",
         dayNum: "J3",
-        dateLabel: "23 MAR",
+        dateLabel: "17 MAR",
         title: "Vers le Pereval Angisht",
         text: "Entrée dans le secteur sauvage du Pereval Angisht et installation du premier bivouac sous tente.",
         distanceKm: 9.3,
@@ -109,7 +109,7 @@ export const tadjikistan: Voyage = {
       {
         type: "day",
         dayNum: "J4",
-        dateLabel: "24 MAR",
+        dateLabel: "18 MAR",
         title: "Vallées du Pereval Angisht",
         text: "Exploration à ski entre vallées suspendues, cols d’altitude et vastes combes enneigées. Deuxième nuit sous tente.",
         distanceKm: 18.1,
@@ -119,7 +119,7 @@ export const tadjikistan: Voyage = {
       {
         type: "day",
         dayNum: "J5",
-        dateLabel: "25 MAR",
+        dateLabel: "19 MAR",
         title: "Pereval Angisht → route du tunnel d’Anzob",
         text: "Dernière traversée dans le secteur, sortie vers la route du tunnel d’Anzob puis transfert vers le Haut-Zeravshan.",
         distanceKm: 29.2,
@@ -130,7 +130,7 @@ export const tadjikistan: Voyage = {
       {
         type: "day",
         dayNum: "J6",
-        dateLabel: "26 MAR",
+        dateLabel: "20 MAR",
         title: "Margib",
         text: "Départ de la traversée du Haut-Zeravshan depuis Margib, entre cols et vallées d’altitude. Nuit au village.",
         distanceKm: 15.1,
@@ -140,7 +140,7 @@ export const tadjikistan: Voyage = {
       {
         type: "day",
         dayNum: "J7",
-        dateLabel: "27 MAR",
+        dateLabel: "21 MAR",
         title: "Margib → Marzich",
         text: "Traversée à ski vers Marzich par une succession de cols et de vallées d’altitude.",
         distanceKm: 9.8,
@@ -150,7 +150,7 @@ export const tadjikistan: Voyage = {
       {
         type: "day",
         dayNum: "J8",
-        dateLabel: "28 MAR",
+        dateLabel: "22 MAR",
         highlightLabel: "Dernière journée à ski",
         title: "Marzich → Anzob → Douchanbé",
         text: "Dernière étape de la traversée vers Anzob, puis transfert de retour à Douchanbé en fin de journée.",
@@ -162,7 +162,7 @@ export const tadjikistan: Voyage = {
       {
         type: "day",
         dayNum: "J9",
-        dateLabel: "29 MAR",
+        dateLabel: "23 MAR",
         title: "Douchanbé → Paris",
         text: "Vol retour et arrivée en France.",
         variant: "travel",
