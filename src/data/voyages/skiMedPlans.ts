@@ -1,6 +1,6 @@
 // Page Raid / Ski méditerranéen : les neuf plans d’un même départ (un seul voyage,
 // destination définitive choisie selon la neige, la météo et la logistique).
-// Ordre : A Corse · B Maroc · C Bulgarie · D Turquie · E Pyrénées orientales · F Abruzzes · G Grèce (Crète, Olympe) · H Durmitor · I Asturies.
+// Ordre : A Corse · B Maroc · C Bulgarie · D Turquie · E Pyrénées orientales · F Abruzzes · G Grèce (Crète, Olympe) · H Monténégro (Durmitor, Prokletije) · I Asturies et Picos de Europa.
 // Plans F, H, I : traces de travail de Yann (AlpineQuest, déc. 2026), originaux dans data/gpx-sources/.
 // Chiffres calculés sur les originaux : distance haversine ; D+/D− après moyenne glissante sur ±200 m
 // le long de la trace (densités de points très différentes : 14 à 140 m) et seuil de 2 m.
@@ -12,6 +12,8 @@
 // distances par segment identiques, D+/D− = sommes brutes des <ele>, J5 = segments 5 + 6) ; Corse, Pyrénées et
 // Maroc Toubkal (GPX maroc-toubkal-2027, mêmes chiffres) = contenu de l’ancienne section « raids » (itinéraires indicatifs).
 // Aucun chiffre n’est inventé : un champ absent n’est pas affiché.
+
+import { prokletije } from "../carnets/prokletije";
 
 export type PlanDay = {
   num: string;
@@ -415,11 +417,15 @@ export const plans: Plan[] = [
     ],
   },
   {
-    id: "durmitor",
+    id: "montenegro",
     letter: "H",
     country: "Monténégro",
-    massif: "Durmitor",
-    line: {
+    massif: "Durmitor · Prokletije",
+    variants: [
+      {
+        id: "durmitor",
+        label: "Durmitor",
+        line: {
       pitch: "Un haut plateau calcaire du nord du Monténégro, au-dessus de Žabljak, cerné de sommets de plus de 2 500 mètres et entaillé par le canyon de la Tara. Une neige souvent abondante, et l’Adriatique à une centaine de kilomètres.",
       info: [
         { label: "Pays", value: "Monténégro" },
@@ -436,7 +442,35 @@ export const plans: Plan[] = [
         markers: [{ name: "DURMITOR", lat: 43.125, lon: 19.05, region: true }],
       },
       pending: "Le Durmitor sera sans doute relié à un autre massif : l’itinéraire complet est en cours de préparation.",
-    },
+        },
+      },
+      {
+        id: "prokletije",
+        label: "Prokletije",
+        line: {
+          pitch: "La traversée que j’ai skiée début mars 2026, de Vermosh à Čakor : huit jours entre Albanie, Monténégro et Kosovo, de vallées encaissées en villages isolés, en changeant de pays presque chaque jour.",
+          // Chiffres repris du carnet (même source, jamais recopiés en dur).
+          info: [
+            { label: "Pays", value: "Albanie, Monténégro et Kosovo" },
+            { label: "Massif", value: "Prokletije" },
+            { label: "Départ", value: "Vermosh" },
+            { label: "Arrivée", value: "Čakor" },
+            { label: "Forme du raid", value: "Traversée de massif" },
+            { label: "Hébergements", value: "Guest-houses" },
+            ...prokletije.info.fields.filter((f) => ["Durée", "Distance", "D+", "D−"].includes(f.label)),
+          ],
+          map: {
+            gpx: "/gpx/prokletije-montenegro-2026.gpx",
+            title: "Carte de la traversée des Prokletije, de Vermosh à Čakor",
+            markers: [
+              { name: "Vermosh", lat: 42.528973, lon: 19.726449, direction: "left" },
+              { name: "Čakor", lat: 42.673974, lon: 19.998908 },
+            ],
+          },
+          pending: "Trace de la traversée de mars 2026 (voir le carnet de voyage). Ligne 2027 en préparation, éventuellement reliée au Durmitor.",
+        },
+      },
+    ],
   },
   {
     id: "asturies",
