@@ -588,3 +588,176 @@
   color: var(--violet-nuit);
   border-color: var(--violet-nuit);
 }
+
+/* === Variante compacte (page d'accueil) ===
+   Ordinateur : carte à gauche, frise à droite. Frise resserrée : nom et dates
+   sur une ligne, barre fine dessous. */
+.season--compact .season__timeline .season__track {
+  height: 10px;
+}
+.season--compact .season__months .season__track {
+  height: 14px;
+}
+.season--compact .season__bar {
+  top: 1px;
+  bottom: 1px;
+}
+
+@media (min-width: 1000px) {
+  .season--compact {
+    padding: 72px 0 64px;
+  }
+  .season--compact .season__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 48px;
+    align-items: start;
+  }
+  .season--compact .season__map {
+    grid-row: 1 / span 2;
+  }
+  .season--compact .season__timeline {
+    margin-top: 0;
+  }
+  .season--compact .season__notes {
+    grid-column: 2;
+  }
+  .season--compact .season__head {
+    margin-bottom: 28px;
+  }
+}
+
+/* Lignes de frise compactes (accueil, toutes largeurs ; et toutes les pages sur mobile). */
+.season--compact .season__months,
+.season--compact .season__row {
+  grid-template-columns: 1fr 18px;
+  gap: 6px 10px;
+}
+.season--compact .season__months > span:first-child {
+  display: none;
+}
+.season--compact .season__row {
+  padding: 10px 0;
+}
+.season--compact .season__row .season__track {
+  grid-column: 1;
+  grid-row: 2;
+}
+.season--compact .season__row .season__go {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.season--compact .season__label {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.season--compact .season__n {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  font-size: 10px;
+}
+.season--compact .season__row.is-private .season__n {
+  width: 12px;
+  height: 12px;
+  margin: 0 5px;
+}
+.season--compact .season__name {
+  font-size: 19px;
+  white-space: nowrap;
+}
+.season--compact .season__sub {
+  display: none;
+}
+.season--compact .season__dates {
+  white-space: nowrap;
+  font-size: 11px;
+}
+.season--compact .season__status {
+  flex-basis: auto;
+  margin-left: auto;
+  padding-left: 0;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .season__timeline .season__track {
+    height: 10px;
+  }
+  .season__months .season__track {
+    height: 14px;
+  }
+  .season__bar {
+    top: 1px;
+    bottom: 1px;
+  }
+  .season__row {
+    padding: 10px 0;
+    gap: 6px 10px;
+  }
+  .season__label {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .season__n {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    font-size: 9px;
+  }
+  .season__row.is-private .season__n {
+    width: 10px;
+    height: 10px;
+    margin: 0 5px;
+  }
+  .season__name,
+  .season--compact .season__name {
+    font-size: 17px;
+    white-space: nowrap;
+  }
+  .season__sub {
+    display: none;
+  }
+  .season__dates {
+    font-size: 10px;
+    letter-spacing: .06em;
+    white-space: nowrap;
+  }
+  .season__status {
+    flex-basis: auto;
+    margin-left: auto;
+    padding-left: 0;
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+.season__status-short {
+  display: none;
+}
+@media (max-width: 760px) {
+  .season__status-long {
+    display: none;
+  }
+  .season__status-short {
+    display: inline;
+  }
+}
+@media (min-width: 1000px) {
+  .season--compact .season__pin-name {
+    font-size: 22px;
+  }
+  .season--compact .season__pin.is-private .season__pin-name {
+    font-size: 20px;
+  }
+  .season--compact .season__pin-date {
+    font-size: 16px;
+  }
+}

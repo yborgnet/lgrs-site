@@ -16,8 +16,8 @@ import { countries, points, MAP_W, MAP_H } from "../../data/voyages/seasonMap";
 import { getLang, localizedHref, useTranslations } from "../../i18n/utils";
 import "../../styles/season-overview.css";
 
-type Props = { voyages: VoyageSummary[]; anchorId?: string; cta?: boolean };
-const { voyages, anchorId, cta = false } = Astro.props;
+type Props = { voyages: VoyageSummary[]; anchorId?: string; cta?: boolean; compact?: boolean };
+const { voyages, anchorId, cta = false, compact = false } = Astro.props;
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 
@@ -184,6 +184,12 @@ const NEXT = [
   { slug: "projet-2028-kackar", name: { fr: "Turquie", en: "Turkey", it: "Turchia" }, sub: { fr: "Traversée du Kaçkar", en: "Kaçkar traverse", it: "Traversata del Kaçkar" }, start: "2028-03-10", end: "2028-03-22", period: "midMar", at: points.kackar, label: "above" as const, country: "turquie" },
   { slug: "projet-2028-high-sierra", name: { fr: "États-Unis", en: "United States", it: "Stati Uniti" }, sub: { fr: "Traversée de la High Sierra, Californie", en: "High Sierra traverse, California", it: "Traversata della High Sierra, California" }, start: "2028-04-01", end: "2028-04-12", period: "earlyApr", at: points.sierraedge, label: "below" as const, offmap: true },
 ];
+/** Statuts abrégés pour la frise mobile. */
+const SHORT_STATUS: Record<string, string> = {
+  "Dernière place disponible": "Dernière place", "Voyage privatisé": "Privatisé",
+  "Last place available": "Last place", "Private trip": "Private",
+  "Ultimo posto disponibile": "Ultimo posto", "Viaggio privato": "Privato",
+};
 const L = (v: string | Record<string, string>) => (typeof v === "string" ? v : v[lang]);
 const nextItems = NEXT.map((p, i) => ({
   slug: p.slug,
@@ -239,7 +245,7 @@ const arc = ([x, y]: [number, number]) => {
   return `M${gen[0]},${gen[1]} Q${mx.toFixed(1)},${my.toFixed(1)} ${x},${y}`;
 };---
 
-<section class="season" id={anchorId} aria-label={UI.eyebrow}>
+<section class:list={["season", { "season--compact": compact }]} id={anchorId} aria-label={UI.eyebrow}>
   <div class="site-shell">
     <div class="season__top">
       <p class="season__eyebrow">{UI.eyebrow}</p>
@@ -257,6 +263,7 @@ const arc = ([x, y]: [number, number]) => {
           <p class="season__intro">{p.intro}</p>
         </div>
 
+        <div class="season__body">
         <figure class="season__map">
           <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} role="img" aria-label={p.mapLabel}>
             <g class="season__land">
@@ -322,7 +329,7 @@ const arc = ([x, y]: [number, number]) => {
                   <span class="season__name">{v.name}</span>
                   {v.sub && <span class="season__sub">{v.sub}</span>}
                   <span class="season__dates">{v.project ? v.dateLabel : `${v.dateLabel} ${p.id}`}</span>
-                  {v.status && <span class="season__status">{v.status}</span>}
+                  {v.status && <span class="season__status"><span class="season__status-long">{v.status}</span><span class="season__status-short">{SHORT_STATUS[v.status] ?? v.status}</span></span>}
                 </span>
                 <span class="season__track">
                   <span class="season__bar" style={`left:${p.pct(v.start!)}%;width:${p.pct(v.end!, true) - p.pct(v.start!)}%`}></span>
@@ -332,7 +339,8 @@ const arc = ([x, y]: [number, number]) => {
             </li>
           ))}
         </ol>
-        {p.notes.map((n) => <p class="season__note">{n}</p>)}
+        <div class="season__notes">{p.notes.map((n) => <p class="season__note">{n}</p>)}</div>
+        </div>
       </div>
     ))}
     {cta && (
