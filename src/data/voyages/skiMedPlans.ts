@@ -13,8 +13,6 @@
 // Maroc Toubkal (GPX maroc-toubkal-2027, mêmes chiffres) = contenu de l’ancienne section « raids » (itinéraires indicatifs).
 // Aucun chiffre n’est inventé : un champ absent n’est pas affiché.
 
-import { prokletije } from "../carnets/prokletije";
-
 export type PlanDay = {
   num: string;
   title: string;
@@ -448,26 +446,13 @@ export const plans: Plan[] = [
         id: "prokletije",
         label: "Prokletije",
         line: {
-          pitch: "La traversée que j’ai skiée début mars 2026, de Vermosh à Čakor : huit jours entre Albanie, Monténégro et Kosovo, de vallées encaissées en villages isolés, en changeant de pays presque chaque jour.",
-          // Chiffres repris du carnet (même source, jamais recopiés en dur).
+          pitch: "Une traversée des Prokletije du nord au sud, à travers la crête frontalière entre Monténégro et Albanie : une autre ligne que celle skiée d’ouest en est en mars 2026, de Vermosh à Čakor.",
           info: [
-            { label: "Pays", value: "Albanie, Monténégro et Kosovo" },
+            { label: "Pays", value: "Monténégro et Albanie" },
             { label: "Massif", value: "Prokletije" },
-            { label: "Départ", value: "Vermosh" },
-            { label: "Arrivée", value: "Čakor" },
-            { label: "Forme du raid", value: "Traversée de massif" },
-            { label: "Hébergements", value: "Guest-houses" },
-            ...prokletije.info.fields.filter((f) => ["Durée", "Distance", "D+", "D−"].includes(f.label)),
+            { label: "Forme du raid", value: "Traversée du nord au sud" },
           ],
-          map: {
-            gpx: "/gpx/prokletije-montenegro-2026.gpx",
-            title: "Carte de la traversée des Prokletije, de Vermosh à Čakor",
-            markers: [
-              { name: "Vermosh", lat: 42.528973, lon: 19.726449, direction: "left" },
-              { name: "Čakor", lat: 42.673974, lon: 19.998908 },
-            ],
-          },
-          pending: "Trace de la traversée de mars 2026 (voir le carnet de voyage). Ligne 2027 en préparation, éventuellement reliée au Durmitor.",
+          pending: "Itinéraire en cours de préparation : étapes, distances et trace seront publiés dès qu’ils seront validés.",
         },
       },
     ],
