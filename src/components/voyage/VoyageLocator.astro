@@ -1,0 +1,127 @@
+---
+/**
+ * Carte de situation d'un voyage, entre le titre et la description : fond noir
+ * comme la carte de la saison (/prochains-voyages/), pays du voyage en violet,
+ * repère du raid, capitale.
+ *
+ * Fond de carte : data/voyages/voyageMaps.ts, généré une fois avec world-atlas
+ * (Natural Earth 50m, domaine public) + d3-geo (script mapgen/gen.mjs : une
+ * entrée par voyage avec les pays mis en avant, les repères en lon/lat et la
+ * capitale). Pour un nouveau voyage, ajouter son entrée et régénérer.
+ */
+import { voyageMaps } from "../../data/voyages/voyageMaps";
+import { getLang } from "../../i18n/utils";
+
+type Props = { slug: string };
+const { slug } = Astro.props;
+const map = voyageMaps[slug];
+const lang = getLang(Astro.currentLocale);
+
+const LABEL = {
+  fr: { aria: "Carte de situation du voyage", capital: "capitale" },
+  en: { aria: "Location map of the trip", capital: "capital" },
+  it: { aria: "Mappa del viaggio", capital: "capitale" },
+}[lang];
+
+const many = map ? map.raids.length > 1 : false;
+// Côté de l'étiquette d'un repère : à gauche s'il est dans le tiers droit.
+const side = (x: number) => (map && x > map.w * 0.72 ? "end" : "start");
+const dx = (x: number) => (side(x) === "end" ? -16 : 16);
+// Étiquette du raid à gauche si elle irait buter sur la capitale.
+const raidSide = (at: [number, number]) =>
+  map?.capital && at[0] < map.capital.at[0] && map.capital.at[0] - at[0] < 220 && Math.abs(map.capital.at[1] - at[1]) < 40 ? "end" : side(at[0]);
+---
+
+{map && (
+  <section class="voyage-locator" aria-label={LABEL.aria}>
+    <svg viewBox={`0 0 ${map.w} ${map.h}`} preserveAspectRatio={many ? "xMidYMid meet" : "xMidYMid slice"} role="img" aria-label={LABEL.aria} class:list={{ "is-many": many }}>
+        <g class="voyage-locator__land">
+          {map.land.map((c) => <path d={c.d} class:list={{ "is-trip": c.hl }} />)}
+        </g>
+
+        {map.country && (
+          <text class="voyage-locator__country" x={map.country.at[0]} y={map.country.at[1] + 6} text-anchor="middle">{map.country.name[lang]}</text>
+        )}
+
+        {map.capital && (
+          <g class="voyage-locator__capital">
+            <rect x={map.capital.at[0] - 4} y={map.capital.at[1] - 4} width="8" height="8" />
+            <text x={map.capital.at[0] + dx(map.capital.at[0]) * 0.8} y={map.capital.at[1] + 5} text-anchor={side(map.capital.at[0])}>{map.capital.name[lang]}</text>
+          </g>
+        )}
+
+        {map.raids.map((r) => (
+          <g class="voyage-locator__raid">
+            <circle class="voyage-locator__halo" cx={r.at[0]} cy={r.at[1]} r={many ? 11 : 22} />
+            <circle class="voyage-locator__dot" cx={r.at[0]} cy={r.at[1]} r={many ? 5 : 8} />
+            <text x={r.at[0] + (raidSide(r.at) === "end" ? -16 : 16)} y={r.at[1] - (many ? 10 : 14)} text-anchor={raidSide(r.at)}>{r.name[lang]}</text>
+          </g>
+        ))}
+      </svg>
+  </section>
+)}
+
+<style>
+  .voyage-locator {
+    background: var(--ink, #0b0b0a);
+  }
+  .voyage-locator svg {
+    display: block;
+    width: 100%;
+    height: clamp(300px, 42vw, 600px);
+  }
+  .voyage-locator svg.is-many {
+    height: auto;
+    max-height: 640px;
+  }
+  .voyage-locator__land path {
+    fill: #1f1e1c;
+    stroke: #34322e;
+    stroke-width: 0.8;
+  }
+  .voyage-locator__land path.is-trip {
+    fill: rgba(139, 61, 255, 0.5);
+    stroke: var(--violet-nuit, #a46dff);
+    stroke-width: 1.2;
+  }
+  .voyage-locator__country {
+    fill: rgba(255, 255, 255, 0.92);
+    font: 300 34px var(--font-serif);
+    letter-spacing: 0.08em;
+  }
+  .voyage-locator__capital rect {
+    fill: var(--ink, #0b0b0a);
+    stroke: rgba(255, 255, 255, 0.85);
+    stroke-width: 1.6;
+  }
+  .voyage-locator__capital text {
+    fill: rgba(255, 255, 255, 0.75);
+    font: 500 15px var(--font-sans);
+    letter-spacing: 0.03em;
+  }
+  .voyage-locator__halo {
+    fill: rgba(255, 143, 208, 0.22);
+  }
+  .voyage-locator__dot {
+    fill: var(--rose, #ff8fd0);
+    stroke: var(--white, #fff);
+    stroke-width: 2;
+  }
+  .voyage-locator__raid text {
+    fill: var(--white, #fff);
+    font: 600 16px var(--font-sans);
+    letter-spacing: 0.04em;
+    paint-order: stroke;
+    stroke: rgba(11, 11, 10, 0.75);
+    stroke-width: 4px;
+  }
+  svg.is-many .voyage-locator__raid text {
+    font-size: 13px;
+  }
+  @media (max-width: 700px) {
+    .voyage-locator__country { font-size: 44px; }
+    .voyage-locator__capital text { font-size: 22px; }
+    .voyage-locator__raid text { font-size: 24px; }
+    svg.is-many .voyage-locator__raid text { font-size: 18px; }
+  }
+</style>
