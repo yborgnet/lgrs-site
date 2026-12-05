@@ -92,7 +92,7 @@ export const premiereNeige2026: Carnet = {
     ],
     closingLinks: [
       { label: "Géorgie, à travers le Petit Caucase (17–26 janvier 2027) — il reste une place →", href: "/ski-randonnee-georgie-petit-caucase-2027/" },
-      { label: "Ski Med, un raid méditerranéen (5–14 mars 2027) →", href: "/raid-ski-mediterraneen-2027/" },
+      { label: "Ski Med, un raid méditerranéen (4–12 mars 2027) →", href: "/raid-ski-mediterraneen-2027/" },
     ],
   },
   portfolio: {

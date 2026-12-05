@@ -35,10 +35,10 @@ export const mediterraneen: Voyage = {
   info: {
     label: "Informations",
     fields: [
-      { label: "Destination", value: "choisie trois semaines à un mois avant le départ selon les conditions" },
+      { label: "Destination", value: "choisie un mois avant le départ, le 4 février, selon les conditions" },
       { label: "Plans préparés", value: "A Corse, B Maroc (Haut Atlas), C Bulgarie (Rila et Pirin), D Turquie, E Pyrénées orientales, F Italie (Abruzzes), G Grèce (Crète, mont Olympe), H Monténégro (Durmitor, Prokletije), I Espagne (Asturies et Picos de Europa)" },
-      { label: "Durée", value: "10 jours / 9 nuits, dont 7 à 8 jours de ski" },
-      { label: "Dates", value: "du vendredi 5 au dimanche 14 mars 2027" },
+      { label: "Durée", value: "9 jours / 8 nuits, dont environ 7 jours de ski (retour possible le 13 mars)" },
+      { label: "Dates", value: "du jeudi 4 au vendredi 12 mars 2027" },
       { label: "Forme du voyage", value: "itinérance dans le massif offrant les meilleures conditions" },
       { label: "Hébergements", value: "variables selon la destination : hébergements locaux, refuges, cabanes ou bivouacs" },
       { label: "Participants", value: "5 à 6, plus le guide" },
@@ -58,7 +58,7 @@ export const mediterraneen: Voyage = {
     eyebrow: "Destinations possibles",
     title: "Une date fixe. Le meilleur massif du moment.",
     intro:
-      "Trois semaines à un mois avant le départ, nous comparerons l’enneigement, la stabilité du manteau neigeux et la météo. Le voyage prendra alors la direction du massif offrant la meilleure combinaison entre qualité du ski, itinérance et présence de la mer. La Corse est le plan A, mais la destination définitive pourra être un autre massif selon les conditions.",
+      "Un mois avant le départ, le 4 février, nous comparerons l’enneigement, la stabilité du manteau neigeux et la météo. Le voyage prendra alors la direction du massif offrant la meilleure combinaison entre qualité du ski, itinérance et présence de la mer. La Corse est le plan A, mais la destination définitive pourra être un autre massif selon les conditions.",
     gpx: "/gpx/corse-alta-strada-2027.gpx",
     mapTitle:
       "Trace indicative de l’Alta Strada en Corse (Cinto et Rotondo) — plan A, la destination définitive dépendra de l’enneigement",
@@ -154,7 +154,7 @@ export const mediterraneen: Voyage = {
       "Départ de Genève au milieu de la nuit, et à midi, nous mangions un tajine dans les rues d’Imlil, ville porte du Toubkal. Il a neigé pendant deux jours, et ce matin, l’ambiance est irréelle. Comme le sera tout le voyage dans ce pays où la neige est rare !",
       "Je veux skier à nouveau dans ces pays, mais impossible d’y planifier des voyages classiques : une date, un itinéraire.",
       "Alors, à défaut d’organiser la surprise du Père Neige cette année, je tente la surprise du Ski Med.",
-      "Une date, mais 11 destinations possibles, et un choix trois semaines à un mois avant le départ.",
+      "Une date, mais 11 destinations possibles, et un choix un mois avant le départ, le 4 février.",
       "Corse, Pyrénées-Orientales, Asturies en Espagne, Maroc, Abruzzes en Italie, Crète et mont Olympe en Grèce, Durmitor et Prokletije au Monténégro, Bulgarie et Turquie. Sans oublier l’Algérie si un jour la diplomatie se détend et que les visas disparaissent, et le Liban si la guerre cesse pour de bon.",
       "Pour cette année, neuf lignes sont à l’étude :",
       "Plan A : Corse<br>Plan B : Maroc<br>Plan C : Bulgarie<br>Plan D : Turquie<br>Plan E : Pyrénées orientales<br>Plan F : Abruzzes<br>Plan G : Grèce (Crète ou mont Olympe)<br>Plan H : Monténégro (Durmitor ou Prokletije)<br>Plan I : Asturies et Picos de Europa",

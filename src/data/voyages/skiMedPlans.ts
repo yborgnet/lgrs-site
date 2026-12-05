@@ -73,7 +73,7 @@ export const plansSection = {
   eyebrow: "Les plans",
   title: "Neuf lignes à l’étude. Une seule sera skiée.",
   intro:
-    "Du Haut Atlas aux Balkans, des Asturies à la Crète, de la Corse aux Abruzzes, chaque ligne est travaillée en amont. Trois semaines à un mois avant le départ, la neige et la météo décideront de celle qui sera skiée.",
+    "Du Haut Atlas aux Balkans, des Asturies à la Crète, de la Corse aux Abruzzes, chaque ligne est travaillée en amont. Un mois avant le départ, le 4 février, la neige et la météo décideront de celle qui sera skiée.",
   tabsLabel: "Choisir un plan",
   disclaimer:
     "Itinéraires indicatifs. Le déroulement des étapes peut évoluer selon l’enneigement, les conditions nivologiques et météorologiques et l’ouverture des hébergements.",
