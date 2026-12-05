@@ -8,7 +8,7 @@ export const mediterraneen: Voyage = {
   seo: {
     title: "Raid à ski méditerranéen 2027 | Destination selon la neige",
     description:
-      "Un raid à ski itinérant dans les montagnes méditerranéennes, avec destination choisie selon l’enneigement : Haut Atlas, Bulgarie, Turquie, Corse ou Pyrénées orientales.",
+      "Un raid à ski itinérant dans les montagnes méditerranéennes, avec destination choisie selon l’enneigement : Haut Atlas, Corse, Pyrénées orientales, Asturies, Abruzzes, Crète, mont Olympe, Durmitor, Bulgarie ou Turquie.",
   },
   masthead: {
     eyebrow: "Voyage à ski de randonnée",
@@ -23,7 +23,7 @@ export const mediterraneen: Voyage = {
     title: "7 à 8 jours de ski, destination choisie avec l’hiver",
     paragraphs: [
       "<strong>Qui n’a jamais rêvé de skier face à la mer ?</strong>",
-      "Les montagnes méditerranéennes offrent ce contraste rare entre neige et horizon marin, mais leur enneigement est trop irrégulier pour figer une destination un an à l’avance. Haut Atlas, Bulgarie, Turquie, Corse ou Pyrénées orientales : le massif sera choisi peu avant le départ, là où les conditions seront les meilleures.",
+      "Les montagnes méditerranéennes offrent ce contraste rare entre neige et horizon marin, mais leur enneigement est trop irrégulier pour figer une destination un an à l’avance. Haut Atlas, Corse, Pyrénées orientales, Asturies, Abruzzes, Crète, mont Olympe, Durmitor, Bulgarie ou Turquie : le massif sera choisi peu avant le départ, là où les conditions seront les meilleures.",
       "Le projet, lui, ne change pas : une vraie itinérance, un territoire à traverser et des habitants à rencontrer.",
     ],
   },
@@ -36,7 +36,7 @@ export const mediterraneen: Voyage = {
     label: "Informations",
     fields: [
       { label: "Destination", value: "choisie trois semaines à un mois avant le départ selon les conditions" },
-      { label: "Plans préparés", value: "A Corse, B Maroc (Haut Atlas), C Bulgarie (Rila et Pirin), D Turquie, E Pyrénées orientales" },
+      { label: "Plans préparés", value: "A Corse, B Maroc (Haut Atlas), C Bulgarie (Rila et Pirin), D Turquie, E Pyrénées orientales, F Italie (Abruzzes), G Grèce (Crète, mont Olympe), H Monténégro (Durmitor), I Espagne (Asturies)" },
       { label: "Durée", value: "10 jours / 9 nuits, dont 7 à 8 jours de ski" },
       { label: "Dates", value: "du vendredi 5 au dimanche 14 mars 2027" },
       { label: "Forme du voyage", value: "itinérance dans le massif offrant les meilleures conditions" },
@@ -105,6 +105,12 @@ export const mediterraneen: Voyage = {
       },
       {
         type: "day",
+        dayNum: "GRÈCE",
+        title: "Mont Olympe",
+        text: "Le plus haut sommet de Grèce (2 918 m) se dresse directement au-dessus du golfe Thermaïque. Des forêts de pins, puis de grands versants alpins, avec la mer Égée sous les spatules.",
+      },
+      {
+        type: "day",
         dayNum: "FRANCE",
         highlightLabel: "Plan A",
         title: "Corse",
@@ -118,6 +124,12 @@ export const mediterraneen: Voyage = {
         text: "Une solution proche et très variée, depuis les grands reliefs centraux jusqu’aux massifs orientaux ouverts vers la Méditerranée. Le secteur exact sera choisi en fonction de la neige.",
       },
       { type: "chapter", label: "Est", title: "Reliefs alpins et neige venue des mers" },
+      {
+        type: "day",
+        dayNum: "MONTÉNÉGRO",
+        title: "Durmitor",
+        text: "Un haut plateau calcaire du nord du Monténégro, au-dessus de Žabljak, cerné de sommets de plus de 2 500 mètres et entaillé par le canyon de la Tara. Une neige souvent abondante, et l’Adriatique à une centaine de kilomètres.",
+      },
       {
         type: "day",
         dayNum: "TURQUIE",
@@ -143,9 +155,9 @@ export const mediterraneen: Voyage = {
       "Je veux skier à nouveau dans ces pays, mais impossible d’y planifier des voyages classiques : une date, un itinéraire.",
       "Alors, à défaut d’organiser la surprise du Père Neige cette année, je tente la surprise du Ski Med.",
       "Une date, mais 10 destinations possibles, et un choix trois semaines à un mois avant le départ.",
-      "Corse, Pyrénées-Orientales, Asturies en Espagne, Maroc, Abruzzes en Italie, Crète en Grèce, Bulgarie et Turquie. Sans oublier l’Algérie si un jour la diplomatie se détend et que les visas disparaissent, et le Liban si la guerre cesse pour de bon.",
-      "Pour cette année, cinq lignes sont préparées :",
-      "Plan A : Corse<br>Plan B : Maroc<br>Plan C : Bulgarie<br>Plan D : Turquie<br>Plan E : Pyrénées orientales",
+      "Corse, Pyrénées-Orientales, Asturies en Espagne, Maroc, Abruzzes en Italie, Crète et mont Olympe en Grèce, Durmitor au Monténégro, Bulgarie et Turquie. Sans oublier l’Algérie si un jour la diplomatie se détend et que les visas disparaissent, et le Liban si la guerre cesse pour de bon.",
+      "Pour cette année, neuf lignes sont à l’étude :",
+      "Plan A : Corse<br>Plan B : Maroc<br>Plan C : Bulgarie<br>Plan D : Turquie<br>Plan E : Pyrénées orientales<br>Plan F : Abruzzes<br>Plan G : Grèce (Crète ou mont Olympe)<br>Plan H : Durmitor<br>Plan I : Asturies",
     ],
   },
   techCta: {

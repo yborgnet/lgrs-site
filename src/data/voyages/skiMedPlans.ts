@@ -1,6 +1,7 @@
-// Page Raid / Ski méditerranéen : les cinq plans d’un même départ (un seul voyage,
+// Page Raid / Ski méditerranéen : les neuf plans d’un même départ (un seul voyage,
 // destination définitive choisie selon la neige, la météo et la logistique).
-// Ordre : A Corse · B Maroc · C Bulgarie · D Turquie · E Pyrénées orientales.
+// Ordre : A Corse · B Maroc · C Bulgarie · D Turquie · E Pyrénées orientales · F Abruzzes · G Grèce (Crète, Olympe) · H Durmitor · I Asturies.
+// Plans F à I : itinéraires en préparation (pitch et repères seulement, aucun chiffre).
 //
 // Sources : Bulgarie = brief du 05/10/2026 (chiffres recoupés avec public/gpx/bulgarie-rila-pirin-2027.gpx :
 // distances par segment identiques, D+/D− = sommes brutes des <ele>, J5 = segments 5 + 6) ; Corse, Pyrénées et
@@ -65,9 +66,9 @@ export type Plan = {
 
 export const plansSection = {
   eyebrow: "Les plans",
-  title: "Cinq lignes sont préparées. Une seule sera skiée.",
+  title: "Neuf lignes à l’étude. Une seule sera skiée.",
   intro:
-    "Du Haut Atlas aux Balkans, des Taurus à la Corse et aux Pyrénées orientales, chaque ligne est travaillée en amont. Trois semaines à un mois avant le départ, la neige et la météo décideront de celle qui sera skiée.",
+    "Du Haut Atlas aux Balkans, des Asturies à la Crète, de la Corse aux Abruzzes, chaque ligne est travaillée en amont. Trois semaines à un mois avant le départ, la neige et la météo décideront de celle qui sera skiée.",
   tabsLabel: "Choisir un plan",
   disclaimer:
     "Itinéraires indicatifs. Le déroulement des étapes peut évoluer selon l’enneigement, les conditions nivologiques et météorologiques et l’ouverture des hébergements.",
@@ -350,6 +351,65 @@ export const plans: Plan[] = [
         {"num": "J6", "title": "Bésines → L’Hospitalet-près-l’Andorre", "km": 6.5, "up": 190, "down": 710, "text": "Dernière descente jusqu’à la vallée de l’Ariège.", "nightLabel": "Fin du raid", "night": "L’Hospitalet-près-l’Andorre, avec gare ferroviaire."},
         ],
       },
+    },
+  },
+  {
+    id: "abruzzes",
+    letter: "F",
+    country: "Italie",
+    massif: "Abruzzes · Apennins",
+    line: {
+      pitch: "De vastes plateaux, les hauts reliefs du Gran Sasso et de la Majella, des villages de pierre et l’Adriatique en toile de fond. L’un des ensembles les plus complets pour une itinérance hivernale.",
+      info: [{ label: "Pays", value: "Italie" }, { label: "Massifs", value: "Abruzzes — Gran Sasso et Majella" }],
+      pending: "Itinéraire en cours de préparation : étapes, distances et trace seront publiés dès qu’ils seront validés.",
+    },
+  },
+  {
+    id: "grece",
+    letter: "G",
+    country: "Grèce",
+    massif: "Crète · mont Olympe",
+    variants: [
+      {
+        id: "crete",
+        label: "Crète",
+        line: {
+          pitch: "Des massifs calcaires dépassant 2 000 mètres, posés entre mer Égée et mer de Libye. Le ski y est rare et aléatoire, mais le contraste entre plateaux enneigés et rivages est incomparable.",
+          info: [{ label: "Pays", value: "Grèce" }, { label: "Massifs", value: "Crète — Montagnes Blanches et Psiloritis" }],
+          pending: "Itinéraire en cours de préparation : étapes, distances et trace seront publiés dès qu’ils seront validés.",
+        },
+      },
+      {
+        id: "olympe",
+        label: "Mont Olympe",
+        line: {
+          pitch: "Le plus haut sommet de Grèce (2 918 m) se dresse directement au-dessus du golfe Thermaïque. Des forêts de pins, puis de grands versants alpins, avec la mer Égée sous les spatules.",
+          info: [{ label: "Pays", value: "Grèce" }, { label: "Massif", value: "Mont Olympe" }],
+          pending: "Itinéraire en cours de préparation : étapes, distances et trace seront publiés dès qu’ils seront validés.",
+        },
+      },
+    ],
+  },
+  {
+    id: "durmitor",
+    letter: "H",
+    country: "Monténégro",
+    massif: "Durmitor",
+    line: {
+      pitch: "Un haut plateau calcaire du nord du Monténégro, au-dessus de Žabljak, cerné de sommets de plus de 2 500 mètres et entaillé par le canyon de la Tara. Une neige souvent abondante, et l’Adriatique à une centaine de kilomètres.",
+      info: [{ label: "Pays", value: "Monténégro" }, { label: "Massif", value: "Durmitor" }],
+      pending: "Itinéraire en cours de préparation : étapes, distances et trace seront publiés dès qu’ils seront validés.",
+    },
+  },
+  {
+    id: "asturies",
+    letter: "I",
+    country: "Espagne",
+    massif: "Asturies · cordillère Cantabrique",
+    line: {
+      pitch: "Des reliefs calcaires abrupts, des vallées très vertes et l’océan tout proche. Un terrain compact où la neige maritime peut transformer les sommets en belvédères spectaculaires.",
+      info: [{ label: "Pays", value: "Espagne" }, { label: "Massif", value: "Asturies — cordillère Cantabrique" }],
+      pending: "Itinéraire en cours de préparation : étapes, distances et trace seront publiés dès qu’ils seront validés.",
     },
   },
 ];

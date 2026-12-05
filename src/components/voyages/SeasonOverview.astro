@@ -27,7 +27,7 @@ const UI = {
     title: ["2027,", "neuf voyages de janvier à mai."],
     intro: "Du Caucase à l'Asie centrale, des Alpes au Grand Nord, et un raid méditerranéen dont la neige choisira la destination.",
     from: "Genève",
-    skiMed: "5 massifs possibles",
+    skiMed: "10 massifs possibles",
     skiMedNote: "Destination choisie selon la neige, trois semaines à un mois avant le départ",
     months: ["Janvier", "Février", "Mars", "Avril", "Mai"],
     private: "Voyage privatisé",
@@ -43,7 +43,7 @@ const UI = {
     title: ["2027,", "nine trips from January to May."],
     intro: "From the Caucasus to Central Asia, from the Alps to the Far North, plus a Mediterranean raid whose destination the snow will choose.",
     from: "Geneva",
-    skiMed: "5 possible ranges",
+    skiMed: "10 possible ranges",
     skiMedNote: "Destination chosen according to the snow, three weeks to a month before departure",
     months: ["January", "February", "March", "April", "May"],
     private: "Private trip",
@@ -59,7 +59,7 @@ const UI = {
     title: ["2027,", "nove viaggi da gennaio a maggio."],
     intro: "Dal Caucaso all'Asia centrale, dalle Alpi al Grande Nord, e un raid mediterraneo la cui destinazione la sceglierà la neve.",
     from: "Ginevra",
-    skiMed: "5 massicci possibili",
+    skiMed: "10 massicci possibili",
     skiMedNote: "Destinazione scelta in base alla neve, da tre settimane a un mese prima della partenza",
     months: ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio"],
     private: "Viaggio privato",
@@ -90,7 +90,10 @@ const POINTS: Record<string, { at: [number, number]; label: "left" | "right" | "
   "raid-ski-mediterraneen-2027": { at: points.medhub, label: "below" },
 };
 const SKIMED = "raid-ski-mediterraneen-2027";
-const skiMedSpots = [points.corse, points.maroc, points.bulgarie, points.turquie, points.pyrenees];
+const skiMedSpots = [
+  points.corse, points.maroc, points.bulgarie, points.turquie, points.pyrenees,
+  points.abruzzes, points.crete, points.olympe, points.durmitor, points.asturies,
+];
 
 /** Voyages privatisés (pas de fiche publique) : affichés sur la carte et la
  *  frise pour situer la saison, sans lien ni disponibilité. */
@@ -179,7 +182,7 @@ const PERIOD: Record<string, Record<string, string>> = {
   earlyApr: { fr: "début avril", en: "early April", it: "inizio aprile" },
 };
 const NEXT = [
-  { slug: "projet-2028-ski-med", name: "Ski Med", sub: { fr: "5 massifs possibles", en: "5 possible ranges", it: "5 massicci possibili" }, start: "2028-02-08", end: "2028-02-22", period: "midFeb", at: points.medhub, label: "below" as const, skiMed: true },
+  { slug: "projet-2028-ski-med", name: "Ski Med", sub: { fr: "10 massifs possibles", en: "10 possible ranges", it: "10 massicci possibili" }, start: "2028-02-08", end: "2028-02-22", period: "midFeb", at: points.medhub, label: "below" as const, skiMed: true },
   { slug: "projet-2028-prokletije", name: { fr: "Monténégro et Albanie", en: "Montenegro and Albania", it: "Montenegro e Albania" }, sub: { fr: "Prokletije, traversée nord–sud", en: "Prokletije, north–south traverse", it: "Prokletije, traversata nord–sud" }, start: "2028-03-01", end: "2028-03-12", period: "earlyMar", at: points.prokletije, label: "above" as const, country: "montenegro albanie" },
   { slug: "projet-2028-kackar", name: { fr: "Turquie", en: "Turkey", it: "Turchia" }, sub: { fr: "Traversée du Kaçkar", en: "Kaçkar traverse", it: "Traversata del Kaçkar" }, start: "2028-03-10", end: "2028-03-22", period: "midMar", at: points.kackar, label: "above" as const, country: "turquie" },
   { slug: "projet-2028-high-sierra", name: { fr: "États-Unis", en: "United States", it: "Stati Uniti" }, sub: { fr: "Traversée de la High Sierra, Californie", en: "High Sierra traverse, California", it: "Traversata della High Sierra, California" }, start: "2028-04-01", end: "2028-04-12", period: "earlyApr", at: points.sierraedge, label: "below" as const, offmap: true },
