@@ -36,7 +36,7 @@ export const mediterraneen: Voyage = {
     label: "Informations",
     fields: [
       { label: "Destination", value: "choisie trois semaines à un mois avant le départ selon les conditions" },
-      { label: "Plans préparés", value: "A Corse, B Maroc (Haut Atlas), C Bulgarie (Rila et Pirin), D Turquie, E Pyrénées orientales, F Italie (Abruzzes), G Grèce (Crète, mont Olympe), H Monténégro (Durmitor), I Espagne (Asturies)" },
+      { label: "Plans préparés", value: "A Corse, B Maroc (Haut Atlas), C Bulgarie (Rila et Pirin), D Turquie, E Pyrénées orientales, F Italie (Abruzzes), G Grèce (Crète, mont Olympe), H Monténégro (Durmitor), I Espagne (Asturies et Picos de Europa)" },
       { label: "Durée", value: "10 jours / 9 nuits, dont 7 à 8 jours de ski" },
       { label: "Dates", value: "du vendredi 5 au dimanche 14 mars 2027" },
       { label: "Forme du voyage", value: "itinérance dans le massif offrant les meilleures conditions" },
@@ -157,7 +157,7 @@ export const mediterraneen: Voyage = {
       "Une date, mais 10 destinations possibles, et un choix trois semaines à un mois avant le départ.",
       "Corse, Pyrénées-Orientales, Asturies en Espagne, Maroc, Abruzzes en Italie, Crète et mont Olympe en Grèce, Durmitor au Monténégro, Bulgarie et Turquie. Sans oublier l’Algérie si un jour la diplomatie se détend et que les visas disparaissent, et le Liban si la guerre cesse pour de bon.",
       "Pour cette année, neuf lignes sont à l’étude :",
-      "Plan A : Corse<br>Plan B : Maroc<br>Plan C : Bulgarie<br>Plan D : Turquie<br>Plan E : Pyrénées orientales<br>Plan F : Abruzzes<br>Plan G : Grèce (Crète ou mont Olympe)<br>Plan H : Durmitor<br>Plan I : Asturies",
+      "Plan A : Corse<br>Plan B : Maroc<br>Plan C : Bulgarie<br>Plan D : Turquie<br>Plan E : Pyrénées orientales<br>Plan F : Abruzzes<br>Plan G : Grèce (Crète ou mont Olympe)<br>Plan H : Durmitor<br>Plan I : Asturies et Picos de Europa",
     ],
   },
   techCta: {

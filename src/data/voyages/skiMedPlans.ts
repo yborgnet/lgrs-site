@@ -1,7 +1,12 @@
 // Page Raid / Ski méditerranéen : les neuf plans d’un même départ (un seul voyage,
 // destination définitive choisie selon la neige, la météo et la logistique).
 // Ordre : A Corse · B Maroc · C Bulgarie · D Turquie · E Pyrénées orientales · F Abruzzes · G Grèce (Crète, Olympe) · H Durmitor · I Asturies.
-// Plans F à I : itinéraires en préparation (pitch et repères seulement, aucun chiffre).
+// Plans F, H, I : traces de travail de Yann (AlpineQuest, déc. 2026), originaux dans data/gpx-sources/.
+// Chiffres calculés sur les originaux : distance haversine ; D+/D− après moyenne glissante sur ±200 m
+// le long de la trace (densités de points très différentes : 14 à 140 m) et seuil de 2 m.
+// Plan I = Asturies #2 (3 segments, fin à Fuente Dé) + « Picos de Europa Central esquí : Travesía 3 refugios
+// en 4 jornadas » (export Wikiloc via AlpineQuest, boucle depuis la station haute du téléphérique, sans
+// découpage en jours) : 3 + 4 jours. Plan G (Grèce) : pas encore de trace.
 //
 // Sources : Bulgarie = brief du 05/10/2026 (chiffres recoupés avec public/gpx/bulgarie-rila-pirin-2027.gpx :
 // distances par segment identiques, D+/D− = sommes brutes des <ele>, J5 = segments 5 + 6) ; Corse, Pyrénées et
@@ -360,8 +365,27 @@ export const plans: Plan[] = [
     massif: "Abruzzes · Apennins",
     line: {
       pitch: "De vastes plateaux, les hauts reliefs du Gran Sasso et de la Majella, des villages de pierre et l’Adriatique en toile de fond. L’un des ensembles les plus complets pour une itinérance hivernale.",
-      info: [{ label: "Pays", value: "Italie" }, { label: "Massifs", value: "Abruzzes — Gran Sasso et Majella" }],
-      pending: "Itinéraire en cours de préparation : étapes, distances et trace seront publiés dès qu’ils seront validés.",
+      info: [
+        { label: "Pays", value: "Italie" },
+        { label: "Massifs", value: "Abruzzes — Gran Sasso et monts de la Laga" },
+        { label: "Forme du raid", value: "Traversée à ski en itinérance, avec une liaison routière entre le Gran Sasso et la Laga" },
+        { label: "Durée", value: "4 jours de ski" },
+        { label: "Distance", value: "environ 55,4 km" },
+        { label: "D+", value: "environ 6 510 m" },
+        { label: "D−", value: "environ 6 250 m" },
+        { label: "Altitude maximale", value: "environ 2 610 m" },
+      ],
+      map: {
+        gpx: "/gpx/abruzzes-gran-sasso-laga-2027.gpx",
+        title: "Carte de la traversée du Gran Sasso et des monts de la Laga, Abruzzes",
+        // Fin du segment 2 du GPX = Campo Imperatore ; liaison routière S3 → S4 tracée en pointillé par la carte.
+        markers: [
+          { name: "GRAN SASSO", lat: 42.47, lon: 13.6, region: true },
+          { name: "MONTI DELLA LAGA", lat: 42.64, lon: 13.38, region: true },
+          { name: "Campo Imperatore", lat: 42.4427, lon: 13.5588, direction: "bottom" },
+        ],
+      },
+      pending: "Trace de travail : étapes détaillées et hébergements en cours de préparation.",
     },
   },
   {
@@ -397,19 +421,50 @@ export const plans: Plan[] = [
     massif: "Durmitor",
     line: {
       pitch: "Un haut plateau calcaire du nord du Monténégro, au-dessus de Žabljak, cerné de sommets de plus de 2 500 mètres et entaillé par le canyon de la Tara. Une neige souvent abondante, et l’Adriatique à une centaine de kilomètres.",
-      info: [{ label: "Pays", value: "Monténégro" }, { label: "Massif", value: "Durmitor" }],
-      pending: "Itinéraire en cours de préparation : étapes, distances et trace seront publiés dès qu’ils seront validés.",
+      info: [
+        { label: "Pays", value: "Monténégro" },
+        { label: "Massif", value: "Durmitor" },
+        { label: "Durée", value: "4 jours de ski sur le Durmitor" },
+        { label: "Distance", value: "environ 38,5 km" },
+        { label: "D+", value: "environ 3 330 m" },
+        { label: "D−", value: "environ 3 670 m" },
+        { label: "Altitude maximale", value: "environ 2 420 m" },
+      ],
+      map: {
+        gpx: "/gpx/montenegro-durmitor-2027.gpx",
+        title: "Carte de la trace de travail dans le Durmitor, Monténégro",
+        markers: [{ name: "DURMITOR", lat: 43.125, lon: 19.05, region: true }],
+      },
+      pending: "Le Durmitor sera sans doute relié à un autre massif : l’itinéraire complet est en cours de préparation.",
     },
   },
   {
     id: "asturies",
     letter: "I",
     country: "Espagne",
-    massif: "Asturies · cordillère Cantabrique",
+    massif: "Asturies & Picos de Europa",
     line: {
-      pitch: "Des reliefs calcaires abrupts, des vallées très vertes et l’océan tout proche. Un terrain compact où la neige maritime peut transformer les sommets en belvédères spectaculaires.",
-      info: [{ label: "Pays", value: "Espagne" }, { label: "Massif", value: "Asturies — cordillère Cantabrique" }],
-      pending: "Itinéraire en cours de préparation : étapes, distances et trace seront publiés dès qu’ils seront validés.",
+      pitch: "Des reliefs calcaires abrupts, des vallées très vertes et l’océan tout proche. Trois jours dans la cordillère Cantabrique jusqu’à Fuente Dé, puis le téléphérique et quatre jours dans le massif central des Picos de Europa, de refuge en refuge.",
+      info: [
+        { label: "Pays", value: "Espagne" },
+        { label: "Massifs", value: "Cordillère Cantabrique — Asturies et massif central des Picos de Europa" },
+        { label: "Forme du raid", value: "Traversée à ski en itinérance en deux parties, reliées par le téléphérique de Fuente Dé" },
+        { label: "Durée", value: "7 jours de ski" },
+        { label: "Distance", value: "environ 85,2 km" },
+        { label: "D+", value: "environ 6 950 m" },
+        { label: "D−", value: "environ 7 240 m" },
+        { label: "Altitude maximale", value: "environ 2 600 m" },
+      ],
+      map: {
+        gpx: "/gpx/asturies-picos-de-europa-2027.gpx",
+        title: "Carte de la traversée des Asturies et des Picos de Europa, Espagne",
+        // Segments 1 à 3 = trace Asturies, fin à Fuente Dé ; segment 4 = boucle du massif central depuis la station haute du téléphérique.
+        markers: [
+          { name: "PICOS DE EUROPA", lat: 43.195, lon: -4.835, region: true },
+          { name: "Fuente Dé", lat: 43.1442, lon: -4.8113, direction: "left" },
+        ],
+      },
+      pending: "Trace de travail : étapes détaillées et hébergements en cours de préparation.",
     },
   },
 ];
