@@ -446,11 +446,11 @@ export const plans: Plan[] = [
         id: "prokletije",
         label: "Prokletije",
         line: {
-          pitch: "Une traversée des Prokletije du nord au sud, à travers la crête frontalière entre Monténégro et Albanie : une autre ligne que celle skiée d’ouest en est en mars 2026, de Vermosh à Čakor.",
+          pitch: "Une traversée des Prokletije dans l’axe nord-sud, dans un sens ou dans l’autre, à travers la crête frontalière entre Monténégro et Albanie : une autre ligne que celle skiée d’ouest en est en mars 2026, de Vermosh à Čakor.",
           info: [
             { label: "Pays", value: "Monténégro et Albanie" },
             { label: "Massif", value: "Prokletije" },
-            { label: "Forme du raid", value: "Traversée du nord au sud" },
+            { label: "Forme du raid", value: "Traversée nord-sud ou sud-nord" },
           ],
           pending: "Itinéraire en cours de préparation : étapes, distances et trace seront publiés dès qu’ils seront validés.",
         },
