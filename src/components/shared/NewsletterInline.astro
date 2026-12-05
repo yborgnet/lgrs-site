@@ -1,0 +1,227 @@
+---
+/**
+ * Bloc d'inscription à la newsletter, posé dans le fil d'une page (pas de
+ * pop-up). Pensé pour les visiteurs qui ont fermé le pop-up, ou qui reviennent
+ * sur le site : ils ont toujours un endroit où laisser leur adresse.
+ * Même envoi vers Brevo que components/shared/ContactPopup.astro et
+ * /newsletter/. Une inscription ici coupe aussi le pop-up (clé lgrs-contact-popup).
+ */
+import { getLang, useTranslations } from "../../i18n/utils";
+import { contact } from "../../data/contact";
+import { NEWSLETTER_ENDPOINT } from "../../config/newsletter";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+---
+
+<section
+  class="nl-inline"
+  data-nl-inline
+  data-invalid={t("contact.invalid")}
+  data-sending={t("contact.sending")}
+  data-failed={t("contact.failed")}
+>
+  <div class="site-shell nl-inline__grid">
+    <div class="nl-inline__copy">
+      <p class="nl-inline__eyebrow">{t("newsletterInline.eyebrow")}</p>
+      <h2>{t("newsletterInline.title")} <em>{t("newsletterInline.titleEm")}</em></h2>
+      <p class="nl-inline__lead">{t("newsletterInline.lead")}</p>
+    </div>
+
+    <div class="nl-inline__panel">
+      <form class="nl-inline__form" action={NEWSLETTER_ENDPOINT} method="POST" novalidate>
+        <label class="nl-inline__sr" for="nl-inline-email">{t("contact.email")}</label>
+        <div class="nl-inline__row">
+          <input type="email" id="nl-inline-email" name="EMAIL" placeholder={t("contact.placeholder")} autocomplete="email" required />
+          <button type="submit">{t("contact.subscribe")}</button>
+        </div>
+        <input type="hidden" name="locale" value={lang} />
+        <input type="hidden" name="html_type" value="simple" />
+        <div class="nl-inline__trap" aria-hidden="true"><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" /></div>
+        <p class="nl-inline__error" role="alert" hidden></p>
+      </form>
+      <p class="nl-inline__thanks" role="status" tabindex="-1" hidden>{t("contact.thanks")}</p>
+
+      <a class="nl-inline__whatsapp" href={contact.whatsappCommunityUrl} target="_blank" rel="noopener noreferrer" data-contact-whatsapp>
+        {t("newsletterInline.whatsapp")} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .nl-inline {
+    background: var(--violet-pale);
+    padding: clamp(48px, 6vw, 80px) 0;
+  }
+  .nl-inline__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 80px);
+    align-items: end;
+  }
+  .nl-inline__eyebrow {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.56;
+  }
+  .nl-inline h2 {
+    margin: 0 0 16px;
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: clamp(30px, 3.2vw, 46px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+  .nl-inline h2 em {
+    color: var(--violet);
+  }
+  .nl-inline__lead {
+    margin: 0;
+    max-width: 34em;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .nl-inline__row {
+    display: flex;
+    border: 1px solid var(--ink);
+    background: var(--white);
+  }
+  .nl-inline__row input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    padding: 16px 18px;
+    font: inherit;
+    font-size: 16px;
+    background: transparent;
+    color: var(--ink);
+  }
+  .nl-inline__row input:focus {
+    outline: none;
+  }
+  .nl-inline__row:focus-within {
+    outline: 2px solid var(--violet);
+    outline-offset: 2px;
+  }
+  .nl-inline__row button {
+    border: 0;
+    padding: 0 26px;
+    background: var(--ink);
+    color: var(--white);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .nl-inline__row button:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  .nl-inline__error {
+    margin: 10px 0 0;
+    font-size: 14px;
+    color: #a3261b;
+  }
+  .nl-inline__thanks {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(18px, 1.5vw, 21px);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+  .nl-inline__thanks:focus {
+    outline: none;
+  }
+  .nl-inline__whatsapp {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 3px;
+  }
+  .nl-inline__whatsapp:hover {
+    color: var(--violet);
+  }
+  .nl-inline__sr,
+  .nl-inline__trap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (max-width: 900px) {
+    .nl-inline__grid {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+  }
+  @media (max-width: 480px) {
+    .nl-inline__row {
+      flex-direction: column;
+    }
+    .nl-inline__row button {
+      padding: 15px 20px;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-nl-inline]").forEach((box) => {
+    const form = box.querySelector<HTMLFormElement>(".nl-inline__form");
+    const err = box.querySelector<HTMLElement>(".nl-inline__error");
+    const thanks = box.querySelector<HTMLElement>(".nl-inline__thanks");
+    if (!form || !err || !thanks) return;
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = form.querySelector<HTMLInputElement>("input[name=EMAIL]")!;
+      const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+      err.hidden = true;
+      if (!email.value.trim() || !email.checkValidity()) {
+        err.textContent = box.dataset.invalid!;
+        err.hidden = false;
+        email.focus();
+        return;
+      }
+      if (form.querySelector<HTMLInputElement>("input[name=email_address_check]")?.value) return;
+      const label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = box.dataset.sending!;
+      const url = form.action + (form.action.includes("?") ? "&" : "?") + "isAjax=1";
+      try {
+        try {
+          const res = await fetch(url, { method: "POST", body: new FormData(form) });
+          const data = await res.json().catch(() => null);
+          if (!(data ? data.success === true : res.ok)) throw new Error("brevo");
+        } catch (e) {
+          if (!(e instanceof TypeError)) throw e;
+          // Lecture bloquée (CORS) : on renvoie en no-cors, réponse opaque = succès.
+          await fetch(url, { method: "POST", body: new FormData(form), mode: "no-cors" });
+        }
+        // Inscrit : le pop-up ne se montrera plus.
+        try {
+          localStorage.setItem("lgrs-contact-popup", JSON.stringify({ done: true }));
+        } catch {}
+        (window as any).umami?.track?.("newsletter-inscription", { source: "bloc-page" });
+        form.hidden = true;
+        thanks.hidden = false;
+        thanks.focus();
+      } catch {
+        err.textContent = box.dataset.failed!;
+        err.hidden = false;
+        btn.disabled = false;
+        btn.textContent = label;
+      }
+    });
+  });
+</script>

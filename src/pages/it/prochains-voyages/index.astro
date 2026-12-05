@@ -3,6 +3,7 @@ import { getLang, localizedHref } from "../../../i18n/utils";
 const lang = getLang(Astro.currentLocale);
 import SponsorStrip from "../../../components/shared/SponsorStrip.astro";
 import ContactStrip from "../../../components/shared/ContactStrip.astro";
+import NewsletterInline from "../../../components/shared/NewsletterInline.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Header from "../../../components/Header.astro";
 import "../../../styles/voyages-index.css";
@@ -56,6 +57,8 @@ const heroPhoto = {
     </section>
 
     <SeasonOverview voyages={voyages} />
+
+    <NewsletterInline />
 
     <section class="voyages-index-list">
       <div class="site-shell">
