@@ -8,12 +8,13 @@
  */
 import { getLang, useTranslations } from "../../i18n/utils";
 import { contact } from "../../data/contact";
-import { NEWSLETTER_ENDPOINT } from "../../config/newsletter";
+import { NEWSLETTER_ENDPOINT, NEWSLETTER_OPEN } from "../../config/newsletter";
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 ---
 
+{NEWSLETTER_OPEN && (
 <section
   class="nl-inline"
   data-nl-inline
@@ -48,6 +49,7 @@ const t = useTranslations(lang);
     </div>
   </div>
 </section>
+)}
 
 <style>
   .nl-inline {

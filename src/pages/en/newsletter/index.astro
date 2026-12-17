@@ -8,7 +8,7 @@ import "../../../styles/contact.css";
 import "../../../styles/contact-popup.css";
 import { withBase } from "../../../lib/url";
 import { contact } from "../../../data/en/contact";
-import { NEWSLETTER_ENDPOINT } from "../../../config/newsletter";
+import { NEWSLETTER_ENDPOINT, NEWSLETTER_OPEN } from "../../../config/newsletter";
 
 /**
  * Page d'inscription à la newsletter, à partager en lien direct (Facebook,
@@ -53,7 +53,8 @@ const canonical = "https://lesgrandsraidsaski.com/en/newsletter/";
         </div>
 
         <div class="contact-panel">
-          <form class="contact-form newsletter-form" action={NEWSLETTER_ENDPOINT} method="POST" novalidate>
+          {NEWSLETTER_OPEN ? (
+<form class="contact-form newsletter-form" action={NEWSLETTER_ENDPOINT} method="POST" novalidate>
             <label>{"Email"}<input type="email" name="EMAIL" placeholder={"Your email address"} autocomplete="email" required /></label>
             <input type="hidden" name="locale" value={lang} />
             <input type="hidden" name="html_type" value="simple" />
@@ -61,6 +62,9 @@ const canonical = "https://lesgrandsraidsaski.com/en/newsletter/";
             <button type="submit">{"Subscribe"}</button>
             <p class="newsletter-form__error" role="alert" hidden></p>
           </form>
+) : (
+<p class="newsletter-form__paused">Newsletter sign-ups are paused for a few days. In the meantime, follow upcoming departures on WhatsApp.</p>
+)}
           <p class="newsletter-form__thanks" role="status" tabindex="-1" hidden>
             {"Thank you, you’re on the list. A welcome message is on its way to your inbox. In Gmail, it often lands in Promotions: move it to Primary so you don’t miss a letter."}
           </p>
@@ -119,7 +123,8 @@ const canonical = "https://lesgrandsraidsaski.com/en/newsletter/";
     font-size: 14px;
     color: #a3261b;
   }
-  .newsletter-form__thanks {
+  .newsletter-form__thanks,
+  .newsletter-form__paused {
     margin: 0;
     font-family: var(--font-serif);
     font-size: clamp(19px, 1.6vw, 23px);

@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import "../styles/mobile.css";
 import ContactPopup from "../components/shared/ContactPopup.astro";
+import { NEWSLETTER_OPEN } from "../config/newsletter";
 import { withBase } from "../lib/url";
 import { getLang, useTranslations, alternates } from "../i18n/utils";
 import { langs, defaultLang } from "../i18n/ui";
@@ -66,7 +67,7 @@ const ogImageURL = ogImage ? new URL(ogImage, Astro.site ?? Astro.url.origin) : 
 
   <body>
     <slot />
-    {popup && <ContactPopup />}
+    {popup && NEWSLETTER_OPEN && <ContactPopup />}
     <script is:inline>
       // Événements Umami sur les actions clés (délégués : couvre tous les liens, y compris ceux générés depuis src/data).
       (function () {

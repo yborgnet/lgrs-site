@@ -8,7 +8,7 @@ import "../../../styles/contact.css";
 import "../../../styles/contact-popup.css";
 import { withBase } from "../../../lib/url";
 import { contact } from "../../../data/it/contact";
-import { NEWSLETTER_ENDPOINT } from "../../../config/newsletter";
+import { NEWSLETTER_ENDPOINT, NEWSLETTER_OPEN } from "../../../config/newsletter";
 
 /**
  * Page d'inscription à la newsletter, à partager en lien direct (Facebook,
@@ -53,7 +53,8 @@ const canonical = "https://lesgrandsraidsaski.com/it/newsletter/";
         </div>
 
         <div class="contact-panel">
-          <form class="contact-form newsletter-form" action={NEWSLETTER_ENDPOINT} method="POST" novalidate>
+          {NEWSLETTER_OPEN ? (
+<form class="contact-form newsletter-form" action={NEWSLETTER_ENDPOINT} method="POST" novalidate>
             <label>{"E-mail"}<input type="email" name="EMAIL" placeholder={"Il vostro indirizzo e-mail"} autocomplete="email" required /></label>
             <input type="hidden" name="locale" value={lang} />
             <input type="hidden" name="html_type" value="simple" />
@@ -61,6 +62,9 @@ const canonical = "https://lesgrandsraidsaski.com/it/newsletter/";
             <button type="submit">{"Iscrivimi"}</button>
             <p class="newsletter-form__error" role="alert" hidden></p>
           </form>
+) : (
+<p class="newsletter-form__paused">Le iscrizioni alla newsletter sono sospese per qualche giorno. Nel frattempo, seguite le partenze su WhatsApp.</p>
+)}
           <p class="newsletter-form__thanks" role="status" tabindex="-1" hidden>
             {"Grazie, l’iscrizione è confermata. Un messaggio di benvenuto è in arrivo nella vostra casella di posta. Su Gmail arriva spesso nella scheda Promozioni: spostatelo in Principale per non perdere nessuna lettera."}
           </p>
@@ -119,7 +123,8 @@ const canonical = "https://lesgrandsraidsaski.com/it/newsletter/";
     font-size: 14px;
     color: #a3261b;
   }
-  .newsletter-form__thanks {
+  .newsletter-form__thanks,
+  .newsletter-form__paused {
     margin: 0;
     font-family: var(--font-serif);
     font-size: clamp(19px, 1.6vw, 23px);

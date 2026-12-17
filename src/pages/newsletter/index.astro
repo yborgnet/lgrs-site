@@ -8,7 +8,7 @@ import "../../styles/contact.css";
 import "../../styles/contact-popup.css";
 import { withBase } from "../../lib/url";
 import { contact } from "../../data/contact";
-import { NEWSLETTER_ENDPOINT } from "../../config/newsletter";
+import { NEWSLETTER_ENDPOINT, NEWSLETTER_OPEN } from "../../config/newsletter";
 
 /**
  * Page d'inscription à la newsletter, à partager en lien direct (Facebook,
@@ -55,7 +55,8 @@ const canonical = "https://lesgrandsraidsaski.com/newsletter/";
         </div>
 
         <div class="contact-panel">
-          <form class="contact-form newsletter-form" action={NEWSLETTER_ENDPOINT} method="POST" novalidate>
+          {NEWSLETTER_OPEN ? (
+<form class="contact-form newsletter-form" action={NEWSLETTER_ENDPOINT} method="POST" novalidate>
             <label>E-mail<input type="email" name="EMAIL" placeholder="Votre adresse e-mail" autocomplete="email" required /></label>
             <input type="hidden" name="locale" value={lang} />
             <input type="hidden" name="html_type" value="simple" />
@@ -63,6 +64,9 @@ const canonical = "https://lesgrandsraidsaski.com/newsletter/";
             <button type="submit">Je m'inscris</button>
             <p class="newsletter-form__error" role="alert" hidden></p>
           </form>
+) : (
+<p class="newsletter-form__paused">Les inscriptions à la newsletter sont suspendues quelques jours. En attendant, retrouvez les départs sur WhatsApp.</p>
+)}
           <p class="newsletter-form__thanks" role="status" tabindex="-1" hidden>
             Merci, c'est noté&nbsp;! Un mot de bienvenue vient de partir vers votre boîte mail. Sur Gmail, il arrive
             souvent dans l'onglet Promotions&nbsp;: glissez-le dans Principale pour ne manquer aucune lettre.
@@ -122,7 +126,8 @@ const canonical = "https://lesgrandsraidsaski.com/newsletter/";
     font-size: 14px;
     color: #a3261b;
   }
-  .newsletter-form__thanks {
+  .newsletter-form__thanks,
+  .newsletter-form__paused {
     margin: 0;
     font-family: var(--font-serif);
     font-size: clamp(19px, 1.6vw, 23px);

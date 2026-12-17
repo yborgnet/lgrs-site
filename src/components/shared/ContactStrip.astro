@@ -4,6 +4,7 @@ const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 import { contact } from "../../data/contact";
 import "../../styles/contact-popup.css";
+import { NEWSLETTER_OPEN } from "../../config/newsletter";
 ---
 
 <aside class="contact-strip" aria-label={t("contact.stay")}>
@@ -13,7 +14,7 @@ import "../../styles/contact-popup.css";
       <span class="contact-strip__label">{t("contact.title")}</span>
     </p>
     <span class="contact-strip__links">
-      <button type="button" class="contact-strip__link" data-open-contact-popup>{t("contact.newsletter")}</button>
+      {NEWSLETTER_OPEN && <button type="button" class="contact-strip__link" data-open-contact-popup>{t("contact.newsletter")}</button>}
       <a class="contact-strip__link contact-strip__link--outline" href={contact.whatsappCommunityUrl} target="_blank" rel="noopener noreferrer" data-contact-whatsapp>{t("contact.community")}</a>
     </span>
   </div>
