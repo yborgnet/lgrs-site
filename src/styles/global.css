@@ -935,3 +935,8 @@ a:hover {
   opacity: .28;
   cursor: default;
 }
+
+/* Pied de page : lien CGV accolé au copyright. */
+.site-footer__legal a {
+  color: inherit;
+}

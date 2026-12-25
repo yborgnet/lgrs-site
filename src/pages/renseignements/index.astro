@@ -150,7 +150,7 @@ const sansStock = (o: string) => o.replace(/\s*\(\d+ dispos?\)/, "");
     <SponsorStrip />
     <div class="site-shell site-footer__bottom">
       <a href={withBase("/yann-borgnet-guide-haute-montagne/")}>Yann Borgnet · Guide de haute montagne UIAGM</a>
-      <span>© 2026</span>
+      <span class="site-footer__legal"><a href={import.meta.env.BASE_URL + "cgv/"}>Conditions générales de vente</a> · © 2026</span>
     </div>
   </footer>
 </BaseLayout>
