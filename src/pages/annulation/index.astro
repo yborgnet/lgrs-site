@@ -1,0 +1,101 @@
+---
+/**
+ * Annulation d'une inscription (?ref=LGRS-XXXXXX). Le serveur date la demande, applique le barème des CGV
+ * (article 6) et envoie un récapitulatif qui sert de justificatif au client et à Yann.
+ */
+import SponsorStrip from "../../components/shared/SponsorStrip.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import "../../styles/editorial.css";
+import "../../styles/inscription.css";
+import { withBase } from "../../lib/url";
+---
+
+<BaseLayout
+  title="Annuler une inscription | Les Grands Raids à Ski"
+  description="Formulaire d’annulation d’une inscription à une activité encadrée par Yann Borgnet, guide de haute montagne."
+  canonical="https://lesgrandsraidsaski.com/annulation/"
+  popup={false}
+  noindex
+>
+  <Header solid />
+
+  <main>
+    <section class="ed-section ed-section--paper">
+      <div class="site-shell ins-wrap">
+        <p class="ed-eyebrow">Annulation</p>
+        <h1 class="ins-title">Annuler <em>une inscription.</em></h1>
+        <p class="ins-lead">La date d’envoi de ce formulaire fait foi. Vous recevez aussitôt un récapitulatif par e-mail, qui sert de justificatif.</p>
+      </div>
+    </section>
+
+    <section class="ed-section ed-section--white">
+      <div class="site-shell ins-wrap">
+        <form id="an-form" class="ins-form" novalidate>
+          <fieldset>
+            <legend>Votre inscription</legend>
+            <div class="ins-grille">
+              <label>Référence<input type="text" name="reference" required placeholder="LGRS-XXXXXX" autocapitalize="characters" /></label>
+              <label>E-mail utilisé à l’inscription<input type="email" name="email" required autocomplete="email" /></label>
+            </div>
+            <label>Motif (facultatif)<textarea name="motif" maxlength="1000"></textarea></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Ce qui s’applique</legend>
+            <p class="ins-note" style="margin-top:0">Plus de 30 jours avant le début : l’acompte est restitué, sauf les sommes déjà engagées. De 30 à 4 jours : l’acompte reste dû. Moins de 4 jours : la totalité du prix est due. Les frais d’hébergement non remboursables restent dus.</p>
+            <label class="ins-coche"><input type="checkbox" name="report" /> <span>Je demande plutôt le report de l’activité. Possible hors pleine saison (activité prévue entre le 1er mai et le 31 décembre) pour une annulation à 30 jours ou moins : report dans les six mois, totalité du prix due avant la date initiale.</span></label>
+          </fieldset>
+
+          <label class="ins-coche"><input type="checkbox" name="confirme" required /> <span>Je confirme vouloir annuler cette inscription, selon les <a href={withBase("/cgv/")} target="_blank">conditions générales de vente</a>.</span></label>
+
+          <p class="ins-etat ins-etat--erreur" id="an-erreur" role="alert" hidden></p>
+          <div class="ins-boutons"><button class="ins-btn" id="an-envoyer">Envoyer l’annulation</button></div>
+        </form>
+
+        <div id="an-merci" class="ins-merci" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <SponsorStrip />
+    <div class="site-shell site-footer__bottom">
+      <a href={withBase("/yann-borgnet-guide-haute-montagne/")}>Yann Borgnet · Guide de haute montagne UIAGM</a>
+      <span class="site-footer__legal"><a href={import.meta.env.BASE_URL + "cgv/"}>Conditions générales de vente</a> · © 2026</span>
+    </div>
+  </footer>
+</BaseLayout>
+
+<script is:inline>
+  const API = "https://lgrs.vercel.app/api/donnees?inscriptions=";
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const euros = (x) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: Number.isInteger(x) ? 0 : 2 }).format(x);
+  const date = (d) => new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z"));
+  const f = $("#an-form");
+  const ref = new URLSearchParams(location.search).get("ref");
+  if (ref) f.reference.value = ref.toUpperCase();
+
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    const err = $("#an-erreur"), b = $("#an-envoyer");
+    b.disabled = true; err.hidden = true;
+    try {
+      const r = await fetch(API + "annuler", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reference: f.reference.value.trim(), email: f.email.value.trim(), motif: f.motif.value.trim(), report: f.report.checked }) });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.erreur || "Envoi impossible.");
+      const c = j.bareme, reporte = j.statut === "reporte";
+      f.hidden = true;
+      $("#an-merci").hidden = false;
+      $("#an-merci").innerHTML = `<h2>${reporte ? "Report enregistré" : "Annulation enregistrée"}</h2>
+        <p>Reçue le ${new Date(c.quand).toLocaleString("fr-FR", { timeZone: "Europe/Paris" })}, soit ${c.joursAvant} jour${c.joursAvant > 1 ? "s" : ""} avant le début de l’activité.</p>
+        <p>${reporte ? `Report possible jusqu’au ${date(c.report.jusquau)}. Montant dû avant le ${date(c.report.duAvant)} : <b>${euros(c.report.montant)}</b>, déduction faite des sommes déjà versées.`
+          : `${esc(c.texte)} Honoraires restant dus : <b>${euros(c.du)}</b>${c.du ? ", déduction faite des sommes déjà versées" : ""}.`}</p>
+        ${f.report.checked && !reporte ? "<p>Le report n’était pas possible pour cette activité (pleine saison, ou annulation à plus de 30 jours) : l’annulation simple s’applique.</p>" : ""}
+        <p>${j.mailEnvoye ? "Un récapitulatif vient de partir vers votre boîte e-mail : il vous sert de justificatif." : "Yann vous confirme l’annulation par e-mail très vite."}</p>`;
+    } catch (x) { err.textContent = x.message; err.hidden = false; b.disabled = false; }
+  });
+</script>

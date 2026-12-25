@@ -1,0 +1,39 @@
+/* Formulaires d'inscription et d'annulation (pages /inscription/ et /annulation/). */
+.ins-wrap { max-width: 760px; }
+.ins-title { margin: 0 0 14px; font-family: var(--font-serif); font-weight: 300; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.05; letter-spacing: -0.01em; }
+.ins-title em { color: var(--violet); }
+.ins-lead { margin: 0; font-size: 17px; line-height: 1.6; opacity: 0.8; }
+.ins-etat { margin: 0 0 16px; font-size: 15px; line-height: 1.6; }
+.ins-etat--erreur { color: #a3261b; }
+.ins-recap { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; margin: 0 0 32px; background: var(--line); border: 1px solid var(--line); }
+.ins-recap div { padding: 16px; background: var(--white); }
+.ins-recap span { display: block; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; }
+.ins-recap b { display: block; margin-top: 6px; font-size: 18px; font-weight: 600; }
+.ins-form { display: flex; flex-direction: column; gap: 18px; }
+.ins-form fieldset { margin: 0; padding: 20px; border: 1px solid var(--line); background: var(--white); }
+.ins-form legend { padding: 0 6px; font-family: var(--font-serif); font-size: 20px; }
+.ins-form label { display: block; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; opacity: 0.75; }
+.ins-form input[type="text"], .ins-form input[type="email"], .ins-form input[type="tel"], .ins-form input[type="date"], .ins-form textarea {
+  display: block; width: 100%; margin-top: 8px; padding: 12px 14px; border: 1px solid var(--line); background: var(--paper);
+  color: var(--ink); font-family: var(--font-sans); font-size: 15px; line-height: 1.5; box-sizing: border-box; }
+.ins-form textarea { min-height: 90px; resize: vertical; }
+.ins-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ins-grille + .ins-grille, .ins-grille + label, label + .ins-grille, fieldset > label + label { margin-top: 14px; }
+.ins-coche { display: flex !important; gap: 10px; align-items: flex-start; font-size: 15px !important; letter-spacing: 0 !important; opacity: 1 !important; line-height: 1.5; }
+.ins-coche input { margin-top: 4px; }
+.ins-form a { color: inherit; text-decoration-color: var(--violet); text-underline-offset: 3px; }
+.ins-boutons { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.ins-btn { padding: 16px 30px; border: 0; background: var(--ink); color: var(--paper); font-family: var(--font-sans); font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.ins-btn[disabled] { opacity: 0.5; cursor: wait; }
+.ins-btn--doux { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.ins-piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ins-note { font-size: 14px; line-height: 1.6; opacity: 0.75; }
+.ins-liste { display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.ins-liste a { display: block; padding: 18px 20px; background: var(--white); color: inherit; text-decoration: none; }
+.ins-liste b { display: block; font-family: var(--font-serif); font-size: 21px; font-weight: 400; }
+.ins-liste span { font-size: 14px; opacity: 0.7; }
+.ins-merci { padding: 24px; border: 1px solid var(--line); background: var(--white); }
+.ins-merci h2 { margin: 0 0 10px; font-family: var(--font-serif); font-weight: 400; }
+.ins-merci p { margin: 0 0 10px; line-height: 1.6; }
+@media (max-width: 640px) { .ins-grille { grid-template-columns: 1fr; } .ins-form fieldset { padding: 16px; } }
+[hidden].ins-form, [hidden].ins-recap, [hidden].ins-merci, .ins-etat[hidden] { display: none; }

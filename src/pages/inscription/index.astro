@@ -1,0 +1,155 @@
+---
+/**
+ * Inscription en ligne à une activité vendue en direct par Yann (?a=<id>), ou liste des activités ouvertes.
+ * Le serveur (LGRS Manage, /api/donnees?inscriptions=…) calcule les montants, enregistre l'inscription dans un
+ * registre chiffré et envoie la confirmation « commande avec obligation de paiement ». Les voyages à l'étranger
+ * restent vendus par l'agence Les Matins du Monde.
+ */
+import SponsorStrip from "../../components/shared/SponsorStrip.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import "../../styles/editorial.css";
+import "../../styles/inscription.css";
+import { withBase } from "../../lib/url";
+---
+
+<BaseLayout
+  title="Inscription | Les Grands Raids à Ski"
+  description="Inscription en ligne aux raids et journées encadrés par Yann Borgnet, guide de haute montagne UIAGM."
+  canonical="https://lesgrandsraidsaski.com/inscription/"
+  popup={false}
+  noindex
+>
+  <Header solid />
+
+  <main>
+    <section class="ed-section ed-section--paper">
+      <div class="site-shell ins-wrap">
+        <p class="ed-eyebrow">Inscription</p>
+        <h1 class="ins-title" id="ins-titre">S’inscrire <em>en ligne.</em></h1>
+        <p class="ins-lead" id="ins-sous">Raids et journées encadrés par Yann Borgnet, guide de haute montagne UIAGM.</p>
+      </div>
+    </section>
+
+    <section class="ed-section ed-section--white">
+      <div class="site-shell ins-wrap">
+        <p class="ins-etat" id="ins-etat" role="status">Chargement…</p>
+        <div id="ins-liste"></div>
+        <div id="ins-recap" class="ins-recap" hidden></div>
+
+        <form id="ins-form" class="ins-form" hidden novalidate>
+          <div id="ins-participants"></div>
+          <div class="ins-boutons"><button type="button" class="ins-btn ins-btn--doux" id="ins-ajouter">Ajouter un participant</button></div>
+
+          <fieldset>
+            <legend>Règlement</legend>
+            <label class="ins-coche"><input type="radio" name="paiement" value="virement" checked /> Par virement ou par chèque. Les coordonnées et la référence à indiquer figurent dans l’e-mail de confirmation.</label>
+            <p class="ins-note" id="ins-montants"></p>
+          </fieldset>
+
+          <label>Un message pour Yann (facultatif)<textarea name="message" maxlength="1500"></textarea></label>
+
+          <div class="ins-piege" aria-hidden="true"><label>Site web<input type="text" name="site" tabindex="-1" autocomplete="off" /></label></div>
+
+          <label class="ins-coche"><input type="checkbox" name="cgv" required /> <span>J’ai lu et j’accepte les <a href={withBase("/cgv/")} target="_blank">conditions générales de vente</a>. Je sais que l’inscription à une activité à date déterminée n’ouvre pas de droit de rétractation.</span></label>
+
+          <p class="ins-etat ins-etat--erreur" id="ins-erreurs" role="alert" hidden></p>
+          <div class="ins-boutons"><button class="ins-btn" id="ins-envoyer">Envoyer ma commande avec obligation de paiement</button></div>
+          <p class="ins-note">Vos données servent à organiser l’activité et votre sécurité ; elles ne sont communiquées qu’aux hébergeurs et, si besoin, aux secours et assureurs (CGV, article 14).</p>
+        </form>
+
+        <div id="ins-merci" class="ins-merci" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <SponsorStrip />
+    <div class="site-shell site-footer__bottom">
+      <a href={withBase("/yann-borgnet-guide-haute-montagne/")}>Yann Borgnet · Guide de haute montagne UIAGM</a>
+      <span class="site-footer__legal"><a href={import.meta.env.BASE_URL + "cgv/"}>Conditions générales de vente</a> · © 2026</span>
+    </div>
+  </footer>
+</BaseLayout>
+
+<script is:inline define:vars={{ base: import.meta.env.BASE_URL }}>
+  const API = "https://lgrs.vercel.app/api/donnees?inscriptions=";
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const euros = (x) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: Number.isInteger(x) ? 0 : 2 }).format(x);
+  const date = (d) => new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z"));
+  const etat = (t, erreur) => { const e = $("#ins-etat"); e.textContent = t; e.hidden = !t; e.classList.toggle("ins-etat--erreur", !!erreur); };
+  const id = new URLSearchParams(location.search).get("a");
+  let act = null, jeton = null, n = 0;
+
+  function participant(i) {
+    const f = document.createElement("fieldset");
+    f.dataset.p = i;
+    f.innerHTML = `<legend>Participant ${i + 1}${i ? ' <button type="button" class="ins-btn ins-btn--doux" data-oter style="padding:6px 12px;font-size:11px">Retirer</button>' : ""}</legend>
+      <div class="ins-grille"><label>Prénom<input type="text" name="prenom" required autocomplete="given-name" /></label><label>Nom<input type="text" name="nom" required autocomplete="family-name" /></label></div>
+      <div class="ins-grille"><label>E-mail${i ? " (facultatif)" : ""}<input type="email" name="email" ${i ? "" : "required"} autocomplete="email" /></label><label>Téléphone<input type="tel" name="tel" autocomplete="tel" /></label></div>
+      <div class="ins-grille"><label>Date de naissance<input type="date" name="naissance" /></label><span></span></div>
+      <label>Expérience en ski de randonnée et en montagne<textarea name="niveau" placeholder="Courses récentes, dénivelé habituel, raids déjà faits…"></textarea></label>
+      <label>Santé : problème médical, traitement, allergie, appréhension à signaler<textarea name="sante"></textarea></label>
+      <div class="ins-grille"><label>Personne à prévenir en cas d’urgence<input type="text" name="urgenceNom" required /></label><label>Son téléphone<input type="tel" name="urgenceTel" required /></label></div>`;
+    f.querySelector("[data-oter]")?.addEventListener("click", () => { f.remove(); renumeroter(); });
+    return f;
+  }
+  function renumeroter() {
+    const fs = [...document.querySelectorAll("#ins-participants fieldset")];
+    fs.forEach((f, i) => { f.querySelector("legend").firstChild.textContent = `Participant ${i + 1}`; });
+    n = fs.length; majMontants();
+    $("#ins-ajouter").hidden = act.restantes != null && n >= act.restantes || n >= 6;
+  }
+  function majMontants() {
+    const total = act.prixParPersonne * n, acompte = Math.round(total * act.acomptePct) / 100;
+    $("#ins-montants").innerHTML = `Honoraires : <b>${euros(act.prixParPersonne)}</b> × ${n} = <b>${euros(total)}</b>. Acompte à verser maintenant (${act.acomptePct} %) : <b>${euros(acompte)}</b>. Solde de ${euros(total - acompte)} au plus tard au début de l’activité.${act.fraisEstimes ? ` Frais sur place refacturés au coût réel : ${esc(act.fraisEstimes)}.` : ""}`;
+  }
+
+  async function liste() {
+    const r = await fetch(API + "activites").then((x) => x.json());
+    const l = r.activites || [];
+    etat(l.length ? "" : "Aucune activité n’est ouverte aux inscriptions en ce moment. Écrivez à Yann pour une sortie sur mesure.");
+    $("#ins-liste").innerHTML = l.length ? `<div class="ins-liste">${l.map((a) => `<a href="?a=${encodeURIComponent(a.id)}"><b>${esc(a.titre)}</b><span>Du ${date(a.debut)} au ${date(a.fin)} · ${euros(a.prixParPersonne)} par personne · ${a.statut === "complete" ? "complet" : a.restantes != null ? `${a.restantes} place${a.restantes > 1 ? "s" : ""}` : "ouvert"}</span></a>`).join("")}</div>` : "";
+  }
+
+  async function activite() {
+    const r = await fetch(API + "activite&id=" + encodeURIComponent(id));
+    const j = await r.json();
+    if (!r.ok) { etat("Cette activité est introuvable. Vérifiez le lien ou écrivez à Yann.", true); return; }
+    act = j.activite; jeton = j.jeton;
+    $("#ins-titre").innerHTML = esc(act.titre);
+    $("#ins-sous").textContent = `Du ${date(act.debut)} au ${date(act.fin)}${act.lieu ? " · " + act.lieu : ""}`;
+    $("#ins-recap").hidden = false;
+    $("#ins-recap").innerHTML = `<div><span>Honoraires</span><b>${euros(act.prixParPersonne)} / pers.</b></div><div><span>Acompte</span><b>${act.acomptePct} %</b></div><div><span>Places</span><b>${act.statut === "complete" ? "Complet" : act.restantes ?? "—"}</b></div>`;
+    if (act.descriptif) $("#ins-recap").insertAdjacentHTML("afterend", `<p class="ins-lead" style="margin:0 0 28px">${esc(act.descriptif)}${act.lien ? ` <a href="${esc(act.lien)}">Voir le programme</a>` : ""}</p>`);
+    if (act.statut !== "ouverte") { etat(act.statut === "complete" ? "Cette activité est complète. Écrivez à Yann pour être prévenu si une place se libère." : "Les inscriptions à cette activité sont fermées."); return; }
+    etat("");
+    $("#ins-form").hidden = false;
+    $("#ins-participants").append(participant(0)); renumeroter();
+  }
+
+  $("#ins-ajouter").addEventListener("click", () => { $("#ins-participants").append(participant(n)); renumeroter(); });
+  $("#ins-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = e.target, err = $("#ins-erreurs"), b = $("#ins-envoyer");
+    if (!f.reportValidity()) return;
+    const participants = [...document.querySelectorAll("#ins-participants fieldset")].map((fs) => Object.fromEntries([...fs.querySelectorAll("input, textarea")].map((x) => [x.name, x.value.trim()])));
+    b.disabled = true; err.hidden = true;
+    try {
+      const r = await fetch(API + "inscrire", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+        activite: act.id, jeton, participants, cgv: f.cgv.checked, paiement: f.paiement.value, message: f.message.value, site: f.site.value }) });
+      const j = await r.json();
+      if (!r.ok) throw new Error((j.erreurs || [j.erreur || "Envoi impossible."]).join(" "));
+      f.hidden = true; $("#ins-recap").hidden = true;
+      $("#ins-merci").hidden = false;
+      $("#ins-merci").innerHTML = `<h2>Commande enregistrée</h2><p>Votre référence : <b>${esc(j.reference)}</b>.</p>
+        <p>Acompte à verser : <b>${euros(j.montants.acompte)}</b> sur un total de ${euros(j.montants.total)}. Votre inscription devient effective à réception de l’acompte ; Yann vous en accuse réception.</p>
+        <p>${j.mailEnvoye ? "Un e-mail de confirmation, avec les modalités de règlement, vient de partir vers votre boîte (pensez à l’onglet Promotions ou aux indésirables)." : "Yann vous écrit très vite avec les modalités de règlement."}</p>
+        <p class="ins-note">Pour annuler plus tard : <a href="${base}annulation/?ref=${encodeURIComponent(j.reference)}">formulaire d’annulation</a>.</p>`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (x) { err.textContent = x.message; err.hidden = false; b.disabled = false; }
+  });
+
+  (id ? activite() : liste()).catch(() => etat("Le service d’inscription ne répond pas pour le moment. Réessayez plus tard ou écrivez à Yann.", true));
+</script>
