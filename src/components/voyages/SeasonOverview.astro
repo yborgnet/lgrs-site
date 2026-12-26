@@ -13,6 +13,7 @@
  */
 import type { VoyageSummary } from "../../data/voyages/index";
 import { countries, points, MAP_W, MAP_H } from "../../data/voyages/seasonMap";
+import { voyagesPrives } from "../../data/voyages/prives";
 import { getLang, localizedHref, useTranslations } from "../../i18n/utils";
 import "../../styles/season-overview.css";
 
@@ -97,36 +98,7 @@ const skiMedSpots = [
 
 /** Voyages privatisés (pas de fiche publique) : affichés sur la carte et la
  *  frise pour situer la saison, sans lien ni disponibilité. */
-const PRIVATE = [
-  {
-    slug: "prive-autriche",
-    name: { fr: "Autriche", en: "Austria", it: "Austria" },
-    sub: { fr: "Rätikon–Silvretta", en: "Rätikon–Silvretta", it: "Rätikon–Silvretta" },
-    start: "2027-03-26", end: "2027-03-31",
-    at: points.silvretta, label: "right" as const, country: "autriche",
-  },
-  {
-    slug: "prive-traversee-des-alpes",
-    name: { fr: "Traversée des Alpes", en: "Alps traverse", it: "Traversata delle Alpi" },
-    sub: { fr: "Bonneval-sur-Arc → Courmayeur", en: "Bonneval-sur-Arc → Courmayeur", it: "Bonneval-sur-Arc → Courmayeur" },
-    start: "2027-04-03", end: "2027-04-09",
-    at: points.travalpes, label: "below" as const, country: "",
-  },
-  {
-    slug: "prive-finnmark",
-    name: { fr: "Finnmark", en: "Finnmark", it: "Finnmark" },
-    sub: { fr: "Norvège · Alta", en: "Norway · Alta", it: "Norvegia · Alta" },
-    start: "2027-04-10", end: "2027-04-18",
-    at: points.alta, label: "right" as const, country: "norvege-finnmark",
-  },
-  {
-    slug: "prive-svalbard",
-    name: { fr: "Svalbard", en: "Svalbard", it: "Svalbard" },
-    sub: { fr: "Norvège · Longyearbyen", en: "Norway · Longyearbyen", it: "Norvegia · Longyearbyen" },
-    start: "2027-05-15", end: "2027-05-22",
-    at: points.svalbard, label: "right" as const, country: "norvege-svalbard",
-  },
-];
+const PRIVATE = voyagesPrives.map((p) => ({ ...p, at: points[p.point] }));
 const MONTHS_SHORT: Record<string, string[]> = {
   fr: ["JAN", "FÉV", "MAR", "AVR", "MAI"], en: ["JAN", "FEB", "MAR", "APR", "MAY"], it: ["GEN", "FEB", "MAR", "APR", "MAG"],
 };

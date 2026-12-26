@@ -38,7 +38,7 @@ export const mediterraneen: Voyage = {
       { label: "Destination", value: "choisie un mois avant le départ, le 4 février, selon les conditions" },
       { label: "Plans préparés", value: "A Corse, B Maroc (Haut Atlas), C Bulgarie (Rila et Pirin), D Turquie, E Pyrénées orientales, F Italie (Abruzzes), G Grèce (Crète, mont Olympe), H Monténégro (Durmitor, Prokletije), I Espagne (Asturies et Picos de Europa)" },
       { label: "Durée", value: "9 jours / 8 nuits, dont environ 7 jours de ski (retour possible le 13 mars)" },
-      { label: "Dates", value: "du jeudi 4 au vendredi 12 mars 2027" },
+      { label: "Dates", value: "du jeudi 4 au vendredi 12 mars 2027 (arrivée le 3 et retour le 13 possibles en option)" },
       { label: "Forme du voyage", value: "itinérance dans le massif offrant les meilleures conditions" },
       { label: "Hébergements", value: "variables selon la destination : hébergements locaux, refuges, cabanes ou bivouacs" },
       { label: "Participants", value: "5 à 6, plus le guide" },

@@ -64,6 +64,19 @@ export type VoyageSummary = {
    *  5 voyages ne justifient pas un filtre (voir brief). */
   zones: string[];
   published: boolean;
+  /** Texte complet de info.fields["Dates"] (traduit), pour les options de
+   *  dates indiquées entre parenthèses. */
+  datesText?: string;
+  /** info.fields["Région"], quand le voyage n'a pas de massif unique. */
+  region?: string;
+  /** Prix en euros, lus dans info.fields (« Prix avec vol », « Prix hors
+   *  vol », ou fourchette « Prix ») — jamais saisis deux fois. */
+  priceWithFlight?: number;
+  priceWithoutFlight?: number;
+  priceMin?: number;
+  priceMax?: number;
+  /** Niveaux sur 5, comptés dans les étoiles de info.fields. */
+  levels?: { physique?: number; technique?: number; engagement?: number };
 };
 
 function getField(fields: { label: string; value: string }[], label: string): string | undefined {
@@ -131,6 +144,19 @@ function formatDuration(text: string | undefined): string | undefined {
   return match?.[0];
 }
 
+/** "3 520 € au départ de Tbilissi (réduction de 550 €)" -> 3520 (premier montant). */
+function euros(text: string | undefined): number[] {
+  if (!text) return [];
+  return [...text.matchAll(/(\d[\d \u00a0\u202f]*)\s*€/g)].map((m) => Number(m[1].replace(/[ \u00a0\u202f]/g, "")));
+}
+
+/** "★★★★☆ 4/5" ou "★★★★★" -> 4 ou 5 */
+function stars(text: string | undefined): number | undefined {
+  if (!text) return undefined;
+  const n = (text.match(/★/g) ?? []).length;
+  return n || undefined;
+}
+
 function toSummary(
   voyage: Voyage,
   opts: { excerpt: string; cover: VoyagePhoto; order: number; zones?: string[]; published?: boolean }
@@ -145,6 +171,7 @@ function toSummary(
     duration: formatDuration(getField(fields, "Durée")),
     country: getField(fields, "Pays"),
     massif: getField(fields, "Massif") ?? getField(fields, "Massifs"),
+    region: getField(fields, "Région"),
     excerpt: opts.excerpt,
     cover: opts.cover,
     year: extractYear(voyage.masthead.meta),
@@ -152,6 +179,18 @@ function toSummary(
     availability: voyage.availability,
     zones: opts.zones ?? [],
     published: opts.published ?? true,
+    datesText: getField(fields, "Dates"),
+    priceWithFlight: euros(getField(fields, "Prix avec vol"))[0],
+    priceWithoutFlight: euros(getField(fields, "Prix hors vol"))[0],
+    ...(() => {
+      const range = euros(getField(fields, "Prix"));
+      return range.length ? { priceMin: Math.min(...range), priceMax: Math.max(...range) } : {};
+    })(),
+    levels: {
+      physique: stars(getField(fields, "Physique")),
+      technique: stars(getField(fields, "Technique ski")),
+      engagement: stars(getField(fields, "Engagement")),
+    },
   };
 }
 

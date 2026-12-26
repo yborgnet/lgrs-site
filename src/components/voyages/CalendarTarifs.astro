@@ -1,0 +1,199 @@
+---
+/**
+ * Calendrier et tarifs de la saison (/prochains-voyages/) : un tableau
+ * sobre, lisible par un lecteur comme par un moteur, construit uniquement à
+ * partir des fiches des voyages (data/voyages) et des voyages privés
+ * (data/voyages/prives.ts). Aucun prix ni date retapé ici.
+ */
+import type { VoyageSummary } from "../../data/voyages/index";
+import { voyagesPrives } from "../../data/voyages/prives";
+import { getLang, localizedHref, useTranslations } from "../../i18n/utils";
+import { withBase } from "../../lib/url";
+import { itemListJsonLd } from "../../lib/voyageJsonLd";
+import "../../styles/calendar-tarifs.css";
+
+type Props = { voyages: VoyageSummary[] };
+const { voyages } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+const UI = {
+  fr: {
+    eyebrow: "Calendrier et tarifs", title: "Saison 2027,", titleEm: "en un tableau",
+    intro: "Dates, durée, niveau et prix de chaque voyage. Groupes de 5 à 6 personnes, encadrés par Yann Borgnet, guide de haute montagne UIAGM.",
+    dates: "Dates", voyage: "Voyage", duree: "Durée", niveau: "Niveau", prix: "Prix", places: "Places",
+    avecVol: "avec vol", horsVol: "hors vol", selon: "selon la destination", de: "de", a: "à",
+    physique: "physique", technique: "ski", engagement: "engagement",
+    prive: "Groupe constitué", priveNote: "Voyage réservé à un groupe déjà formé.",
+    voir: "Voir le voyage",
+    note: "Prix par personne. Les tarifs de guide à la journée sont sur la page",
+    tarifs: "Tarifs",
+  },
+  en: {
+    eyebrow: "Calendar and prices", title: "2027 season,", titleEm: "at a glance",
+    intro: "Dates, length, level and price of each trip. Groups of 5 to 6, led by Yann Borgnet, IFMGA mountain guide.",
+    dates: "Dates", voyage: "Trip", duree: "Length", niveau: "Level", prix: "Price", places: "Places",
+    avecVol: "with flights", horsVol: "without flights", selon: "depending on the destination", de: "from", a: "to",
+    physique: "fitness", technique: "skiing", engagement: "commitment",
+    prive: "Private group", priveNote: "Trip reserved for an existing group.",
+    voir: "See the trip",
+    note: "Prices per person. Daily guiding rates are on the",
+    tarifs: "Rates page",
+  },
+  it: {
+    eyebrow: "Calendario e prezzi", title: "Stagione 2027,", titleEm: "in una tabella",
+    intro: "Date, durata, livello e prezzo di ogni viaggio. Gruppi di 5-6 persone, accompagnati da Yann Borgnet, guida alpina UIAGM.",
+    dates: "Date", voyage: "Viaggio", duree: "Durata", niveau: "Livello", prix: "Prezzo", places: "Posti",
+    avecVol: "con volo", horsVol: "senza volo", selon: "secondo la destinazione", de: "da", a: "a",
+    physique: "fisico", technique: "sci", engagement: "impegno",
+    prive: "Gruppo già formato", priveNote: "Viaggio riservato a un gruppo già costituito.",
+    voir: "Vedi il viaggio",
+    note: "Prezzi a persona. Le tariffe giornaliere della guida sono nella pagina",
+    tarifs: "Tariffe",
+  },
+}[lang];
+
+const fmt = new Intl.NumberFormat(lang === "en" ? "en-GB" : lang === "it" ? "it-IT" : "fr-FR", { useGrouping: "always" });
+const eur = (n: number) => (lang === "en" ? `€${fmt.format(n)}` : `${fmt.format(n)} €`);
+
+const MOIS: Record<string, string[]> = {
+  fr: ["JAN", "FÉV", "MAR", "AVR", "MAI", "JUIN", "JUIL", "AOÛT", "SEPT", "OCT", "NOV", "DÉC"],
+  en: ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"],
+  it: ["GEN", "FEB", "MAR", "APR", "MAG", "GIU", "LUG", "AGO", "SET", "OTT", "NOV", "DIC"],
+};
+const court = (start: string, end: string) => {
+  const [, m1, d1] = start.split("-").map(Number);
+  const [, m2, d2] = end.split("-").map(Number);
+  const M = MOIS[lang];
+  return m1 === m2 ? `${d1} — ${d2} ${M[m2 - 1]}` : `${d1} ${M[m1 - 1]} — ${d2} ${M[m2 - 1]}`;
+};
+const jours = (start: string, end: string) => {
+  const n = Math.round((Date.parse(end) - Date.parse(start)) / 86400000) + 1;
+  return lang === "en" ? `${n} days` : lang === "it" ? `${n} giorni` : `${n} jours`;
+};
+
+type Ligne = {
+  start: string;
+  dates: string;
+  option?: string;
+  nom: string;
+  sous?: string;
+  href?: string;
+  duree?: string;
+  niveaux?: VoyageSummary["levels"];
+  prix: string[];
+  places: string;
+  complet?: boolean;
+  prive?: boolean;
+};
+
+const publics: Ligne[] = voyages
+  .filter((v) => v.published && v.start && v.end)
+  .map((v) => {
+    const places = v.availability?.places;
+    const prix =
+      v.priceWithFlight != null
+        ? [`${eur(v.priceWithFlight)} ${UI.avecVol}`, `${eur(v.priceWithoutFlight!)} ${UI.horsVol}`]
+        : v.priceMin != null
+          ? [`${UI.de} ${eur(v.priceMin)} ${UI.a} ${eur(v.priceMax!)}`, UI.selon]
+          : [];
+    return {
+      start: v.start!,
+      dates: court(v.start!, v.end!),
+      option: v.datesText?.match(/\(([^)]*)\)/)?.[1],
+      nom: v.country ?? v.title.toLowerCase().replace(/(^|\s)\p{L}/gu, (c) => c.toUpperCase()),
+      sous: ((x) => x && x.charAt(0).toUpperCase() + x.slice(1))(v.massif ?? v.region ?? v.subtitle?.toLowerCase()),
+      href: localizedHref(lang, `/${v.slug}/`),
+      duree: v.duration,
+      niveaux: v.levels,
+      prix,
+      places:
+        places == null ? "" : places <= 0 ? t("availability.full") : places === 1 ? t("availability.last") : t("availability.places").replace("{places}", String(places)),
+      complet: places != null && places <= 0,
+    };
+  });
+
+const prives: Ligne[] = voyagesPrives.map((p) => ({
+  start: p.start,
+  dates: court(p.start, p.end),
+  nom: p.name[lang],
+  sous: p.sub[lang],
+  duree: jours(p.start, p.end),
+  prix: [],
+  places: UI.prive,
+  prive: true,
+}));
+
+const lignes = [...publics, ...prives].sort((a, b) => a.start.localeCompare(b.start));
+const jsonLd = itemListJsonLd(voyages, lang);
+---
+
+<section class="cal-tarifs" aria-labelledby="cal-tarifs-titre">
+  <div class="site-shell">
+    <div class="cal-tarifs__head">
+      <div>
+        <p class="cal-tarifs__eyebrow">{UI.eyebrow}</p>
+        <h2 id="cal-tarifs-titre" class="cal-tarifs__title">{UI.title} <em>{UI.titleEm}</em></h2>
+      </div>
+      <p class="cal-tarifs__intro">{UI.intro}</p>
+    </div>
+
+    <table class="cal-tarifs__table">
+      <thead>
+        <tr>
+          <th scope="col">{UI.dates}</th>
+          <th scope="col">{UI.voyage}</th>
+          <th scope="col">{UI.duree}</th>
+          <th scope="col">{UI.niveau}</th>
+          <th scope="col">{UI.prix}</th>
+          <th scope="col">{UI.places}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          lignes.map((l) => (
+            <tr class:list={{ "is-prive": l.prive, "is-complet": l.complet }}>
+              <td class="cal-tarifs__dates" data-label={UI.dates}>
+                {l.dates}
+                {l.option && <span class="cal-tarifs__option">{l.option}</span>}
+              </td>
+              <th scope="row" class="cal-tarifs__nom" data-label={UI.voyage}>
+                {l.href ? <a href={l.href}>{l.nom}</a> : <span>{l.nom}</span>}
+                {l.sous && <span class="cal-tarifs__sous">{l.sous}</span>}
+              </th>
+              <td data-label={UI.duree}>{l.duree}</td>
+              <td class="cal-tarifs__niveau" data-label={UI.niveau}>
+                {l.niveaux ? (
+                  <dl>
+                    <div><dt>{UI.physique}</dt><dd>{l.niveaux.physique}/5</dd></div>
+                    <div><dt>{UI.technique}</dt><dd>{l.niveaux.technique}/5</dd></div>
+                    <div><dt>{UI.engagement}</dt><dd>{l.niveaux.engagement}/5</dd></div>
+                  </dl>
+                ) : (
+                  <span class="cal-tarifs__vide">—</span>
+                )}
+              </td>
+              <td class="cal-tarifs__prix" data-label={UI.prix}>
+                {l.prix.length ? (
+                  <div>
+                    <span>{l.prix[0]}</span>
+                    <span class="cal-tarifs__second">{l.prix[1]}</span>
+                  </div>
+                ) : (
+                  <span class="cal-tarifs__vide" title={UI.priveNote}>—</span>
+                )}
+              </td>
+              <td class="cal-tarifs__places" data-label={UI.places}>{l.places}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+
+    <p class="cal-tarifs__note">
+      {UI.note} <a href={withBase("/tarifs/")}>{UI.tarifs}</a>.
+    </p>
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</section>

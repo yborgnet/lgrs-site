@@ -7,6 +7,7 @@ import TarifSimulator from "../../components/TarifSimulator.astro";
 import "../../styles/editorial.css";
 import "../../styles/tarifs.css";
 import { withBase } from "../../lib/url";
+import { tarifsJsonLd } from "../../lib/voyageJsonLd";
 import {
   categories,
   clientCounts,
@@ -20,6 +21,7 @@ import {
 } from "../../data/tarifs2027";
 
 const canonical = "https://lesgrandsraidsaski.com/tarifs/";
+const jsonLd = tarifsJsonLd(categories.map((c) => ({ nom: c.label, prix: c.base, aPartirDe: c.prefix !== "" })));
 
 function conditions(n: number): string[] {
   return n >= 4 ? ["Ski-alpinisme / alpinisme : non (3 max.)"] : [];
@@ -305,4 +307,5 @@ const formules = [
       <span class="site-footer__legal"><a href={import.meta.env.BASE_URL + "cgv/"}>Conditions générales de vente</a> · © 2026</span>
     </div>
   </footer>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </BaseLayout>

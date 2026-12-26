@@ -1,0 +1,177 @@
+/* === CALENDRIER ET TARIFS (/prochains-voyages/) ===
+   Tableau sobre sur fond papier, sous la carte de la saison : filets fins,
+   serif pour les noms, petites capitales pour les dates. Aucun aplat de
+   couleur ; le violet reste réservé aux liens au survol. */
+
+.cal-tarifs {
+  background: var(--paper);
+  padding: 88px 0 72px;
+}
+
+.cal-tarifs__head {
+  display: grid;
+  grid-template-columns: 1.2fr .9fr;
+  gap: 60px;
+  align-items: end;
+  margin-bottom: 44px;
+}
+
+.cal-tarifs__eyebrow {
+  margin: 0 0 18px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  opacity: .56;
+}
+.cal-tarifs__eyebrow::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: var(--rose);
+}
+
+.cal-tarifs__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(38px, 4.4vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -.02em;
+}
+.cal-tarifs__title em { color: var(--violet); }
+
+.cal-tarifs__intro {
+  max-width: 440px;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.5;
+  font-weight: 300;
+  opacity: .8;
+}
+
+.cal-tarifs__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.cal-tarifs__table thead th {
+  padding: 0 16px 14px 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-align: left;
+  opacity: .5;
+  border-bottom: 1px solid var(--ink);
+}
+
+.cal-tarifs__table tbody tr { border-bottom: 1px solid var(--line); }
+.cal-tarifs__table td,
+.cal-tarifs__table tbody th {
+  padding: 22px 16px 22px 0;
+  vertical-align: top;
+  text-align: left;
+  font-weight: 400;
+}
+
+.cal-tarifs__dates {
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .12em;
+}
+.cal-tarifs__option {
+  display: block;
+  max-width: 190px;
+  margin-top: 6px;
+  white-space: normal;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  opacity: .6;
+}
+
+.cal-tarifs__nom a,
+.cal-tarifs__nom > span:first-child {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: inherit;
+  text-decoration: none;
+}
+.cal-tarifs__nom a:hover { color: var(--violet); }
+.cal-tarifs__sous {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  opacity: .6;
+}
+
+.cal-tarifs__niveau dl { margin: 0; }
+.cal-tarifs__niveau dl > div { display: flex; gap: 8px; }
+.cal-tarifs__niveau dt { min-width: 92px; opacity: .6; }
+.cal-tarifs__niveau dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+.cal-tarifs__prix span { display: block; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cal-tarifs__second { margin-top: 2px; opacity: .6; }
+.cal-tarifs__prix .cal-tarifs__vide { white-space: normal; }
+
+.cal-tarifs__vide { opacity: .45; }
+
+.cal-tarifs__places { white-space: nowrap; }
+.is-complet .cal-tarifs__places { opacity: .5; }
+.is-prive .cal-tarifs__places { opacity: .6; }
+.is-prive .cal-tarifs__nom > span:first-child { opacity: .75; }
+
+.cal-tarifs__note {
+  margin: 22px 0 0;
+  font-size: 14px;
+  opacity: .6;
+}
+.cal-tarifs__note a { color: inherit; }
+.cal-tarifs__note a:hover { color: var(--violet); }
+
+@media (max-width: 900px) {
+  .cal-tarifs { padding: 64px 0 56px; }
+  .cal-tarifs__head { grid-template-columns: 1fr; gap: 20px; margin-bottom: 28px; }
+
+  .cal-tarifs__table thead { display: none; }
+  .cal-tarifs__table,
+  .cal-tarifs__table tbody,
+  .cal-tarifs__table tr,
+  .cal-tarifs__table td,
+  .cal-tarifs__table tbody th { display: block; }
+
+  .cal-tarifs__table tbody tr { padding: 22px 0; }
+  .cal-tarifs__table td,
+  .cal-tarifs__table tbody th { padding: 0; }
+
+  .cal-tarifs__dates { margin-bottom: 8px; }
+  .cal-tarifs__option { max-width: none; }
+  .cal-tarifs__nom { margin-bottom: 14px; }
+
+  .cal-tarifs__table td:not(.cal-tarifs__dates) {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 12px;
+    margin-top: 6px;
+  }
+  .cal-tarifs__table td:not(.cal-tarifs__dates)::before {
+    content: attr(data-label);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    opacity: .5;
+    padding-top: 3px;
+  }
+  .cal-tarifs__niveau dt { min-width: 92px; }
+}

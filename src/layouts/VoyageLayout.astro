@@ -11,12 +11,16 @@ import VoyageLocator from "../components/voyage/VoyageLocator.astro";
 import "../styles/info-grid.css";
 import "../styles/voyage.css";
 import type { Voyage } from "../data/voyages/types";
+import { voyages as saison } from "../data/voyages/index";
+import { voyageJsonLd } from "../lib/voyageJsonLd";
 
 type Props = {
   voyage: Voyage;
 };
 
 const { voyage } = Astro.props;
+const resume = saison.find((v) => v.slug === voyage.slug);
+const jsonLd = resume ? voyageJsonLd(resume, voyage.seo, lang) : null;
 const canonical = `https://lesgrandsraidsaski.com${lang === "fr" ? "" : `/${lang}`}/${voyage.slug}/`;
 ---
 
@@ -59,4 +63,5 @@ const canonical = `https://lesgrandsraidsaski.com${lang === "fr" ? "" : `/${lang
       <span class="site-footer__legal"><a href={import.meta.env.BASE_URL + "cgv/"}>{lang === "en" ? "Terms of sale (in French)" : lang === "it" ? "Condizioni generali di vendita (in francese)" : "Conditions générales de vente"}</a> · © 2026</span>
     </div>
   </footer>
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 </BaseLayout>

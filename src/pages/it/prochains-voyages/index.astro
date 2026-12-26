@@ -8,6 +8,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Header from "../../../components/Header.astro";
 import "../../../styles/voyages-index.css";
 import { voyages } from "../../../data/voyages/it/index";
+import CalendarTarifs from "../../../components/voyages/CalendarTarifs.astro";
 import SeasonOverview from "../../../components/voyages/SeasonOverview.astro";
 import Availability from "../../../components/shared/Availability.astro";
 import "../../../styles/info-grid.css";
@@ -57,6 +58,8 @@ const heroPhoto = {
     </section>
 
     <SeasonOverview voyages={voyages} />
+
+    <CalendarTarifs voyages={voyages} />
 
     <NewsletterInline />
 
