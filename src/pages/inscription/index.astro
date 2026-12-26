@@ -11,6 +11,11 @@ import Header from "../../components/Header.astro";
 import "../../styles/editorial.css";
 import "../../styles/inscription.css";
 import { withBase } from "../../lib/url";
+import { GOOGLE_FORM_ACTION, ENTRY, OPTIONS } from "../../data/renseignements";
+
+// Questions du formulaire de renseignements (Google Form de Yann) reprises pour chaque participant ;
+// chaque inscription y est aussi copiée, pour que la feuille « Fiche renseignements raids à ski » reste complète.
+const RS = { action: GOOGLE_FORM_ACTION, entry: ENTRY, options: OPTIONS };
 ---
 
 <BaseLayout
@@ -72,7 +77,7 @@ import { withBase } from "../../lib/url";
   </footer>
 </BaseLayout>
 
-<script is:inline define:vars={{ base: import.meta.env.BASE_URL }}>
+<script is:inline define:vars={{ base: import.meta.env.BASE_URL, RS }}>
   const API = "https://lgrs.vercel.app/api/donnees?inscriptions=";
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -80,7 +85,7 @@ import { withBase } from "../../lib/url";
   const date = (d) => new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z"));
   const etat = (t, erreur) => { const e = $("#ins-etat"); e.textContent = t; e.hidden = !t; e.classList.toggle("ins-etat--erreur", !!erreur); };
   const id = new URLSearchParams(location.search).get("a");
-  let act = null, jeton = null, n = 0;
+  let act = null, jeton = null, n = 0, seq = 0;
 
   function participant(i) {
     const f = document.createElement("fieldset");
@@ -91,7 +96,17 @@ import { withBase } from "../../lib/url";
       <div class="ins-grille"><label>Date de naissance<input type="date" name="naissance" /></label><span></span></div>
       <label>Expérience en ski de randonnée et en montagne<textarea name="niveau" placeholder="Courses récentes, dénivelé habituel, raids déjà faits…"></textarea></label>
       <label>Santé : problème médical, traitement, allergie, appréhension à signaler<textarea name="sante"></textarea></label>
-      <div class="ins-grille"><label>Personne à prévenir en cas d’urgence<input type="text" name="urgenceNom" required /></label><label>Son téléphone<input type="tel" name="urgenceTel" required /></label></div>`;
+      <div class="ins-grille"><label>Personne à prévenir en cas d’urgence<input type="text" name="urgenceNom" required /></label><label>Son téléphone<input type="tel" name="urgenceTel" required /></label></div>
+      <p class="ins-note" style="margin:14px 0 6px">Assurance secours, recherche et rapatriement pour le ski de randonnée</p>
+      ${RS.options.assurance.map((o, k) => `<label class="ins-coche"><input type="radio" name="assurance-${i}" value="${esc(o)}" required /> ${k ? "Je ne suis pas assuré·e, mais j’ai pris note" : "Je suis assuré·e"}</label>`).join("")}
+      <label>Intolérance, allergie ou régime alimentaire (laisser vide si aucun)<input type="text" name="intolerances" /></label>
+      <p class="ins-note" style="margin:14px 0 6px">Location de skis de randonnée</p>
+      <label class="ins-coche"><input type="radio" name="location-${i}" value="Non" checked /> Non</label><label class="ins-coche"><input type="radio" name="location-${i}" value="Oui" /> Oui</label>
+      <div data-taille hidden><p class="ins-note" style="margin:8px 0 6px">Votre taille</p>${RS.options.taille.map((o) => `<label class="ins-coche"><input type="radio" name="taille-${i}" value="${esc(o)}" /> ${esc(o)}</label>`).join("")}</div>
+      <details style="margin-top:14px"><summary class="ins-note">Prêt de matériel des partenaires (dans la limite des stocks)</summary>
+      ${[["arva", "ARVA"], ["camp", "CAMP"], ["pyrenex", "Pyrenex"], ["seatosummit", "Sea to Summit"]].map(([k, n]) => `<p class="ins-note" style="margin:10px 0 4px"><b>${n}</b></p>${RS.options[k].map((o) => `<label class="ins-coche"><input type="checkbox" data-materiel="${k}" value="${esc(o)}" /> ${esc(o.replace(/\s*\(\d+ dispos?\)/, ""))}</label>`).join("")}`).join("")}
+      </details>`;
+    f.querySelectorAll(`[name="location-${i}"]`).forEach((r) => r.addEventListener("change", () => { f.querySelector("[data-taille]").hidden = r.value !== "Oui" || !r.checked; }));
     f.querySelector("[data-oter]")?.addEventListener("click", () => { f.remove(); renumeroter(); });
     return f;
   }
@@ -133,18 +148,45 @@ import { withBase } from "../../lib/url";
     $("#ins-participants").append(participant(0)); renumeroter();
   }
 
-  $("#ins-ajouter").addEventListener("click", () => { $("#ins-participants").append(participant(n)); renumeroter(); });
+  // Copie de chaque participant dans le Google Form de renseignements (même feuille Drive que /renseignements/).
+  async function copierRenseignements(ps) {
+    const [y, m, d] = act.debut.split("-"), E = RS.entry;
+    for (const p of ps) {
+      const data = new URLSearchParams();
+      data.append(`${E.date}_year`, y); data.append(`${E.date}_month`, String(Number(m))); data.append(`${E.date}_day`, String(Number(d)));
+      data.append(E.nom, `${p.prenom} ${p.nom}`); data.append(E.email, p.email || ps[0].email); data.append(E.tel, p.tel || "");
+      data.append(E.urgence, `${p.urgenceNom} ${p.urgenceTel}`);
+      if (p.assurance) data.append(E.assurance, p.assurance);
+      if (p.intolerances) { data.append(E.intolerances, "__other_option__"); data.append(`${E.intolerances}.other_option_response`, p.intolerances); }
+      else data.append(E.intolerances, "Non");
+      data.append(E.location, p.location);
+      if (p.taille) data.append(E.taille, p.taille);
+      for (const o of p.materiel) data.append(E[p.groupes[o]], o);
+      // Google Forms ne renvoie pas d'en-têtes CORS : envoi « no-cors », réponse opaque.
+      await fetch(RS.action, { method: "POST", mode: "no-cors", body: data });
+    }
+  }
+
+  $("#ins-ajouter").addEventListener("click", () => { $("#ins-participants").append(participant(++seq)); renumeroter(); });
   $("#ins-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target, err = $("#ins-erreurs"), b = $("#ins-envoyer");
     if (!f.reportValidity()) return;
-    const participants = [...document.querySelectorAll("#ins-participants fieldset")].map((fs) => Object.fromEntries([...fs.querySelectorAll("input, textarea")].map((x) => [x.name, x.value.trim()])));
+    const participants = [...document.querySelectorAll("#ins-participants fieldset")].map((fs) => {
+      const p = Object.fromEntries([...fs.querySelectorAll("input[type=text], input[type=email], input[type=tel], input[type=date], textarea")].map((x) => [x.name, x.value.trim()]));
+      const coche = (pref) => fs.querySelector(`input[name^="${pref}-"]:checked`)?.value || "";
+      p.assurance = coche("assurance"); p.location = coche("location") || "Non"; p.taille = p.location === "Oui" ? coche("taille") : "";
+      p.materiel = [...fs.querySelectorAll("[data-materiel]:checked")].map((c) => c.value);
+      p.groupes = Object.fromEntries([...fs.querySelectorAll("[data-materiel]:checked")].map((c) => [c.value, c.dataset.materiel]));
+      return p;
+    });
     b.disabled = true; err.hidden = true;
     try {
       const r = await fetch(API + "inscrire", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
-        activite: act.id, jeton, participants, cgv: f.cgv.checked, paiement: f.paiement.value, message: f.message.value, site: f.site.value }) });
+        activite: act.id, jeton, participants: participants.map(({ groupes, ...p }) => p), cgv: f.cgv.checked, paiement: f.paiement.value, message: f.message.value, site: f.site.value }) });
       const j = await r.json();
       if (!r.ok) throw new Error((j.erreurs || [j.erreur || "Envoi impossible."]).join(" "));
+      copierRenseignements(participants).catch(() => {});
       f.hidden = true; $("#ins-recap").hidden = true;
       $("#ins-merci").hidden = false;
       $("#ins-merci").innerHTML = `<h2>Commande enregistrée</h2><p>Votre référence : <b>${esc(j.reference)}</b>.</p>
