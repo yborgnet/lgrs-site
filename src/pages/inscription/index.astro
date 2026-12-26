@@ -122,6 +122,10 @@ import { withBase } from "../../lib/url";
     $("#ins-sous").textContent = `Du ${date(act.debut)} au ${date(act.fin)}${act.lieu ? " · " + act.lieu : ""}`;
     $("#ins-recap").hidden = false;
     $("#ins-recap").innerHTML = `<div><span>Honoraires</span><b>${euros(act.prixParPersonne)} / pers.</b></div><div><span>Acompte</span><b>${act.acomptePct} %</b></div><div><span>Places</span><b>${act.statut === "complete" ? "Complet" : act.restantes ?? "—"}</b></div>`;
+    if (act.trace && act.trace.km) {
+      const fr = (x) => Number(x).toLocaleString("fr-FR");
+      $("#ins-recap").insertAdjacentHTML("beforeend", `<div><span>Itinéraire</span><b>${fr(act.trace.km)} km · ${fr(act.trace.plus)} m D+</b></div>`);
+    }
     if (act.descriptif) $("#ins-recap").insertAdjacentHTML("afterend", `<p class="ins-lead" style="margin:0 0 28px">${esc(act.descriptif)}${act.lien ? ` <a href="${esc(act.lien)}">Voir le programme</a>` : ""}</p>`);
     if (act.statut !== "ouverte") { etat(act.statut === "complete" ? "Cette activité est complète. Écrivez à Yann pour être prévenu si une place se libère." : "Les inscriptions à cette activité sont fermées."); return; }
     etat("");
