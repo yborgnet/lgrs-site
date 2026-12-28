@@ -15,14 +15,24 @@ const nf = new Intl.NumberFormat(locales[lang], { useGrouping: "always" });
 const km = (n: number) => new Intl.NumberFormat(locales[lang], { maximumFractionDigits: 0 }).format(n);
 const canonical = `https://lesgrandsraidsaski.com${routeFor(lang, "/topos/")}`;
 const seo = {
-  fr: { title: "Topos : grandes traversées à ski et voies ouvertes | Les Grands Raids à Ski", description: "Topos de grandes traversées à ski de randonnée et de voies ouvertes par Yann Borgnet : cartes, traces GPX, étapes, dénivelés, refuges et contacts. Informations factuelles pour préparer un raid à ski." },
-  en: { title: "Topos: long ski traverses and new routes | Les Grands Raids à Ski", description: "Topos of long ski touring traverses and routes first climbed by Yann Borgnet: maps, GPX tracks, stages, ascent, huts and contacts. Factual information to prepare a hut-to-hut ski trip." },
-  it: { title: "Topo: grandi traversate con gli sci e vie aperte | Les Grands Raids à Ski", description: "Topo di grandi traversate scialpinistiche e di vie aperte da Yann Borgnet: mappe, tracce GPX, tappe, dislivelli, rifugi e contatti. Informazioni per preparare un raid con gli sci." },
+  fr: { title: "Topos : grandes traversées à ski | Les Grands Raids à Ski", description: "Topos de grandes traversées à ski de randonnée par Yann Borgnet : cartes, traces GPX, étapes, dénivelés, refuges et contacts. Informations factuelles pour préparer un raid à ski." },
+  en: { title: "Topos: long ski traverses | Les Grands Raids à Ski", description: "Topos of long ski touring traverses by Yann Borgnet: maps, GPX tracks, stages, ascent, huts and contacts. Factual information to prepare a hut-to-hut ski trip." },
+  it: { title: "Topo: grandi traversate con gli sci | Les Grands Raids à Ski", description: "Topo di grandi traversate scialpinistiche di Yann Borgnet: mappe, tracce GPX, tappe, dislivelli, rifugi e contatti. Informazioni per preparare un raid con gli sci." },
 }[lang];
 const [t1, t2] = u.indexTitle.split(", ");
-const disciplines = ["ski", "alpinisme", "terrain-aventure", "grande-voie"] as const;
-const origins = ["ouverture", "redecouverte"] as const;
-const count = (key: "discipline" | "origin", v: string) => topos.filter((t) => t[key] === v).length;
+/** Les voies ouvertes sont publiées sur Les Grandes Parois (pages en français). */
+const parois = "https://lesgrandesparois.com/";
+const voies = [
+  { nom: "Ultimo Valzer", slug: "ultimo-valzer", lieu: "Crozzon di Brenta", an: 2020 },
+  { nom: "Oltre l’invisibile", slug: "oltre-l-invisibile", lieu: "Sass Maor", an: 2023 },
+  { nom: "Last chance tourism", slug: "last-chance-tourism", lieu: "Pointe de la Noire", an: 2024 },
+  { nom: "Sogno d’eternità", slug: "sogno-d-eternita", lieu: "Sass Maor", an: 2024 },
+];
+const v = {
+  fr: { eyebrow: "Escalade", titre: "Les topos des voies sont sur Les Grandes Parois.", texte: "Récits, topos et photos des voies que j’ai ouvertes, sur mon site d’escalade.", lien: "Voir toutes les voies ouvertes" },
+  en: { eyebrow: "Climbing", titre: "Route topos are on Les Grandes Parois.", texte: "Stories, topos and photos of the routes I opened, on my climbing website (in French).", lien: "See all the routes" },
+  it: { eyebrow: "Arrampicata", titre: "I topo delle vie sono su Les Grandes Parois.", texte: "Racconti, topo e foto delle vie che ho aperto, sul mio sito di arrampicata (in francese).", lien: "Vedi tutte le vie aperte" },
+}[lang];
 ---
 
 <BaseLayout title={seo.title} description={seo.description} canonical={canonical} ogImage={topos.find((t) => t.photoHero)?.photoHero?.src}>
@@ -37,85 +47,56 @@ const count = (key: "discipline" | "origin", v: string) => topos.filter((t) => t
     </section>
     <section class="ed-section ed-section--white">
       <div class="site-shell">
-        <div class="topo-filters" role="group" aria-label={u.filterLabel}>
-          <div class="topo-filters__row" data-filter-group="discipline">
-            <button type="button" class="topo-chip" aria-pressed="true" data-value="">{u.filterAll}</button>
-            {disciplines.map((d) => (
-              <button type="button" class="topo-chip" aria-pressed="false" data-value={d}>{u.disciplines[d]} <span class="topo-chip__n">{count("discipline", d)}</span></button>
-            ))}
-          </div>
-          <div class="topo-filters__row" data-filter-group="origin">
-            <button type="button" class="topo-chip" aria-pressed="true" data-value="">{u.filterAllOrigins}</button>
-            {origins.map((o) => (
-              <button type="button" class="topo-chip" aria-pressed="false" data-value={o}>{u.origins[o]} <span class="topo-chip__n">{count("origin", o)}</span></button>
-            ))}
-          </div>
-        </div>
-        <ul class="topo-cards" data-topo-cards>
+        <ul class="topo-cards">
           {topos.map((t) => (
-            <li class="topo-card" data-discipline={t.discipline} data-origin={t.origin}>
+            <li class="topo-card">
               <a href={localizedHref(lang, `/topos/${t.slug}/`)}>
-                {t.photoHero ? (
-                  <div class="topo-card__media">
-                    <img src={withBase(t.photoHero.src)} alt={t.photoHero.alt[lang]} width={t.photoHero.width} height={t.photoHero.height} loading="lazy" decoding="async" />
-                    <span class="topo-badge">{u.disciplines[t.discipline]}</span>
-                  </div>
-                ) : (
-                  <div class="topo-card__media topo-card__media--plain">
-                    <span>{t.summit.name}</span>
-                    <span class="topo-badge">{u.disciplines[t.discipline]}</span>
-                  </div>
-                )}
+                <div class="topo-card__media">
+                  <img src={withBase(t.photoHero.src)} alt={t.photoHero.alt[lang]} width={t.photoHero.width} height={t.photoHero.height} loading="lazy" decoding="async" />
+                  <span class="topo-badge">{u.disciplines[t.discipline]}</span>
+                </div>
                 <h2>{t.name[lang]}</h2>
                 <p class="topo-card__sub">{t.subtitle[lang]}</p>
                 <ul class="topo-card__data topo-mono">
                   <li>{t.massif[lang]} · {t.country[lang]}</li>
-                  {t.type === "voie" ? (
-                    <>
-                      <li>{nf.format(t.lengthM)} {u.lengthUnit}</li>
-                      <li>{t.maxGrade}</li>
-                      <li>{t.summit.name} {nf.format(t.summit.ele)} m</li>
-                      <li>{u.opened} {t.openedYear}</li>
-                    </>
-                  ) : (
-                    <>
-                      <li>{t.stats.days} {u.days}</li>
-                      <li>{km(t.stats.distanceKm)} km</li>
-                      <li>D+ {nf.format(t.stats.ascentM)} m</li>
-                      <li>{t.stats.highPoint.name} {nf.format(t.stats.highPoint.ele)} m</li>
-                    </>
-                  )}
+                  <li>{t.stats.days} {u.days}</li>
+                  <li>{km(t.stats.distanceKm)} km</li>
+                  <li>D+ {nf.format(t.stats.ascentM)} m</li>
+                  <li>{t.stats.highPoint.name} {nf.format(t.stats.highPoint.ele)} m</li>
                 </ul>
               </a>
             </li>
           ))}
         </ul>
-        <p class="topo-filters__empty" data-topo-empty hidden>{u.filterEmpty}</p>
+      </div>
+    </section>
+    <section class="ed-section ed-section--paper topos-parois">
+      <div class="site-shell">
+        <div>
+          <p class="ed-eyebrow">{v.eyebrow}</p>
+          <h2>{v.titre}</h2>
+          <p>{v.texte}</p>
+          <p><a class="topos-parois__tout" href={`${parois}#voies-ouvertes`}>{v.lien} →</a></p>
+        </div>
+        <ul>
+          {voies.map((x) => (
+            <li><a href={`${parois}voies-ouvertes/${x.slug}/`}><b>{x.nom}</b><span>{x.lieu}, {x.an}</span></a></li>
+          ))}
+        </ul>
       </div>
     </section>
   </main>
   <TopoFooter />
 </BaseLayout>
 
-<script>
-  // Filtres de l'index : discipline ET origine (sans JS, tous les topos restent affichés).
-  const state: Record<string, string> = { discipline: "", origin: "" };
-  const cards = [...document.querySelectorAll<HTMLElement>("[data-topo-cards] > li")];
-  const empty = document.querySelector<HTMLElement>("[data-topo-empty]");
-  document.querySelectorAll<HTMLElement>("[data-filter-group]").forEach((group) => {
-    const key = group.dataset.filterGroup!;
-    group.querySelectorAll<HTMLButtonElement>("button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state[key] = btn.dataset.value ?? "";
-        group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        let shown = 0;
-        cards.forEach((c) => {
-          const ok = Object.entries(state).every(([k, v]) => !v || c.dataset[k] === v);
-          c.hidden = !ok;
-          if (ok) shown++;
-        });
-        if (empty) empty.hidden = shown > 0;
-      });
-    });
-  });
-</script>
+<style>
+  .topos-parois .site-shell { display: grid; gap: 32px; }
+  .topos-parois h2 { margin: 12px 0 16px; font: 400 clamp(28px, 3vw, 40px)/1.12 Newsreader, serif; }
+  .topos-parois ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid currentColor; }
+  .topos-parois li { border-bottom: 1px solid rgb(0 0 0 / 0.16); }
+  .topos-parois li a { display: flex; flex-wrap: wrap; gap: 4px 20px; justify-content: space-between; align-items: baseline; padding: 18px 0; color: inherit; text-decoration: none; }
+  .topos-parois li b { font: italic 400 26px/1.1 Newsreader, serif; }
+  .topos-parois li a:hover b, .topos-parois li a:focus-visible b { text-decoration: underline; text-underline-offset: 5px; }
+  .topos-parois__tout { font-weight: 600; color: inherit; }
+  @media (min-width: 900px) { .topos-parois .site-shell { grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; } }
+</style>

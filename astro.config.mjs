@@ -15,6 +15,19 @@ const base = process.env.BASE_PATH || '/lgrs-site/';
 // (base devient alors "/").
 const prefixBase = (path) => `${base}${path.replace(/^\//, '')}`.replace(/\/{2,}/g, '/');
 
+// Voies ouvertes parties sur lesgrandesparois.com (déc. 2026) : les anciennes
+// adresses, dans les trois langues, renvoient vers la page de la voie.
+const voies = {
+  'oltre-l-invisibile-sass-maor': 'oltre-l-invisibile',
+  'sogno-d-eternita-sass-maor': 'sogno-d-eternita',
+  'last-chance-tourism-pointe-de-la-noire': 'last-chance-tourism',
+};
+const redirectionsVoies = Object.fromEntries(
+  Object.entries(voies).flatMap(([ancien, nouveau]) =>
+    ['', '/en', '/it'].map((l) => [`${l}/topos/${ancien}/`, `https://lesgrandesparois.com/voies-ouvertes/${nouveau}/`]),
+  ),
+);
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://lesgrandsraidsaski.com',
@@ -37,7 +50,7 @@ export default defineConfig({
       },
     }),
   ],
-  // Les 3 seules redirections validées (voir
+  // Les 3 seules redirections internes validées (voir
   // docs/migration-seo/legacy-url-inventory.csv, categorie
   // "redirection_301_confirmee"). Toute autre ancienne URL WordPress non
   // reconstruite doit rester en 404 — jamais un catch-all vers l'accueil.
@@ -45,5 +58,6 @@ export default defineConfig({
     '/accueil/': prefixBase('/'),
     '/montenegro-2026/': prefixBase('/traversee-prokletije-ski-montenegro/'),
     '/grece-2026/': prefixBase('/raid-ski-grece-tzoumerka-pinde/'),
+    ...redirectionsVoies,
   },
 });
