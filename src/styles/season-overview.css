@@ -67,13 +67,13 @@
   overflow: visible;
 }
 .season__land path {
-  fill: #1f1e1c;
-  stroke: #34322e;
+  fill: #403e3a;
+  stroke: #68645d;
   stroke-width: .7;
   transition: fill .25s ease;
 }
 .season__land path.is-trip {
-  fill: rgba(139, 61, 255, .42);
+  fill: rgba(139, 61, 255, .55);
   stroke: var(--violet-nuit);
   stroke-width: 1;
 }
@@ -83,7 +83,7 @@
 
 .season__arcs path {
   fill: none;
-  stroke: rgba(255, 255, 255, .28);
+  stroke: rgba(255, 255, 255, .45);
   stroke-width: 1.2;
   stroke-dasharray: 3 5;
   transition: stroke .25s ease;
@@ -383,12 +383,12 @@
 
 /* Voyages privatisés : repère et barre en creux, sans lien. */
 .season__land path.is-private {
-  fill: rgba(255, 255, 255, .07);
-  stroke: rgba(255, 255, 255, .45);
+  fill: rgba(255, 255, 255, .32);
+  stroke: rgba(255, 255, 255, .6);
   stroke-dasharray: 3 3;
 }
 .season__land path.is-private.is-active {
-  fill: rgba(255, 255, 255, .18);
+  fill: rgba(255, 255, 255, .45);
 }
 .season__pin.is-private {
   cursor: default;
@@ -512,12 +512,12 @@
 
 /* Projets (2028) : pays et barres en pointillés violets, période floue. */
 .season__land path.is-project {
-  fill: rgba(139, 61, 255, .16);
+  fill: rgba(139, 61, 255, .34);
   stroke: var(--violet-nuit);
   stroke-dasharray: 4 3;
 }
 .season__land path.is-project.is-active {
-  fill: rgba(139, 61, 255, .45);
+  fill: rgba(139, 61, 255, .6);
 }
 .season__pin.is-project {
   cursor: default;
