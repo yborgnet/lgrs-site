@@ -17,8 +17,11 @@ import { voyagesPrives } from "../../data/voyages/prives";
 import { getLang, localizedHref, useTranslations } from "../../i18n/utils";
 import "../../styles/season-overview.css";
 
-type Props = { voyages: VoyageSummary[]; anchorId?: string; cta?: boolean; compact?: boolean };
-const { voyages, anchorId, cta = false, compact = false } = Astro.props;
+type Props = { voyages: VoyageSummary[]; anchorId?: string; cta?: boolean; compact?: boolean; hideTimeline?: boolean };
+const { voyages, anchorId, cta = false, compact = false, hideTimeline = false } = Astro.props;
+// hideTimeline : sur /prochains-voyages/, la frise 2027 ferait doublon avec le
+// tableau CalendarTarifs placé juste dessous. Les projets 2028, absents du
+// tableau, gardent la leur.
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 
@@ -289,7 +292,7 @@ const arc = ([x, y]: [number, number]) => {
           </svg>
         </figure>
 
-        <ol class="season__timeline" style={`--m1:${p.monthStarts[1]}%;--m2:${p.monthStarts[2]}%;--m3:${p.monthStarts[3]}%;--m4:${p.monthStarts[4]}%`}>
+        {!(hideTimeline && p.id === "2027") && <ol class="season__timeline" style={`--m1:${p.monthStarts[1]}%;--m2:${p.monthStarts[2]}%;--m3:${p.monthStarts[3]}%;--m4:${p.monthStarts[4]}%`}>
           <li class="season__months" aria-hidden="true">
             <span></span>
             <span class="season__track">
@@ -313,7 +316,7 @@ const arc = ([x, y]: [number, number]) => {
               </a>
             </li>
           ))}
-        </ol>
+        </ol>}
         <div class="season__notes">{p.notes.map((n) => <p class="season__note">{n}</p>)}</div>
         </div>
       </div>
