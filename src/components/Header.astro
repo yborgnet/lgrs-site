@@ -20,12 +20,12 @@ const nav = [
 
 <header class:list={["site-header", { "site-header--solid": solid }]}>
   <div class="site-shell site-header__inner">
+    <ModeGrimpeSki mode="ski" titre={t("mode.titre")} />
+
     <a class="site-brand" href={localizedHref(lang, "/")}>
       <span>LES GRANDS RAIDS</span>
       <small>À SKI</small>
     </a>
-
-    <ModeGrimpeSki mode="ski" ski={t("mode.ski")} grimpe={t("mode.grimpe")} titre={t("mode.titre")} />
 
     <nav class="site-nav" aria-label={t("nav.label")}>
       {nav.map((item) => <a href={localizedHref(lang, item.path)}>{item.label}</a>)}
@@ -49,13 +49,12 @@ const nav = [
 
 <style>
   /* Bloc-titre : mêmes réglages que .entete .logo dans lesgrandesparois (site.css). À modifier dans les deux. */
-  .site-header .site-brand { font-size: clamp(14px, 4.55vw, 20px); font-weight: 700; line-height: 1; letter-spacing: .045em; white-space: nowrap; }
-  .site-header .site-brand small { margin-top: 5px; font-size: 12px; line-height: 1; letter-spacing: .2em; color: #ab87f2; opacity: 1; }
+  .site-header .site-brand { font-size: clamp(15px, 5vw, 21px); font-weight: 700; line-height: 1; letter-spacing: .045em; white-space: nowrap; margin-right: auto; }
+  .site-header .site-brand small { margin-top: 6px; font-size: 12px; line-height: 1; letter-spacing: .2em; color: #ab87f2; opacity: 1; }
   .site-nav { white-space: nowrap; }
   /* Haut des photos assombri : « À ski » en violet et le menu restent lisibles. */
   .site-header:not(.site-header--solid)::before { content: ''; position: absolute; inset: 0 0 auto; height: 170px; background: linear-gradient(to bottom, rgba(0,0,0,.66), rgba(0,0,0,.5) 42%, transparent); pointer-events: none; }
   .site-header__inner { position: relative; }
-  @media (max-width: 374px) { .site-header .site-brand { font-size: 4.3vw; } }
   @media (min-width: 900px) { .site-header .site-brand { font-size: 18px; } .site-header .site-brand small { font-size: 13px; } }
   @media (min-width: 1200px) { .site-header .site-brand { font-size: 22px; } }
   @media (min-width: 821px) and (max-width: 1199px) {
