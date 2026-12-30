@@ -1,6 +1,7 @@
 ---
 import { getLang, useTranslations, localizedHref } from "../i18n/utils";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
+import ModeGrimpeSki from "./ModeGrimpeSki.astro";
 type Props = {
   solid?: boolean;
 };
@@ -24,6 +25,8 @@ const nav = [
       <small>À SKI</small>
     </a>
 
+    <ModeGrimpeSki mode="ski" ski={t("mode.ski")} grimpe={t("mode.grimpe")} titre={t("mode.titre")} />
+
     <nav class="site-nav" aria-label={t("nav.label")}>
       {nav.map((item) => <a href={localizedHref(lang, item.path)}>{item.label}</a>)}
       <LanguageSwitcher />
@@ -43,3 +46,18 @@ const nav = [
 
   </div>
 </header>
+
+<style>
+  /* Place du bouton ski / grimpe : le nom du site tient toujours sur une ligne. */
+  .site-brand span, .site-brand small { white-space: nowrap; }
+  .site-nav { white-space: nowrap; }
+  @media (max-width: 480px) {
+    .site-brand { font-size: clamp(16px, 4.9vw, 21px); }
+    .site-brand small { font-size: 12px; }
+  }
+  @media (min-width: 821px) and (max-width: 1199px) {
+    .site-brand { font-size: 17px; }
+    .site-nav { gap: 16px; font-size: 12px; letter-spacing: .05em; }
+    .site-nav :global(.lang-switch) { padding-left: 14px; gap: 8px; }
+  }
+</style>

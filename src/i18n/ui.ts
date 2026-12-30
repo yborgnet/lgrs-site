@@ -74,6 +74,9 @@ export const ui = {
     "nav.topos": "Topos",
     "nav.contact": "Contact",
     "nav.openMenu": "Ouvrir le menu",
+    "mode.ski": "Ski",
+    "mode.grimpe": "Grimpe",
+    "mode.titre": "Passer en mode grimpe : Les Grandes Parois",
     "lang.label": "Langue",
     "site.title": "Les Grands Raids à Ski",
     "site.description":
@@ -137,6 +140,9 @@ export const ui = {
     "nav.topos": "Topos",
     "nav.contact": "Contact",
     "nav.openMenu": "Open menu",
+    "mode.ski": "Ski",
+    "mode.grimpe": "Climb",
+    "mode.titre": "Switch to climbing: Les Grandes Parois",
     "lang.label": "Language",
     "site.title": "Les Grands Raids à Ski",
     "site.description":
@@ -200,6 +206,9 @@ export const ui = {
     "nav.topos": "Topo",
     "nav.contact": "Contatti",
     "nav.openMenu": "Apri il menu",
+    "mode.ski": "Sci",
+    "mode.grimpe": "Roccia",
+    "mode.titre": "Passa alla modalità arrampicata: Les Grandes Parois",
     "lang.label": "Lingua",
     "site.title": "Les Grands Raids à Ski",
     "site.description":
