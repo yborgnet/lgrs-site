@@ -73,12 +73,12 @@
   transition: fill .25s ease;
 }
 .season__land path.is-trip {
-  fill: rgba(139, 61, 255, .55);
+  fill: rgba(122, 79, 208, .55);
   stroke: var(--violet-nuit);
   stroke-width: 1;
 }
 .season__land path.is-trip.is-active {
-  fill: rgba(164, 109, 255, .8);
+  fill: rgba(171, 135, 242, .8);
 }
 
 .season__arcs path {
@@ -125,7 +125,7 @@
   cursor: pointer;
 }
 .season__pin-halo {
-  fill: rgba(139, 61, 255, .22);
+  fill: rgba(122, 79, 208, .22);
   transition: r .25s ease, fill .25s ease;
 }
 .season__pin-dot {
@@ -168,7 +168,7 @@
 .season__pin.is-active .season__pin-halo,
 .season__pin:focus-visible .season__pin-halo {
   r: 30;
-  fill: rgba(164, 109, 255, .4);
+  fill: rgba(171, 135, 242, .4);
 }
 .season__pin.is-skimed:hover .season__pin-halo,
 .season__pin.is-skimed.is-active .season__pin-halo {
@@ -296,18 +296,18 @@
   min-width: 10px;
   border-radius: 999px;
   background: var(--violet);
-  box-shadow: 0 0 0 0 rgba(164, 109, 255, 0);
+  box-shadow: 0 0 0 0 rgba(171, 135, 242, 0);
   transition: box-shadow .25s ease, background .25s ease;
 }
 .season__row.is-skimed .season__bar {
   background: var(--rose);
 }
 .season__row.is-full .season__bar {
-  background: repeating-linear-gradient(135deg, rgba(164, 109, 255, .55) 0 6px, rgba(164, 109, 255, .25) 6px 12px);
+  background: repeating-linear-gradient(135deg, rgba(171, 135, 242, .55) 0 6px, rgba(171, 135, 242, .25) 6px 12px);
 }
 .season__row:hover .season__bar,
 .season__row.is-active .season__bar {
-  box-shadow: 0 0 0 4px rgba(164, 109, 255, .3);
+  box-shadow: 0 0 0 4px rgba(171, 135, 242, .3);
 }
 .season__go {
   opacity: .4;
@@ -512,12 +512,12 @@
 
 /* Projets (2028) : pays et barres en pointillés violets, période floue. */
 .season__land path.is-project {
-  fill: rgba(139, 61, 255, .34);
+  fill: rgba(122, 79, 208, .34);
   stroke: var(--violet-nuit);
   stroke-dasharray: 4 3;
 }
 .season__land path.is-project.is-active {
-  fill: rgba(139, 61, 255, .6);
+  fill: rgba(122, 79, 208, .6);
 }
 .season__pin.is-project {
   cursor: default;
@@ -539,7 +539,7 @@
   border: 2px dashed var(--violet-nuit);
 }
 .season__row.is-project .season__bar {
-  background: linear-gradient(90deg, rgba(139, 61, 255, 0), rgba(139, 61, 255, .9) 30%, rgba(139, 61, 255, .9) 70%, rgba(139, 61, 255, 0));
+  background: linear-gradient(90deg, rgba(122, 79, 208, 0), rgba(122, 79, 208, .9) 30%, rgba(122, 79, 208, .9) 70%, rgba(122, 79, 208, 0));
 }
 .season__row.is-project.is-skimed .season__bar {
   background: linear-gradient(90deg, rgba(255, 143, 208, 0), rgba(255, 143, 208, .9) 30%, rgba(255, 143, 208, .9) 70%, rgba(255, 143, 208, 0));

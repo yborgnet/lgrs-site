@@ -22,7 +22,7 @@ const kinds = [...new Set(points.map((p) => p.kind))];
 <script>
   // Carte Leaflet sur fond Swisstopo (carte nationale hiver), chargée à l'approche du viewport.
   type P = { id: string; kind: string; name: string; lat: number; lon: number; ele?: number };
-  const DAY_COLORS = ["#8b3dff", "#0b0b0a"];
+  const DAY_COLORS = ["#7a4fd0", "#0b0b0a"];
 
   async function init(el: HTMLElement) {
     const canvas = el.querySelector<HTMLElement>("[data-topo-map-canvas]")!;
