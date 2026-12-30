@@ -48,15 +48,14 @@ const nav = [
 </header>
 
 <style>
-  /* Place du bouton ski / grimpe : le nom du site tient toujours sur une ligne. */
-  .site-brand span, .site-brand small { white-space: nowrap; }
+  /* Bloc-titre : mêmes réglages que .entete .logo dans lesgrandesparois (site.css). À modifier dans les deux. */
+  .site-header .site-brand { font-size: clamp(14px, 4.55vw, 20px); font-weight: 700; line-height: 1; letter-spacing: .045em; white-space: nowrap; }
+  .site-header .site-brand small { margin-top: 5px; font-size: 12px; line-height: 1; letter-spacing: .2em; opacity: .9; }
   .site-nav { white-space: nowrap; }
-  @media (max-width: 480px) {
-    .site-brand { font-size: clamp(16px, 4.9vw, 21px); }
-    .site-brand small { font-size: 12px; }
-  }
+  @media (max-width: 374px) { .site-header .site-brand { font-size: 4.3vw; } }
+  @media (min-width: 900px) { .site-header .site-brand { font-size: 18px; } .site-header .site-brand small { font-size: 13px; } }
+  @media (min-width: 1200px) { .site-header .site-brand { font-size: 22px; } }
   @media (min-width: 821px) and (max-width: 1199px) {
-    .site-brand { font-size: 17px; }
     .site-nav { gap: 16px; font-size: 12px; letter-spacing: .05em; }
     .site-nav :global(.lang-switch) { padding-left: 14px; gap: 8px; }
   }
