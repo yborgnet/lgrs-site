@@ -28,7 +28,7 @@ import Header from "../components/Header.astro";
         </h1>
 
         <p class="hero__tagline">
-          Explorer · improviser · rencontrer · skier
+          Pour celles et ceux qui veulent vivre l’aventure à ski de rando
         </p>
       </div>
     </section>
