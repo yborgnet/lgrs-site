@@ -7,6 +7,7 @@ import ContactStrip from "../components/shared/ContactStrip.astro";
 import BaseLayout from "./BaseLayout.astro";
 import Header from "../components/Header.astro";
 import VoyageMasthead from "../components/voyage/VoyageMasthead.astro";
+import VoyageResume from "../components/voyage/VoyageResume.astro";
 import VoyageLocator from "../components/voyage/VoyageLocator.astro";
 import "../styles/info-grid.css";
 import "../styles/voyage.css";
@@ -35,6 +36,7 @@ const canonical = `https://lesgrandsraidsaski.com${lang === "fr" ? "" : `/${lang
 
   <main class="voyage-single">
     <VoyageMasthead eyebrow={voyage.masthead.eyebrow} title={voyage.masthead.title} meta={voyage.masthead.meta} />
+    {resume && <VoyageResume voyage={resume} />}
     <VoyageLocator slug={voyage.slug} />
 
     <slot />

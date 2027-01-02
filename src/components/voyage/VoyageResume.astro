@@ -1,0 +1,54 @@
+---
+/**
+ * L'essentiel d'un voyage en tête de fiche : dates, durée, prix, places, et le
+ * geste qui correspond à son statut. Tout vient de data/voyages/index.ts.
+ */
+import type { VoyageSummary } from "../../data/voyages/index";
+import { getLang, useTranslations } from "../../i18n/utils";
+import { localizeData } from "../../i18n/data";
+import { actionVoyage } from "../../lib/voyageAction";
+
+type Props = { voyage: VoyageSummary };
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const voyage = localizeData(Astro.props.voyage, lang);
+
+const UI = {
+  fr: { dates: "Dates", duree: "Durée", prix: "Prix par personne", places: "Places", avec: "avec vol", hors: "hors vol", de: "de", a: "à", selon: "selon la destination", infos: "Niveau et informations" },
+  en: { dates: "Dates", duree: "Length", prix: "Price per person", places: "Places", avec: "with flights", hors: "without flights", de: "from", a: "to", selon: "depending on the destination", infos: "Level and information" },
+  it: { dates: "Date", duree: "Durata", prix: "Prezzo a persona", places: "Posti", avec: "con volo", hors: "senza volo", de: "da", a: "a", selon: "secondo la destinazione", infos: "Livello e informazioni" },
+}[lang];
+
+const locale = { fr: "fr-FR", en: "en-GB", it: "it-IT" }[lang];
+const fmt = new Intl.NumberFormat(locale, { useGrouping: "always" });
+const eur = (n: number) => (lang === "en" ? `€${fmt.format(n)}` : `${fmt.format(n)} €`);
+const jour = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dates = voyage.start && voyage.end ? jour.formatRange(new Date(voyage.start), new Date(voyage.end)) : voyage.dateLabel;
+
+const prix =
+  voyage.priceWithFlight != null
+    ? [`${eur(voyage.priceWithFlight)} ${UI.avec}`, voyage.priceWithoutFlight != null ? `${eur(voyage.priceWithoutFlight)} ${UI.hors}` : ""]
+    : voyage.priceMin != null
+      ? [`${UI.de} ${eur(voyage.priceMin)} ${UI.a} ${eur(voyage.priceMax!)}`, UI.selon]
+      : [];
+
+const n = voyage.availability?.places;
+const places = n == null ? "" : n <= 0 ? t("availability.full") : n === 1 ? t("availability.last") : t("availability.places").replace("{places}", String(n));
+const nom = `${[voyage.country ?? "Ski Med", voyage.massif].filter(Boolean).join(", ")} (${voyage.year})`;
+const action = actionVoyage(n != null && n <= 0 ? "complet" : "ouvert", nom, lang);
+---
+
+<section class="voyage-resume">
+  <div class="site-shell voyage-masthead__inner">
+    <dl class="voyage-resume__faits">
+      <div><dt>{UI.dates}</dt><dd>{dates}</dd></div>
+      {voyage.duration && <div><dt>{UI.duree}</dt><dd>{voyage.duration}</dd></div>}
+      {prix.length > 0 && <div><dt>{UI.prix}</dt><dd>{prix[0]}{prix[1] && <span>{prix[1]}</span>}</dd></div>}
+      {places && <div><dt>{UI.places}</dt><dd>{places}</dd></div>}
+    </dl>
+    <p class="voyage-resume__liens">
+      <a class="voyage-tech-cta__button" href={action.href} target="_blank" rel="noopener">{action.label}</a>
+      <a class="voyage-resume__lien" href="#informations">{UI.infos} ↓</a>
+    </p>
+  </div>
+</section>

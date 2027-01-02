@@ -1123,3 +1123,15 @@
 .carnet-flow__more .carnet-story__arrow.is-open {
   transform: rotate(180deg);
 }
+
+/* Passerelle du récit vers un voyage au programme (closing.voyage) */
+.carnet-closing p.carnet-closing__voyage { margin-bottom: 32px; }
+.carnet-closing__voyage a {
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--ink);
+  text-decoration: none;
+}
+.carnet-closing__voyage a:hover { color: var(--violet); }

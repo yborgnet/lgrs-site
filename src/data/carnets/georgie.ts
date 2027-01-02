@@ -396,6 +396,7 @@ export const georgie: Carnet = {
   closing: {
     ctaLabel: "Voir d'autres carnets",
     ctaHref: "/carnets-de-voyage-ski/",
+    voyage: { texte: "Repartir en Géorgie, dans le Petit Caucase", href: "/ski-randonnee-georgie-petit-caucase-2027/" },
   },
 };
 

@@ -15,6 +15,7 @@ import type { VoyageSummary } from "../../data/voyages/index";
 import { countries, points, MAP_W, MAP_H } from "../../data/voyages/seasonMap";
 import { voyagesPrives } from "../../data/voyages/prives";
 import { getLang, localizedHref, useTranslations } from "../../i18n/utils";
+import { actionVoyage } from "../../lib/voyageAction";
 import "../../styles/season-overview.css";
 
 type Props = { voyages: VoyageSummary[]; anchorId?: string; cta?: boolean; compact?: boolean; hideTimeline?: boolean };
@@ -185,6 +186,7 @@ const nextItems = NEXT.map((p, i) => ({
   offmap: !!p.offmap,
   href: undefined as string | undefined,
   status: UI.next.status,
+  interet: actionVoyage("projet", `${L(p.name)}, ${L(p.sub)} (2028)`, lang),
 }));
 
 const span = (y: number) => {
@@ -203,7 +205,7 @@ const COUNTRY_2028: Record<string, string> = { montenegro: "projet-2028-prokleti
 const panels = [
   {
     id: "2027", title: UI.title, intro: UI.intro, mapLabel: UI.mapLabel,
-    items: items.map((v) => ({ ...v, project: false, offmap: false })),
+    items: items.map((v) => ({ ...v, project: false, offmap: false, interet: undefined as { label: string; href: string } | undefined })),
     countries: COUNTRY_2027, privateCountries: ["autriche", "norvege"], arcs: true, skiMedSlug: SKIMED,
     notes: [`Ski Med · ${UI.skiMedNote}`, UI.privateNote], ...span(2027),
   },
@@ -278,15 +280,17 @@ const arc = ([x, y]: [number, number]) => {
               const ly = v.point.label === "above" ? y - 30 : v.point.label === "below" ? y + 36 : y + 4;
               const anchor = v.offmap ? "start" : v.point.label === "left" ? "end" : v.point.label === "right" ? "start" : "middle";
               const tx = v.offmap ? x - 24 : lx;
+              // Sans fiche, le repère n'est pas un lien : il éclaire seulement la ligne du voyage.
+              const Pin = v.href ? "a" : "g";
               return (
-                <a href={v.href} class:list={["season__pin", { "is-skimed": v.skiMed, "is-full": v.full, "is-private": v.priv, "is-project": v.project }]} data-voyage={v.slug} aria-label={`${v.name}, ${v.dateLabel}${v.status ? `, ${v.status}` : ""}`} tabindex={v.href ? undefined : 0}>
+                <Pin href={v.href} role={v.href ? undefined : "img"} class:list={["season__pin", { "is-skimed": v.skiMed, "is-full": v.full, "is-private": v.priv, "is-project": v.project }]} data-voyage={v.slug} aria-label={`${v.name}, ${v.dateLabel}${v.status ? `, ${v.status}` : ""}`} tabindex={v.href ? undefined : 0}>
                   {v.offmap && <path class="season__offmap" d={`M${x - 40},${y} L${x - 16},${y - 12} L${x - 16},${y + 12} Z`} />}
                   <circle class="season__pin-halo" cx={x} cy={y} r="22" />
                   <circle class="season__pin-dot" cx={x} cy={y} r={v.priv ? 8 : 13} />
                   <text class="season__pin-n" x={x} y={y + 4.5} text-anchor="middle">{v.n}</text>
                   <text class="season__pin-name" x={tx} y={ly} text-anchor={anchor}>{v.name}</text>
                   <text class="season__pin-date" x={tx} y={ly + 17} text-anchor={anchor}>{v.skiMed && !v.project ? UI.skiMed : v.project ? v.dateLabel : v.dateLabel}</text>
-                </a>
+                </Pin>
               );
             })}
           </svg>
@@ -299,23 +303,28 @@ const arc = ([x, y]: [number, number]) => {
               {UI.months.map((m, k) => <span class="season__month" style={`left:${p.monthStarts[k]}%`}><span class="season__month-long">{m}</span><span class="season__month-short">{MONTHS_SHORT[lang][k]}</span></span>)}
             </span>
           </li>
-          {p.items.map((v) => (
+          {p.items.map((v) => {
+            const href = v.href ?? v.interet?.href;
+            const Row = href ? "a" : "div";
+            return (
             <li>
-              <a class:list={["season__row", { "is-skimed": v.skiMed, "is-full": v.full, "is-private": v.priv, "is-project": v.project }]} href={v.href} data-voyage={v.slug} tabindex={v.href ? undefined : 0}>
+              <Row class:list={["season__row", { "is-skimed": v.skiMed, "is-full": v.full, "is-private": v.priv, "is-project": v.project }]} href={href} target={v.interet ? "_blank" : undefined} rel={v.interet ? "noopener" : undefined} data-voyage={v.slug} tabindex={href ? undefined : 0}>
                 <span class="season__label">
                   <span class="season__n">{v.n}</span>
                   <span class="season__name">{v.name}</span>
                   {v.sub && <span class="season__sub">{v.sub}</span>}
                   <span class="season__dates">{v.project ? v.dateLabel : `${v.dateLabel} ${p.id}`}</span>
                   {v.status && <span class="season__status"><span class="season__status-long">{v.status}</span><span class="season__status-short">{SHORT_STATUS[v.status] ?? v.status}</span></span>}
+                  {v.interet && <span class="season__interet">{v.interet.label} →</span>}
                 </span>
                 <span class="season__track">
                   <span class="season__bar" style={`left:${p.pct(v.start!)}%;width:${p.pct(v.end!, true) - p.pct(v.start!)}%`}></span>
                 </span>
                 <span class="season__go" aria-hidden="true">{v.href ? "→" : ""}</span>
-              </a>
+              </Row>
             </li>
-          ))}
+            );
+          })}
         </ol>}
         <div class="season__notes">{p.notes.map((n) => <p class="season__note">{n}</p>)}</div>
         </div>

@@ -9,6 +9,7 @@ import type { VoyageSummary } from "../../data/voyages/index";
 import { voyagesPrives } from "../../data/voyages/prives";
 import { getLang, localizedHref, useTranslations } from "../../i18n/utils";
 import { withBase } from "../../lib/url";
+import { actionVoyage, type Statut } from "../../lib/voyageAction";
 import { itemListJsonLd } from "../../lib/voyageJsonLd";
 import "../../styles/calendar-tarifs.css";
 
@@ -126,6 +127,10 @@ const prives: Ligne[] = voyagesPrives.map((p) => ({
 
 const lignes = [...publics, ...prives].sort((a, b) => a.start.localeCompare(b.start));
 const jsonLd = itemListJsonLd(voyages, lang);
+const action = (l: Ligne) => {
+  const statut: Statut = l.prive ? "prive" : l.complet ? "complet" : "ouvert";
+  return actionVoyage(statut, `${[l.nom, l.sous].filter(Boolean).join(", ")} (${l.start.slice(0, 4)})`, lang);
+};
 ---
 
 <section class="cal-tarifs" aria-labelledby="cal-tarifs-titre">
@@ -183,7 +188,12 @@ const jsonLd = itemListJsonLd(voyages, lang);
                   <span class="cal-tarifs__vide" title={UI.priveNote}>—</span>
                 )}
               </td>
-              <td class="cal-tarifs__places" data-label={UI.places}>{l.places}</td>
+              <td class="cal-tarifs__places" data-label={UI.places}>
+                <div>
+                  <span class="cal-tarifs__statut">{l.places}</span>
+                  <a class="cal-tarifs__action" href={action(l).href} target="_blank" rel="noopener" aria-label={`${action(l).label}, ${l.nom} (WhatsApp)`}>{action(l).label} →</a>
+                </div>
+              </td>
             </tr>
           ))
         }

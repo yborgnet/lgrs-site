@@ -26,9 +26,10 @@ function urlVoyage(slug: string, lang: Lang): string {
   return `${SITE}${lang === "fr" ? "" : `/${lang}`}/${slug}/`;
 }
 
-function disponibilite(v: VoyageSummary): string {
+/** Absente si le nombre de places n'est pas renseigné : jamais « disponible » par défaut. */
+function disponibilite(v: VoyageSummary): string | undefined {
   const p = v.availability?.places;
-  if (p == null) return "https://schema.org/InStock";
+  if (p == null) return undefined;
   if (p <= 0) return "https://schema.org/SoldOut";
   if (p <= 2) return "https://schema.org/LimitedAvailability";
   return "https://schema.org/InStock";
@@ -67,24 +68,7 @@ export function voyageJsonLd(v: VoyageSummary, seo: { title: string; description
     url,
     inLanguage: lang,
     ...(seo.ogImage ? { image: `${SITE}${seo.ogImage}` } : {}),
-    touristType: "Skieurs de randonnée autonomes",
-    ...(v.start && v.end
-      ? {
-          subjectOf: {
-            "@type": "Event",
-            name: seo.title,
-            startDate: v.start,
-            endDate: v.end,
-            eventStatus: "https://schema.org/EventScheduled",
-            eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-            location: { "@type": "Place", name: [v.massif, v.country].filter(Boolean).join(", ") || "Montagnes méditerranéennes" },
-            organizer: marque,
-            performer: guide,
-            maximumAttendeeCapacity: 6,
-            ...(offers ? { offers } : {}),
-          },
-        }
-      : {}),
+    touristType: { fr: "Skieurs de randonnée autonomes", en: "Independent ski tourers", it: "Scialpinisti autonomi" }[lang],
     provider: marque,
     ...(offers ? { offers } : {}),
   };

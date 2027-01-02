@@ -717,3 +717,50 @@
     letter-spacing: .18em;
   }
 }
+
+/* L'ESSENTIEL EN TÊTE DE FICHE (VoyageResume.astro) */
+.voyage-resume {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 28px 0 32px;
+}
+.voyage-resume__faits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+  margin: 0;
+}
+.voyage-resume__faits dt {
+  margin-bottom: 6px;
+  font-size: 13px;
+  opacity: .6;
+}
+.voyage-resume__faits dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.voyage-resume__faits dd span {
+  display: block;
+  font-weight: 400;
+  opacity: .6;
+}
+.voyage-resume__liens {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  margin: 26px 0 0;
+}
+.voyage-resume__lien {
+  padding: 8px 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+.voyage-resume__lien:hover { color: var(--violet); }
+@media (min-width: 900px) {
+  .voyage-resume { padding: 36px 0 40px; }
+  .voyage-resume__faits { grid-template-columns: repeat(4, auto); justify-content: start; gap: 24px 64px; }
+}

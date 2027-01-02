@@ -531,8 +531,16 @@
 .season__offmap {
   fill: var(--violet-nuit);
 }
-.season__row.is-project {
-  cursor: default;
+.season__interet {
+  flex-basis: 100%;
+  padding-left: 38px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--white);
+}
+.season__row:hover .season__interet {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .season__row.is-project:not(.is-skimed) .season__n {
   background: transparent;
@@ -760,4 +768,12 @@
   .season--compact .season__pin-date {
     font-size: 16px;
   }
+}
+
+/* « Ça m'intéresse » (projets 2028) : sa propre ligne sous la frise, sur téléphone. */
+@media (max-width: 760px) {
+  .season__row.is-project { grid-template-columns: 1fr; }
+  .season__row.is-project .season__go { display: none; }
+  .season__row.is-project .season__label { flex-wrap: wrap; row-gap: 8px; }
+  .season__row.is-project .season__interet { flex: 0 0 100%; padding-left: 30px; }
 }

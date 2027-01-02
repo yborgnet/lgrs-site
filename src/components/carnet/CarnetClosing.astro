@@ -13,6 +13,11 @@ const { closing } = Astro.props;
 <section class="carnet-closing">
   <div class="site-shell">
     {closing.text && <p>{closing.text}</p>}
+    {closing.voyage && (
+      <p class="carnet-closing__voyage">
+        <a href={localizedHref(lang, closing.voyage.href)}>{closing.voyage.texte} <span aria-hidden="true">→</span></a>
+      </p>
+    )}
     <a class="carnet-closing__cta" href={localizedHref(lang, closing.ctaHref)}>
       {closing.ctaLabel} <span aria-hidden="true">→</span>
     </a>

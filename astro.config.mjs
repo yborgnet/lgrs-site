@@ -44,6 +44,8 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      // Pages de service, en noindex : elles n'ont rien à faire dans le plan du site.
+      filter: (page) => !/\/(annulation|inscription|renseignements)\/$/.test(page),
       i18n: {
         defaultLocale: 'fr',
         locales: { fr: 'fr-FR', en: 'en-GB', it: 'it-IT' },

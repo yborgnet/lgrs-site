@@ -212,6 +212,8 @@ export type Carnet = {
     text?: string;
     ctaLabel: string;
     ctaHref: string;
+    /** Voyage au programme dans le même pays, proposé à la fin du récit. */
+    voyage?: { texte: string; href: string };
   };
 };
 

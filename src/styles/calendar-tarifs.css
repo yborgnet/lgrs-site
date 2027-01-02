@@ -126,9 +126,20 @@
 
 .cal-tarifs__vide { opacity: .45; }
 
-.cal-tarifs__places { white-space: nowrap; }
-.is-complet .cal-tarifs__places { opacity: .5; }
-.is-prive .cal-tarifs__places { opacity: .6; }
+.cal-tarifs__statut { display: block; }
+.is-complet .cal-tarifs__statut { opacity: .5; }
+.is-prive .cal-tarifs__statut { opacity: .6; }
+.cal-tarifs__action {
+  display: inline-block;
+  max-width: 190px;
+  margin-top: 6px;
+  color: var(--violet);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.cal-tarifs__action:hover { text-decoration: underline; text-underline-offset: 3px; }
 .is-prive .cal-tarifs__nom > span:first-child { opacity: .75; }
 
 .cal-tarifs__note {
@@ -174,4 +185,5 @@
     padding-top: 3px;
   }
   .cal-tarifs__niveau dt { min-width: 92px; }
+  .cal-tarifs__action { max-width: none; padding: 6px 0; margin-top: 0; }
 }
